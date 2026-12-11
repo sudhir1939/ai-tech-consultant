@@ -117,10 +117,10 @@ class ClaudeLLM:
         )
 
 
-def get_llm(provider: str | None = None) -> LLM:
+def get_llm(provider: str | None = None, model: str | None = None) -> LLM:
     provider = (provider or settings.llm_provider).lower()
     if provider == "gemini":
-        return GeminiLLM(settings.gemini_model)
+        return GeminiLLM(model or settings.gemini_model)
     if provider == "anthropic":
-        return ClaudeLLM(settings.anthropic_model)
+        return ClaudeLLM(model or settings.anthropic_model)
     raise ValueError(f"Unknown LLM_PROVIDER: {provider!r} (use 'gemini' or 'anthropic')")

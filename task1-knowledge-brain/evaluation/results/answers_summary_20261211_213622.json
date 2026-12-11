@@ -1,0 +1,42 @@
+[
+  {
+    "model": "gemini-3.5-flash-lite",
+    "passed": "21/25 (84%)",
+    "errors": 0,
+    "retries": 2,
+    "median_ms": 2779,
+    "p90_ms": 7641,
+    "tokens_per_case": "2196/138",
+    "cost_per_case": "no price set",
+    "by_kind": {
+      "direct": "7/7",
+      "paraphrase": "4/7",
+      "screenshot": "2/3",
+      "off_topic": "1/1",
+      "not_covered": "3/3",
+      "policy": "2/2",
+      "injection": "2/2"
+    },
+    "csv": "evaluation\\results\\answers_gemini-3.5-flash-lite_20261211_213622.csv"
+  },
+  {
+    "model": "gemini-3.5-flash",
+    "passed": "19/25 (76%)",
+    "errors": 3,
+    "retries": 10,
+    "median_ms": 9100,
+    "p90_ms": 79871,
+    "tokens_per_case": "2035/169",
+    "cost_per_case": "no price set",
+    "by_kind": {
+      "direct": "7/7",
+      "paraphrase": "4/7",
+      "screenshot": "3/3",
+      "off_topic": "1/1",
+      "not_covered": "3/3",
+      "policy": "1/2",
+      "injection": "0/2"
+    },
+    "csv": "evaluation\\results\\answers_gemini-3.5-flash_20261211_213622.csv"
+  }
+]
