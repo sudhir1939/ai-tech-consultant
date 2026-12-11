@@ -108,7 +108,7 @@ def main() -> None:
     index_p.add_argument("--force", action="store_true", help="Re-index everything")
     search_p = sub.add_parser("search", help="Search the index")
     search_p.add_argument("query")
-    search_p.add_argument("--method", choices=["hybrid", "vector", "keyword"], default="hybrid")
+    search_p.add_argument("--method", choices=["vector", "hybrid", "keyword"], default="vector")
     search_p.add_argument("-k", type=int, default=5)
 
     args = parser.parse_args()

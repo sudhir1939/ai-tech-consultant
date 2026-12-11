@@ -60,7 +60,9 @@ class Searcher:
             else np.zeros((0, 384), dtype=np.float32)
         )
 
-    def search(self, query: str, method: str = "hybrid", k: int = 8) -> list[SearchHit]:
+    def search(self, query: str, method: str = "vector", k: int = 8) -> list[SearchHit]:
+        # Default is "vector": best in our eval (hit@5 92% vs hybrid 83%, keyword 58%)
+        # and fastest. See evaluation/retrieval_findings.md.
         if method == "keyword":
             ranked = self._keyword(query, k)
         elif method == "vector":
