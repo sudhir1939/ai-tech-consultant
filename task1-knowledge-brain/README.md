@@ -10,8 +10,14 @@ Reads the Brilliant Directories help center, keeps it fresh, and (next) answers 
 ..\.venv\Scripts\python.exe -m kb.cli crawl --limit 20  # download + parse 20 pending articles
 ..\.venv\Scripts\python.exe -m kb.cli status            # progress report
 ..\.venv\Scripts\python.exe -m kb.cli show 12000001965  # print one parsed article
+..\.venv\Scripts\python.exe -m kb.cli index             # chunk + embed new/changed articles
+..\.venv\Scripts\python.exe -m kb.cli search "how do I get a refund" --method hybrid
+..\.venv\Scripts\python.exe -m kb.evaluation.retrieval_eval   # compare keyword / vector / hybrid
 ..\.venv\Scripts\python.exe -m pytest -q                # tests (no internet needed)
 ```
+
+The first full `index` takes ~20 minutes on a laptop CPU (local embedding model). After that only
+changed articles are re-indexed.
 
 Data is stored in `data/kb.db` (SQLite) and `data/raw/` (downloaded pages). Both are git-ignored.
 
@@ -24,6 +30,9 @@ Data is stored in `data/kb.db` (SQLite) and `data/raw/` (downloaded pages). Both
    so a stopped crawl continues where it left off.
 3. **parse** keeps only the article body: headings, lists, tables, and each screenshot with its
    heading and surrounding text. A content hash means unchanged articles are never rewritten.
+4. **index** splits each article at its headings, adds title/section/topic to every chunk, replaces
+   screenshot markers with their descriptions, and stores a keyword index (SQLite FTS5) plus a
+   meaning vector (local `bge-small` model). Removed articles lose their chunks.
 
 Settings (speed, model, etc.) live in `kb/config.py` and can be overridden in the root `.env`.
 
@@ -31,7 +40,8 @@ Settings (speed, model, etc.) live in `kb/config.py` and can be overridden in th
 
 - [x] Sitemap sync, polite resumable crawler, article + image parser (tested on 20 live pages)
 - [ ] Image descriptions with a vision model
-- [ ] Chunking, embeddings, hybrid search
+- [x] Chunking (by heading, or fixed windows), local embeddings, keyword + vector + hybrid (RRF) search
+- [x] Retrieval eval: 24 questions with known correct articles
 - [ ] Question answering with citations, escalation to a human
 - [ ] API (FastAPI) and chat screen
 - [ ] Daily scheduled sync

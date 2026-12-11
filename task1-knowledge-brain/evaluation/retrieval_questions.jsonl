@@ -1,0 +1,24 @@
+{"id": "R01", "kind": "direct", "question": "How do I set up Stripe as my payment gateway if I don't have a Stripe account yet?", "expected": ["12000078856"]}
+{"id": "R02", "kind": "paraphrase", "question": "I bought my own web address, how do I make my directory show up on it?", "expected": ["12000019271"]}
+{"id": "R03", "kind": "paraphrase", "question": "I want to check new people before they become members. Can I approve each sign-up myself?", "expected": ["12000010781"]}
+{"id": "R04", "kind": "paraphrase", "question": "Someone keeps spamming my site from the same IP, how can I stop them from visiting?", "expected": ["12000008504"]}
+{"id": "R05", "kind": "direct", "question": "How can I edit the details shown on an invoice and download invoices?", "expected": ["12000041145"]}
+{"id": "R06", "kind": "paraphrase", "question": "A client agreed to pay me by phone. How do I charge them and start a recurring payment from the admin?", "expected": ["12000008873"]}
+{"id": "R07", "kind": "paraphrase", "question": "My visitors are in Europe. What does the platform do to help with EU privacy law and cookie consent?", "expected": ["12000042446"]}
+{"id": "R08", "kind": "direct", "question": "How do I make a copy of a default menu so I can customize it?", "expected": ["12000077000"]}
+{"id": "R09", "kind": "paraphrase", "question": "Members want a little image they can put on their own website to show they belong to my directory. Where is that?", "expected": ["12000073955"]}
+{"id": "R10", "kind": "direct", "question": "Maps and location search are not working. Do I need a Google Maps API key?", "expected": ["12000019818"]}
+{"id": "R11", "kind": "paraphrase", "question": "Can members send messages to each other and reply directly on the site?", "expected": ["12000055517"]}
+{"id": "R12", "kind": "paraphrase", "question": "How can I create an account for a member myself instead of them registering?", "expected": ["12000078614"]}
+{"id": "R13", "kind": "direct", "question": "How do I control which membership plans a member can upgrade or downgrade to?", "expected": ["12000008978"]}
+{"id": "R14", "kind": "paraphrase", "question": "I want to write posts for my site's blog as the admin. How do I publish one?", "expected": ["12000009994"]}
+{"id": "R15", "kind": "paraphrase", "question": "Advertisements show on every page. Can I turn them off on just one page?", "expected": ["12000054624"]}
+{"id": "R16", "kind": "direct", "question": "How do I turn off the default CSS stylesheet so I can use my own styles?", "expected": ["12000076876"]}
+{"id": "R17", "kind": "paraphrase", "question": "I get a message saying the firewall is blocking my connection and I can't open my own website. What happened?", "expected": ["12000021119"]}
+{"id": "R18", "kind": "paraphrase", "question": "When a member takes an inquiry from a potential customer, when do they get to see the customer's phone and email?", "expected": ["12000007988"]}
+{"id": "R19", "kind": "paraphrase", "question": "Can my members respond publicly to ratings that customers leave on their profile?", "expected": ["12000030830"]}
+{"id": "R20", "kind": "direct", "question": "Where do I edit the robots.txt file for my site?", "expected": ["12000075850"]}
+{"id": "R21", "kind": "paraphrase", "question": "Can I set up an address that forwards all mail to my Gmail?", "expected": ["5000558373"]}
+{"id": "R22", "kind": "direct", "question": "How does a member post a property for sale or rent?", "expected": ["12000001965"]}
+{"id": "R23", "kind": "paraphrase", "question": "The content on my front page is squeezed in the middle. How do I make it stretch across the whole screen?", "expected": ["12000079053"]}
+{"id": "R24", "kind": "paraphrase", "question": "I want a second type of listing like Events but called Workshops. Can I duplicate an existing one?", "expected": ["12000036510"]}

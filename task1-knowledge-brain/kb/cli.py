@@ -4,6 +4,8 @@
     python -m kb.cli crawl --limit 20  # download + parse 20 pending articles
     python -m kb.cli status            # what is done, pending, failed
     python -m kb.cli show 5000558373   # print one parsed article
+    python -m kb.cli index             # chunk + embed new/changed articles
+    python -m kb.cli search "how do I add a refund"   # try a search
     python -m kb.cli llm-test          # check your model API key works
 """
 
@@ -64,6 +66,24 @@ def cmd_show(article_id: str) -> None:
         print(f"   before: ...{img['context_before'][-120:]}")
 
 
+def cmd_index(strategy: str, force: bool) -> None:
+    from .retrieval.index import refresh_index
+
+    conn = connect(settings.db_path)
+    print(refresh_index(conn, strategy=strategy, force=force).summary())
+
+
+def cmd_search(query: str, method: str, k: int) -> None:
+    from .retrieval.search import Searcher
+
+    hits = Searcher(connect(settings.db_path)).search(query, method=method, k=k)
+    if not hits:
+        print("No results.")
+    for i, hit in enumerate(hits, start=1):
+        print(f"{i}. [{hit.score:.3f}] {hit.title} > {hit.section}\n   {hit.url}")
+        print("   " + hit.text[:160].replace("\n", " ") + "...")
+
+
 async def cmd_llm_test() -> None:
     from .llm import get_llm
 
@@ -83,8 +103,19 @@ def main() -> None:
     show_p = sub.add_parser("show", help="Print one parsed article")
     show_p.add_argument("article_id")
     sub.add_parser("llm-test", help="Check the model API key works")
+    index_p = sub.add_parser("index", help="Chunk + embed new/changed articles")
+    index_p.add_argument("--strategy", choices=["heading", "fixed"], default="heading")
+    index_p.add_argument("--force", action="store_true", help="Re-index everything")
+    search_p = sub.add_parser("search", help="Search the index")
+    search_p.add_argument("query")
+    search_p.add_argument("--method", choices=["hybrid", "vector", "keyword"], default="hybrid")
+    search_p.add_argument("-k", type=int, default=5)
 
     args = parser.parse_args()
+    if args.command == "index":
+        cmd_index(args.strategy, args.force)
+    elif args.command == "search":
+        cmd_search(args.query, args.method, args.k)
     if args.command == "sync":
         asyncio.run(cmd_sync())
     elif args.command == "crawl":
