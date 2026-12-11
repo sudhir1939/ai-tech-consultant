@@ -41,7 +41,7 @@ class Settings:
     # Which language model to use: "gemini" (free tier, for development)
     # or "anthropic" (Claude, for final evals and demo).
     llm_provider: str = _env("LLM_PROVIDER", "gemini")
-    gemini_model: str = _env("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model: str = _env("GEMINI_MODEL", "gemini-3.5-flash-lite")
     anthropic_model: str = _env("ANTHROPIC_MODEL", "claude-haiku-5-5")
 
     @property

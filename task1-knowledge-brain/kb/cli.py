@@ -84,6 +84,50 @@ def cmd_search(query: str, method: str, k: int) -> None:
         print("   " + hit.text[:160].replace("\n", " ") + "...")
 
 
+async def cmd_ask(question: str) -> None:
+    from .llm import get_llm
+    from .qa.answer import AnswerService
+    from .qa.models import QueryRequest
+    from .retrieval.search import Searcher
+
+    conn = connect(settings.db_path)
+    service = AnswerService(conn, Searcher(conn), get_llm())
+    r = await service.answer(QueryRequest(question=question))
+    print(f"[{r.status}] (top relevance {r.top_relevance}, {r.latency_ms} ms, model {r.model})\n")
+    print(r.answer)
+    if r.missing:
+        print(f"\nMissing: {r.missing}")
+    for s in r.sources:
+        print(f"  {s.label}: {s.title} > {s.section}\n      {s.url}")
+    if r.images:
+        print(f"  Screenshots: {len(r.images)} (first: {r.images[0].src})")
+    if r.escalation_id:
+        print(f"\nEscalated to a human expert: escalation #{r.escalation_id}")
+
+
+def cmd_escalations() -> None:
+    from .qa.escalations import list_escalations
+
+    rows = list_escalations(connect(settings.db_path), status="open")
+    if not rows:
+        print("No open escalations.")
+    for row in rows:
+        print(f"#{row['id']}  {row['question']}\n      reason: {row['reason']}")
+
+
+def cmd_resolve(escalation_id: int, answer: str, scope: str, author: str, expires: str | None) -> None:
+    from datetime import date
+
+    from .qa.escalations import resolve_escalation
+    from .retrieval.index import refresh_index
+
+    conn = connect(settings.db_path)
+    expires_on = date.fromisoformat(expires) if expires else None
+    answer_id = resolve_escalation(conn, escalation_id, answer, scope, author, expires_on=expires_on)  # type: ignore[arg-type]
+    report = refresh_index(conn)
+    print(f"Saved expert answer #{answer_id} ({scope}). Index: {report.summary()}")
+
+
 async def cmd_llm_test() -> None:
     from .llm import get_llm
 
@@ -111,8 +155,24 @@ def main() -> None:
     search_p.add_argument("--method", choices=["vector", "hybrid", "keyword"], default="vector")
     search_p.add_argument("-k", type=int, default=5)
 
+    ask_p = sub.add_parser("ask", help="Answer a question with citations")
+    ask_p.add_argument("question")
+    sub.add_parser("escalations", help="List questions waiting for a human expert")
+    res_p = sub.add_parser("resolve", help="Answer an escalation as the human expert")
+    res_p.add_argument("escalation_id", type=int)
+    res_p.add_argument("answer")
+    res_p.add_argument("--scope", choices=["general", "customer_specific"], default="general")
+    res_p.add_argument("--author", default="support-expert")
+    res_p.add_argument("--expires", default=None, help="YYYY-MM-DD after which the answer is not used")
+
     args = parser.parse_args()
-    if args.command == "index":
+    if args.command == "ask":
+        asyncio.run(cmd_ask(args.question))
+    elif args.command == "escalations":
+        cmd_escalations()
+    elif args.command == "resolve":
+        cmd_resolve(args.escalation_id, args.answer, args.scope, args.author, args.expires)
+    elif args.command == "index":
         cmd_index(args.strategy, args.force)
     elif args.command == "search":
         cmd_search(args.query, args.method, args.k)

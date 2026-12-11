@@ -13,6 +13,9 @@ Reads the Brilliant Directories help center, keeps it fresh, and (next) answers 
 ..\.venv\Scripts\python.exe -m kb.cli index             # chunk + embed new/changed articles
 ..\.venv\Scripts\python.exe -m kb.cli search "how do I get a refund" --method hybrid
 ..\.venv\Scripts\python.exe -m kb.evaluation.retrieval_eval   # compare keyword / vector / hybrid
+..\.venv\Scripts\python.exe -m kb.cli ask "How do I block an IP address?"   # answer with sources
+..\.venv\Scripts\python.exe -m kb.cli escalations                        # questions waiting for an expert
+..\.venv\Scripts\python.exe -m kb.cli resolve 2 "Expert answer text" --scope general
 ..\.venv\Scripts\python.exe -m pytest -q                # tests (no internet needed)
 ```
 
@@ -42,6 +45,8 @@ Settings (speed, model, etc.) live in `kb/config.py` and can be overridden in th
 - [ ] Image descriptions with a vision model
 - [x] Chunking (by heading, or fixed windows), local embeddings, keyword + vector + hybrid (RRF) search
 - [x] Retrieval eval: 24 questions with known correct articles
-- [ ] Question answering with citations, escalation to a human
+- [x] Question answering with citations (prompt `kb/prompts/answer_v1.md`), relevance gate,
+      JSON check with one retry, uncited answers blocked, escalation to a human expert,
+      versioned expert answers (general / customer-specific, optional expiry)
 - [ ] API (FastAPI) and chat screen
 - [ ] Daily scheduled sync
