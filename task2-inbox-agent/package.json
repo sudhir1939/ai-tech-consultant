@@ -1,0 +1,29 @@
+{
+  "name": "task2-inbox-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inbox Agent: drafts customer email replies using the Knowledge Brain API, learns from human edits.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite --no-warnings=ExperimentalWarning --import tsx src/server.ts",
+    "cli": "node --experimental-sqlite --no-warnings=ExperimentalWarning --import tsx src/cli.ts",
+    "eval": "node --experimental-sqlite --no-warnings=ExperimentalWarning --import tsx src/evaluation/run.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@google/genai": "^3.9.0",
+    "dotenv": "^18.0.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
