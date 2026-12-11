@@ -128,6 +128,16 @@ def cmd_resolve(escalation_id: int, answer: str, scope: str, author: str, expire
     print(f"Saved expert answer #{answer_id} ({scope}). Index: {report.summary()}")
 
 
+async def cmd_describe(limit: int | None) -> None:
+    from .llm import get_llm
+    from .multimodal.describe import describe_images
+
+    conn = connect(settings.db_path)
+    report = await describe_images(conn, settings, get_llm(), limit=limit)
+    print(report.summary())
+    print("Run `index` next so the new descriptions become searchable.")
+
+
 async def cmd_llm_test() -> None:
     from .llm import get_llm
 
@@ -165,8 +175,13 @@ def main() -> None:
     res_p.add_argument("--author", default="support-expert")
     res_p.add_argument("--expires", default=None, help="YYYY-MM-DD after which the answer is not used")
 
+    desc_p = sub.add_parser("describe", help="Describe screenshots with the vision model")
+    desc_p.add_argument("--limit", type=int, default=50)
+
     args = parser.parse_args()
-    if args.command == "ask":
+    if args.command == "describe":
+        asyncio.run(cmd_describe(args.limit))
+    elif args.command == "ask":
         asyncio.run(cmd_ask(args.question))
     elif args.command == "escalations":
         cmd_escalations()

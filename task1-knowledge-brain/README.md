@@ -10,6 +10,7 @@ Reads the Brilliant Directories help center, keeps it fresh, and (next) answers 
 ..\.venv\Scripts\python.exe -m kb.cli crawl --limit 20  # download + parse 20 pending articles
 ..\.venv\Scripts\python.exe -m kb.cli status            # progress report
 ..\.venv\Scripts\python.exe -m kb.cli show 12000001965  # print one parsed article
+..\.venv\Scripts\python.exe -m kb.cli describe --limit 50   # describe screenshots (vision model)
 ..\.venv\Scripts\python.exe -m kb.cli index             # chunk + embed new/changed articles
 ..\.venv\Scripts\python.exe -m kb.cli search "how do I get a refund" --method hybrid
 ..\.venv\Scripts\python.exe -m kb.evaluation.retrieval_eval   # compare keyword / vector / hybrid
@@ -42,7 +43,8 @@ Settings (speed, model, etc.) live in `kb/config.py` and can be overridden in th
 ## Status
 
 - [x] Sitemap sync, polite resumable crawler, article + image parser (tested on 20 live pages)
-- [ ] Image descriptions with a vision model
+- [~] Screenshot descriptions with a vision model (prompt `kb/prompts/image_v1.md`): 50 of 6,307 done.
+      `describe --limit N` continues where it stopped; ~7 s and ~1,530/290 tokens per image.
 - [x] Chunking (by heading, or fixed windows), local embeddings, keyword + vector + hybrid (RRF) search
 - [x] Retrieval eval: 24 questions with known correct articles
 - [x] Question answering with citations (prompt `kb/prompts/answer_v1.md`), relevance gate,
