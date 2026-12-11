@@ -44,6 +44,15 @@ class Settings:
     gemini_model: str = _env("GEMINI_MODEL", "gemini-3.5-flash-lite")
     anthropic_model: str = _env("ANTHROPIC_MODEL", "claude-haiku-5-5")
 
+    # API. If KB_API_KEY is set, callers must send it in the X-API-Key header.
+    api_key: str = _env("KB_API_KEY", "")
+    query_timeout_seconds: float = float(_env("KB_QUERY_TIMEOUT_SECONDS", "60"))
+
+    # Daily update: hour of day (0-23, local time) the server runs sync->crawl->describe->index.
+    # Empty string turns the built-in schedule off.
+    daily_update_hour: str = _env("KB_DAILY_UPDATE_HOUR", "3")
+    describe_per_update: int = int(_env("KB_DESCRIBE_PER_UPDATE", "200"))
+
     @property
     def db_path(self) -> Path:
         return self.data_dir / "kb.db"

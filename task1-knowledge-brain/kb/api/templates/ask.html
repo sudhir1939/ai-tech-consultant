@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Ask the help center</h1>
+<p class="sub">Answers come only from Brilliant Directories help articles and approved expert answers, with links you can check.</p>
+
+<form method="post" action="/" class="card">
+  <label for="q" class="muted">Your question</label>
+  <textarea id="q" name="question" required minlength="3" maxlength="2000"
+    placeholder="e.g. How do I block an IP address from my website?">{{ question or "" }}</textarea>
+  <div class="row"><button type="submit">Ask</button>
+  <span class="muted">Takes about 5 seconds.</span></div>
+</form>
+
+{% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+
+{% if result %}
+<div class="card">
+  {% set labels = {"answered": "Answered", "partial": "Partly answered", "insufficient_evidence": "Not in the help center"} %}
+  <span class="badge {{ result.status }}">{{ labels[result.status] }}</span>
+  <div class="answer">{{ result.answer }}</div>
+  {% if result.missing and result.status != "answered" %}<p class="muted">Not covered: {{ result.missing }}</p>{% endif %}
+  {% if result.escalation_id %}
+    <div class="notice partial">Sent to a human expert as question #{{ result.escalation_id }}.
+      <a href="/experts">Open the expert queue</a></div>
+  {% endif %}
+</div>
+
+{% if result.sources %}
+<div class="card">
+  <strong>Sources</strong>
+  {% for s in result.sources %}
+  <div class="src">
+    [{{ s.label }}] {% if s.expert_answer %}<span class="badge partial">Expert answer</span> {{ s.title }}
+    {% else %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>{% endif %}
+    <div class="muted">Section: {{ s.section }} · relevance {{ "%.2f"|format(s.relevance) }}</div>
+  </div>
+  {% endfor %}
+  {% if result.images %}
+  <div class="shots">
+    {% for img in result.images[:6] %}
+      <a href="{{ img.src }}" target="_blank" rel="noopener" title="{{ img.description or 'Screenshot (not yet described)' }}">
+        <img src="{{ img.src }}" alt="{{ img.description or 'Screenshot from ' ~ img.section }}" loading="lazy"></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<p class="muted">{{ result.model or "no model call" }} · prompt {{ result.prompt_version }} · {{ result.latency_ms }} ms
+  · {{ result.input_tokens }}/{{ result.output_tokens }} tokens · request {{ result.request_id }}</p>
+{% endif %}
+{% endblock %}

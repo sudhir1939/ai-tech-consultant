@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %} · Expert queue{% endblock %}
+{% block body %}
+<h1>Expert queue</h1>
+<p class="sub">Questions the help center could not answer. A <b>general</b> answer becomes searchable for everyone;
+a <b>customer-specific</b> answer is stored but never shown to other customers.</p>
+
+{% if msg %}<div class="notice answered">{{ msg }}</div>{% endif %}
+
+{% if not open %}<div class="card muted">No open questions. Nice.</div>{% endif %}
+
+{% for e in open %}
+<div class="card">
+  <strong>#{{ e.id }} · {{ e.question }}</strong>
+  <div class="muted">Why it was sent here: {{ e.reason }} · {{ e.created_at }}</div>
+  <form method="post" action="/experts/{{ e.id }}/resolve">
+    <div class="row"><textarea name="answer" required minlength="3" placeholder="Write the correct answer"></textarea></div>
+    <div class="row">
+      <select name="scope" style="width:auto">
+        <option value="general">General: true for every customer</option>
+        <option value="customer_specific">Customer-specific: only this case</option>
+      </select>
+      <input type="text" name="author" placeholder="Your name" style="width:160px">
+      <label class="muted">Expires <input type="date" name="expires_on" style="width:auto"></label>
+      <button type="submit">Save answer</button>
+    </div>
+  </form>
+  <form method="post" action="/experts/{{ e.id }}/dismiss" class="row">
+    <button type="submit" class="ghost">Dismiss (spam / off-topic)</button>
+  </form>
+</div>
+{% endfor %}
+
+{% if resolved %}
+<h2 style="font-size:18px;margin-top:32px">Recently answered</h2>
+<div class="card"><table>
+  <tr><th>#</th><th>Question</th><th>Answered</th></tr>
+  {% for e in resolved %}<tr><td>{{ e.id }}</td><td>{{ e.question }}</td><td class="muted">{{ e.resolved_at }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

@@ -138,6 +138,22 @@ async def cmd_describe(limit: int | None) -> None:
     print("Run `index` next so the new descriptions become searchable.")
 
 
+async def cmd_update(describe_limit: int) -> None:
+    from dataclasses import asdict
+
+    from .ingestion.pipeline import run_update
+    from .llm import get_llm
+
+    try:
+        llm = get_llm()
+    except Exception as exc:
+        print(f"No model available ({exc}); screenshots will not be described this run.")
+        llm = None
+    report = await run_update(settings, llm, describe_limit=describe_limit)
+    for key, value in asdict(report).items():
+        print(f"{key:>24}: {value}")
+
+
 async def cmd_llm_test() -> None:
     from .llm import get_llm
 
@@ -178,8 +194,13 @@ def main() -> None:
     desc_p = sub.add_parser("describe", help="Describe screenshots with the vision model")
     desc_p.add_argument("--limit", type=int, default=50)
 
+    upd_p = sub.add_parser("update", help="One full update: sync, crawl, describe, index")
+    upd_p.add_argument("--describe-limit", type=int, default=settings.describe_per_update)
+
     args = parser.parse_args()
-    if args.command == "describe":
+    if args.command == "update":
+        asyncio.run(cmd_update(args.describe_limit))
+    elif args.command == "describe":
         asyncio.run(cmd_describe(args.limit))
     elif args.command == "ask":
         asyncio.run(cmd_ask(args.question))

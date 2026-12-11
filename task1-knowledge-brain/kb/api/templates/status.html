@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %} · Status{% endblock %}
+{% block body %}
+<h1>Status</h1>
+<p class="sub">What the Knowledge Brain knows, and how fresh it is.</p>
+
+{% if msg %}<div class="notice answered">{{ msg }}</div>{% endif %}
+{% if model_error %}<div class="notice error">Answer model not ready: {{ model_error }}</div>{% endif %}
+
+<div class="stats">
+  <div class="card stat"><b>{{ articles }}</b><span class="muted">articles</span></div>
+  <div class="card stat"><b>{{ chunks }}</b><span class="muted">searchable sections</span></div>
+  <div class="card stat"><b>{{ described }} / {{ images }}</b><span class="muted">screenshots described</span></div>
+  <div class="card stat"><b>{{ open_escalations }}</b><span class="muted">waiting for an expert</span></div>
+</div>
+
+<div class="card">
+  <strong>Updates</strong>
+  <p class="muted">Runs automatically every day at {{ daily_hour or "—" }}:00 while the server is on
+    (sitemap → download changed pages → describe new screenshots → re-index). Model: {{ model or "none" }}.</p>
+  {% if job.running %}
+    <div class="notice partial">Update running since {{ job.started_at }}. Refresh this page to see progress.</div>
+  {% else %}
+    <form method="post" action="/status/run"><button type="submit">Update now</button></form>
+  {% endif %}
+  <table style="margin-top:14px">
+    <tr><th>Article pages</th><th>Count</th></tr>
+    {% for p in pages %}<tr><td>{{ p.status }}</td><td>{{ p.n }}</td></tr>{% endfor %}
+  </table>
+</div>
+
+{% if runs %}
+<div class="card"><strong>Recent updates</strong>
+<table>
+  <tr><th>Started</th><th>Result</th><th>Added / changed / removed</th><th>Notes</th></tr>
+  {% for r in runs %}
+  <tr><td class="muted">{{ r.started_at }}</td><td><span class="badge {{ 'answered' if r.status=='ok' else 'partial' if r.status=='running' else 'error' }}">{{ r.status }}</span></td>
+    <td>{% if r.report %}{{ r.report.added }} / {{ r.report.changed }} / {{ r.report.removed }}{% endif %}</td>
+    <td class="muted">{% if r.report %}{{ r.report.errors|join("; ") or r.report.index }}{% endif %}</td></tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

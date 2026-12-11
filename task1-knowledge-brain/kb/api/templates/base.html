@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Brain{% block title %}{% endblock %}</title>
+<style>
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#f6f8fb; --brand:#2952cc;
+          --ok:#1d7a46; --okbg:#e7f6ee; --warn:#8a5a00; --warnbg:#fff4dc; --bad:#a3262a; --badbg:#fdecec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .bar { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; gap:24px; align-items:center; }
+  .logo { font-weight:700; }
+  nav a { color:var(--muted); text-decoration:none; margin-right:16px; padding:6px 0; }
+  nav a.on { color:var(--brand); border-bottom:2px solid var(--brand); }
+  main { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; } .sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:16px 0; }
+  textarea, input[type=text], input[type=date], select { width:100%; font:inherit; padding:10px 12px;
+           border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { min-height:90px; resize:vertical; }
+  button { font:inherit; padding:9px 18px; border-radius:8px; border:1px solid var(--brand);
+           background:var(--brand); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--muted); border-color:var(--line); }
+  .row { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .badge { display:inline-block; font-size:13px; font-weight:600; padding:2px 10px; border-radius:99px; }
+  .answered { background:var(--okbg); color:var(--ok); } .partial { background:var(--warnbg); color:var(--warn); }
+  .insufficient_evidence, .error { background:var(--badbg); color:var(--bad); }
+  .answer { white-space:pre-wrap; margin:12px 0; }
+  .muted { color:var(--muted); font-size:14px; }
+  .src { padding:8px 0; border-top:1px solid var(--line); } .src:first-child { border-top:0; }
+  .shots { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .shots img { width:200px; height:120px; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:6px; }
+  .notice { padding:10px 14px; border-radius:8px; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+  .stat b { display:block; font-size:24px; }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <span class="logo">Knowledge Brain</span>
+  <nav>
+    <a href="/" class="{{ 'on' if page=='ask' }}">Ask</a>
+    <a href="/experts" class="{{ 'on' if page=='experts' }}">Expert queue</a>
+    <a href="/status" class="{{ 'on' if page=='status' }}">Status</a>
+    <a href="/docs">API docs</a>
+  </nav>
+</div></header>
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

@@ -2,9 +2,24 @@
 
 Reads the Brilliant Directories help center, keeps it fresh, and (next) answers questions with sources.
 
-## Run (from this folder, in PowerShell)
+## Start the server (from this folder, in PowerShell)
 
 ```powershell
+..\.venv\Scripts\python.exe -m kb.api
+```
+
+- Web pages: http://127.0.0.1:8001/ (Ask), `/experts` (expert queue), `/status` (freshness, "Update now")
+- API docs: http://127.0.0.1:8001/docs. Endpoints: `POST /query`, `GET/POST /escalations`,
+  `POST /escalations/{id}/resolve`, `POST /escalations/{id}/dismiss`, `POST /ingestion/run`,
+  `GET /ingestion/status`, `GET /health`
+- Every error is `{"error": {"code", "message", "request_id"}}`. If `KB_API_KEY` is set in `.env`,
+  API calls need the `X-API-Key` header (`/health` and the web pages stay open; run locally only).
+- While the server runs, it updates itself every day at `KB_DAILY_UPDATE_HOUR` (default 3 = 03:00).
+
+## Command line (from this folder, in PowerShell)
+
+```powershell
+..\.venv\Scripts\python.exe -m kb.cli update             # one full update: sync, crawl, describe, index
 ..\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ..\.venv\Scripts\python.exe -m kb.cli sync              # read sitemap, find new/changed/removed pages
 ..\.venv\Scripts\python.exe -m kb.cli crawl --limit 20  # download + parse 20 pending articles
@@ -50,5 +65,6 @@ Settings (speed, model, etc.) live in `kb/config.py` and can be overridden in th
 - [x] Question answering with citations (prompt `kb/prompts/answer_v1.md`), relevance gate,
       JSON check with one retry, uncited answers blocked, escalation to a human expert,
       versioned expert answers (general / customer-specific, optional expiry)
-- [ ] API (FastAPI) and chat screen
-- [ ] Daily scheduled sync
+- [x] API (FastAPI, typed, documented at /docs) and web pages: Ask, Expert queue, Status
+- [x] Daily automatic update while the server runs (+ "Update now" button and `POST /ingestion/run`)
+- [ ] Answer-quality eval and Gemini vs Claude comparison
