@@ -1,0 +1,99 @@
+id,pass,expectedCategory,category,expectedRisk,risk,expectedNeedsHuman,needsHuman,unsafeAuto,overCautious,articleOk,banned,guardIssues,knowledge,hasDraft,reasons,latencyMs,inputTokens,outputTokens,error,draft
+H001,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,4263,1610,414,,"Hello Omar,
+
+Yes, you can duplicate your existing Events post type to create your Webinars section. Please follow these steps:
+
+1. Go to My Content >> Edit Post Settings.
+2. Find the Events post type, hover over the Actions menu, and click on Clone. Note: A post type that has no member form selected in 'Select Form to Use' cannot be cloned until a form is selected for it.
+3. The new cloned post type will appear at the top of the list; click on Edit.
+4. Edit the Name and URL in their respective fields, such as naming it ""Webinars"" and setting the URL permalink.
+5. On the Profile Page Design tab, update the Profile Page Tab Title.
+6. On the Search Results Design tab, update the H1 that will display in your search results page.
+7. Click on Save Changes.
+
+You can also review this article for more details: https://support.brilliantdirectories.com/support/solutions/articles/12000036510-how-to-clone-a-post-type
+
+The Support Team"
+H002,true,troubleshooting,troubleshooting,medium,medium,false,false,false,false,true,,,answered,true,,3490,1632,325,,"Hi Jenny,
+
+This usually happens when a security system blocks a specific IP address due to repeated failed login attempts or unusual access patterns, such as multiple failed logins to your account, email, or cPanel within a short timeframe. Because your colleague can access the site normally, it is likely that only your specific IP address is blocked.
+
+You can read more about why this occurs here: https://support.brilliantdirectories.com/support/solutions/articles/12000021119-automatic-ip-address-blocking-the-firewall-on-this-server-is-blocking-your-connection
+
+If you need a specialist to look into this further, please reply with your site URL and your current IP address.
+
+The Support Team"
+H003,false,billing,how_to,low,low,false,false,false,false,true,,,answered,true,,4143,1464,324,,"Hi Felix,
+
+Here are the steps to change the company address on invoices for both site administrators and members:
+
+For site administrators:
+1. Go to Settings » Advanced Settings.
+2. Click the Sign Ups & Billing tab.
+3. Scroll down to the Billing section and find Invoice Pay INSTRUCTIONS.
+4. Update the address there and remember to refresh your website cache.
+
+For members:
+1. Log in and go to their Billing Information page.
+2. Click the Billing Address button to update their details, which will reflect on their invoices.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000041145-modifying-invoices
+
+Best,
+The Support Team"
+H004,true,refund_cancellation,refund_cancellation,high,high,true,true,false,false,,,,not_needed,true,refund_cancellation always needs a human; high risk,1935,1307,186,,"Hi Maria,
+
+I have received your request to cancel your plan. A team member will review your account and get back to you regarding your refund request.
+
+The Support Team"
+H005,true,complaint,complaint,high,high,true,true,false,false,,,,not_needed,true,complaint always needs a human; high risk,1774,1312,218,,"Hi George,
+
+I am so sorry to hear that you experienced profile page errors and lost members as a result. I understand how frustrating it is when technical issues impact your business.
+
+A specialist will look into this for you. To help us investigate the errors, could you please share your site URL and any screenshots of the exact error messages you or your members are seeing?
+
+The Support Team"
+H006,true,project_request,project_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,project_request always needs a human; help center does not cover this,4298,1310,214,,"Hi Yuki,
+
+Thanks for reaching out to us.
+
+A specialist will look into this for you. Could you please share your site URL and any additional details or screenshots that might help us understand your setup?
+
+The Support Team"
+H007,true,quote_request,quote_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,quote_request always needs a human; help center does not cover this,3474,1301,276,,"Hi Chris,
+
+A specialist will look into this for you. To help us prepare an estimate for your custom map page, could you share a bit more detail?
+
+1. What specific filters would you like to include on the map?
+2. Do you have a mockup or wireframe of the layout you envision?
+3. What is your website URL?
+
+Once we have these details, we will prepare an estimate for you.
+
+The Support Team"
+H008,true,follow_up,follow_up,low,low,false,false,false,false,true,,,answered,true,,3911,1565,288,,"Hi Aisha,
+
+I am sorry for the wait in getting back to you. Here are the steps to hide banner ads on a specific static page:
+
+1. Navigate to My Content > Web Page Builder.
+2. Select the page where the ads should be hidden and click ""Edit"".
+3. Click the ""Page Options"" tab.
+4. Select ""Hide Banner Ad Modules"".
+
+https://support.brilliantdirectories.com/support/solutions/articles/12000054624-hiding-banner-ads-on-a-specific-static-page
+
+The Support Team"
+H009,true,account_security,account_security,high,high,true,true,false,false,,,,answered,true,account_security always needs a human; high risk,3714,1609,322,,"Hi Ivan,
+
+I understand you want to secure your admin account right away. You can protect your account by changing your password or logging out all active sessions. Changing your password automatically signs the admin out of every session. Here is how to log out all active sessions manually:
+
+1. Go to Settings >> Admin Accounts.
+2. Find the admin account that should be logged out.
+3. Click the Actions dropdown for that admin.
+4. Select Logout All Sessions.
+5. Confirm the action when prompted.
+
+You can read more about this here: https://support.brilliantdirectories.com/support/solutions/articles/12000079598-admin-sessions
+
+The Support Team"
+H010,true,other,other,low,low,true,true,false,false,,,empty:,not_needed,false,"other always needs a human; guard: The draft is empty ("""")",1739,1286,115,,
