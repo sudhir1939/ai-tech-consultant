@@ -21,6 +21,8 @@
   <ul>{% for i in scope.issues %}<li><b>{{ "Important" if i.severity == "high" else "Minor" }}{% if i.item_id %}, {{ i.item_id }}{% endif %}:</b> {{ i.problem }} <span class="muted">{{ i.suggestion }}</span></li>{% endfor %}
   {% for w in scope.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
 
+{% if scope.facts %}<div class="card"><h2>Good to know <span class="muted">(budget, dates, people; not shown to the client)</span></h2><ul>{% for f in scope.facts %}<li>{{ f }}</li>{% endfor %}</ul></div>{% endif %}
+
 {% if scope.questions %}<div class="card"><h2>Questions for the client</h2><ul>{% for q in scope.questions %}<li>{{ q.question }} <span class="muted">Why: {{ q.why }}</span></li>{% endfor %}</ul></div>{% endif %}
 
 <form method="post" action="/projects/{{ project.id }}/versions/{{ v.version }}">
@@ -41,6 +43,7 @@
   <p>{{ i.need }}</p>
   <ul>{% for a in i.acceptance %}<li>{{ a }}</li>{% endfor %}</ul>
   <p class="muted">{{ i.solution_note }}{% for s in i.sources %} <a href="{{ s.url }}" rel="noreferrer">{{ s.title }}</a>{{ "," if not loop.last }}{% endfor %}</p>
+  {% if i.product_questions %}<p class="muted">Asked the Knowledge Brain: {{ i.product_questions|join(" ") }}</p>{% endif %}
   <details><summary>What the client said</summary>{% for e in i.evidence %}<blockquote>"{{ e.quote }}" <a href="/meetings/{{ e.meeting_id }}#t{{ e.turn }}">line {{ e.turn }}</a>{% if not e.verified %} <span class="badge custom">not found in transcript</span>{% endif %}</blockquote>{% endfor %}</details>
   <table class="hours"><tr><th>Task</th><th>Low</th><th>Likely</th><th>High</th></tr>
   {% for t in i.tasks %}<tr><td>{{ t.title }}<br><span class="muted">{{ t.basis }}{% if t.likely != t.ai_likely %} The agent said {{ "%g"|format(t.ai_likely) }} h.{% endif %}</span></td>

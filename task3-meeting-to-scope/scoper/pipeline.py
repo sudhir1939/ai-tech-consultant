@@ -126,6 +126,7 @@ class Pipeline:
             _, baseline = self.store.version(run["project_id"], run["baseline_version"])
             scope = await self._updated_scope(run_id, notes, baseline, run["baseline_version"])
         scope.meeting_ids = [*scope.meeting_ids, *meeting_ids]
+        scope.facts = [*scope.facts, *(f for f in notes.facts if f not in scope.facts)]
         scope.prompt_version = PROMPT_VERSION
         scope.warnings += [
             f'{h.id} "{h.title}": the quote was not found in the transcript. Check that the client said it.'
@@ -172,8 +173,8 @@ class Pipeline:
         async def check(u: Usage) -> Checked:
             verdicts, answers, problems = await self.team.check_product(work, u)
             sources = {
-                item_id: list({s.url: Source(title=s.title, url=s.url) for s in a.sources}.values())
-                for item_id, a in answers.items()
+                item_id: list({s.url: Source(title=s.title, url=s.url) for a in found for s in a.sources}.values())
+                for item_id, found in answers.items()
             }
             return Checked(verdicts=verdicts, sources=sources, problems=problems)
 
@@ -218,7 +219,7 @@ def new_item(item_id: str, draft: ItemDraft, heard: list[Heard]) -> ScopeItem:
         need=draft.need,
         acceptance=draft.acceptance,
         priority=draft.priority,
-        product_question=draft.product_question,
+        product_questions=draft.product_questions,
         evidence=[
             Evidence(meeting_id=h.meeting_id, turn=h.turn, quote=h.quote, verified=h.verified)
             for h in heard if h.id in draft.covers
@@ -233,7 +234,7 @@ def apply_changes(baseline: Scope, version: int, out: ChangeOut, problems: list[
     scope.baseline_version = version
     scope.summary = f"{baseline.summary} Latest meeting: {out.summary}"
     scope.questions, scope.issues = list(out.questions), []
-    scope.out_of_scope = [*baseline.out_of_scope, *out.out_of_scope]
+    scope.out_of_scope = [x for x in baseline.out_of_scope if x.title not in out.now_included] + out.out_of_scope
     scope.warnings = list(problems)
     last_number = max((int(i.id[1:]) for i in baseline.items), default=0)  # ids are never reused
     by_id = {i.id: i for i in scope.items}
@@ -256,7 +257,7 @@ def apply_changes(baseline: Scope, version: int, out: ChangeOut, problems: list[
         if c.item is not None and c.kind != "removed":
             fresh = new_item(old.id, c.item, heard)
             old.title, old.need, old.acceptance, old.priority = fresh.title, fresh.need, fresh.acceptance, fresh.priority
-            old.product_question = fresh.product_question
+            old.product_questions = fresh.product_questions
             old.evidence = [*old.evidence, *fresh.evidence]
         if c.kind == "changed":
             old.solution = "not_checked"  # goes through the product checker and the estimator again

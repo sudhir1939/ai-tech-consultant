@@ -81,6 +81,13 @@ def test_no_source_means_no_claim_of_an_existing_feature(store: Store, project: 
     assert any("without a source" in w for w in scope.warnings)
 
 
+def test_a_setting_that_is_only_partly_confirmed_is_flagged(store: Store, project: int) -> None:
+    run(store, FakeLLM(), project, kb("partial"))
+    _, scope = store.version(project, 1)
+    assert scope.item("R1").solution == "existing_setting"
+    assert [w[:2] for w in scope.warnings] == ["R1"]
+
+
 def test_knowledge_brain_down_pauses_and_resume_does_not_repeat_work(store: Store, project: int) -> None:
     llm = FakeLLM()
     result = run(store, llm, project, kb(http_status=503))
@@ -126,6 +133,21 @@ def test_follow_up_changes_only_what_was_said(store: Store, project: int) -> Non
     assert scope.baseline_version == 1 and scope.meeting_ids == [1, 2]
     assert len(scope.item("R1").evidence) == 2  # both meetings are kept as proof
     assert store.version(project, 1)[1] == before
+
+
+def test_something_excluded_before_can_come_in_later(store: Store, project: int) -> None:
+    def app_is_back(p: str) -> object:
+        assert "- App: Dropped by the client" in p and "How many studios?" in p
+        return {**default_replies()["change"](p), "now_included": ["App"]}  # type: ignore[dict-item]
+
+    llm = FakeLLM(change=app_is_back)
+    run(store, llm, project)
+    review.approve(store, project, 1, "Lee", False)
+    store.add_meeting(project, "Follow-up", FOLLOWUP)
+    run(store, llm, project)
+    assert store.version(project, 2)[1].out_of_scope == []
+    last_review = next(p for a, p in reversed(llm.calls) if a == "reviewer")
+    assert "R2 Booking calendar (removed)" in last_review
 
 
 def test_untouched_items_are_copied_exactly(store: Store, project: int) -> None:

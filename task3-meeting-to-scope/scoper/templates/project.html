@@ -21,6 +21,8 @@
       <td>{{ v.decided_by or "" }}</td><td>{% if v.client_token %}<a href="/p/{{ v.client_token }}">proposal</a>{% else %}<span class="muted">not approved</span>{% endif %}</td></tr>
   {% endfor %}</table>
 {% else %}<p class="muted">No version yet.</p>{% endif %}
+{% if run and run.status == "done" and versions and versions[0].status in ("draft", "rejected") %}
+<form method="post" action="/projects/{{ project.id }}/run"><p><button class="ghost">Let the team write it again</button> <span class="muted">The current version is kept in the list.</span></p></form>{% endif %}
 </div>
 
 <div class="card"><h2>Meetings</h2>

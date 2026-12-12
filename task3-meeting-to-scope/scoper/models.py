@@ -49,7 +49,7 @@ class ItemDraft(BaseModel):
     need: Text
     acceptance: list[Text] = Field(min_length=1)
     priority: Priority = "should"
-    product_question: Text
+    product_questions: list[Text] = Field(min_length=1, max_length=3)
     covers: list[str] = Field(min_length=1)
 
 
@@ -97,6 +97,7 @@ class ChangeOut(BaseModel):
     changes: list[ChangeDraft] = []
     questions: list[Question] = []
     out_of_scope: list[LeftOut] = []
+    now_included: list[str] = []  # titles that were "not included" before and are part of the scope now
 
 
 # ---------- 3. Product checker ----------
@@ -198,7 +199,7 @@ class ScopeItem(BaseModel):
     need: str
     acceptance: list[str]
     priority: Priority
-    product_question: str
+    product_questions: list[str] = []
     evidence: list[Evidence] = []
     solution: Solution = "not_checked"
     solution_note: str = ""
@@ -220,6 +221,7 @@ class ScopeItem(BaseModel):
 class Scope(BaseModel):
     summary: str
     items: list[ScopeItem]
+    facts: list[str] = []  # budget, dates, who decides. For our side only, never in the proposal
     questions: list[Question] = []
     assumptions: list[str] = []
     out_of_scope: list[LeftOut] = []

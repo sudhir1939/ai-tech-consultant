@@ -40,12 +40,12 @@ from .transcript import Turn, quote_is_real, split_turns
 PROMPTS = Path(__file__).parent / "prompts"
 PROMPT_FILES = {
     "reader": "reader_v1",
-    "consultant": "consultant_v1",
-    "change": "change_v1",
-    "checker": "checker_v1",
+    "consultant": "consultant_v2",
+    "change": "change_v2",
+    "checker": "checker_v2",
     "estimator": "estimator_v1",
-    "reviewer": "reviewer_v1",
-    "writer": "writer_v1",
+    "reviewer": "reviewer_v2",
+    "writer": "writer_v2",
 }
 PROMPT_VERSION = "+".join(PROMPT_FILES.values())
 
@@ -114,6 +114,7 @@ class Team:
     # ---------- Change analyst ----------
     async def compare(self, notes: Notes, baseline: Scope, usage: Usage) -> tuple[ChangeOut, list[str]]:
         active = {i.id: i for i in baseline.items if i.active}
+        excluded = {x.title for x in baseline.out_of_scope}
 
         def check(o: ChangeOut) -> list[str]:
             covered = [c for x in (*o.changes, *o.out_of_scope, *o.questions) for c in x.covers]
@@ -123,6 +124,7 @@ class Team:
                 coverage_problems(notes, covered)
                 + [f"{i} is not an item of the approved scope" for i in touched if i not in active]
                 + [f"{i} appears in {n} changes; merge them into one" for i, n in touched.items() if n > 1]
+                + [f'now_included: "{t}" is not a title from AGREED AS NOT INCLUDED' for t in o.now_included if t not in excluded]
             )
 
         approved = "\n\n".join(render_item(i) for i in active.values())
@@ -137,23 +139,30 @@ class Team:
     # ---------- Product checker ----------
     async def check_product(
         self, items: list[ScopeItem], usage: Usage
-    ) -> tuple[list[Verdict], dict[str, KBAnswer], list[str]]:
-        answers = await asyncio.gather(
-            *(self._knowledge.ask(i.product_question, f"{i.title}. {i.need}") for i in items)
-        )
-        by_id = {i.id: a for i, a in zip(items, answers, strict=True)}
-        text = "ITEMS\n" + "\n\n".join(f"{render_item(i)}\n{render_answer(by_id[i.id])}" for i in items)
+    ) -> tuple[list[Verdict], dict[str, list[KBAnswer]], list[str]]:
+        asked = [(i, q) for i in items for q in i.product_questions]
+        answers = await asyncio.gather(*(self._knowledge.ask(q, f"{i.title}. {i.need}") for i, q in asked))
+        by_id: dict[str, list[KBAnswer]] = {i.id: [] for i in items}
+        blocks = {i.id: render_item(i) for i in items}
+        for (i, question), answer in zip(asked, answers, strict=True):
+            by_id[i.id].append(answer)
+            blocks[i.id] += f"\nQuestion: {question}\n{render_answer(answer)}"
+        text = "ITEMS\n" + "\n\n".join(blocks.values())
         out, problems = await ask_json(
             self._model_for("checker"), prompt("checker"), text, CheckerOut, usage,
             lambda o: once_each([i.id for i in items], [v.item_id for v in o.verdicts], "verdict"),
         )
         verdicts: list[Verdict] = []
         for v in out.verdicts:
+            found = by_id.get(v.item_id, [])
             claims_feature = v.solution in ("existing_setting", "setting_plus_custom")
-            # Plain-code rule: no help-center source, no claim that the product can do it.
-            if claims_feature and v.item_id in by_id and not by_id[v.item_id].sources:
+            # Plain-code rules: no help-center source, no claim that the product can do it...
+            if claims_feature and not any(a.sources for a in found):
                 problems.append(f"{v.item_id}: an existing feature was claimed without a source; treated as custom")
                 v = v.model_copy(update={"solution": "custom"})
+            # ...and "just a setting" with an open question behind it must be seen by a human.
+            elif v.solution == "existing_setting" and any(a.status != "answered" for a in found):
+                problems.append(f"{v.item_id}: called an existing setting, but the help center did not answer every question. Check it.")
             verdicts.append(v)
         return verdicts, by_id, problems
 
@@ -184,6 +193,9 @@ class Team:
         )
         questions = "\n".join(f"- {q.question}" for q in scope.questions) or "(none)"
         left_out = "\n".join(f"- {x.title}: {x.reason}" for x in scope.out_of_scope) or "(none)"
+        changes = "\n".join(f"- {i.id} {i.title} ({i.change.kind}): {i.change.what_changed}" for i in scope.items if i.change)
+        if changes:
+            items += f"\n\nCHANGES\n{changes}"
         text = f"{render_notes(notes)}\n\nSCOPE\n{items}\n\nOPEN QUESTIONS\n{questions}\n\nNOT INCLUDED\n{left_out}"
         known = {i.id for i in scope.items}
         out, _ = await ask_json(

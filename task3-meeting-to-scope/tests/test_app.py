@@ -53,6 +53,7 @@ def test_whole_flow_in_the_browser(client: TestClient) -> None:
     assert "Approved by Lee" in page and token
     proposal = client.get(token[1]).text
     assert "USD 250" in proposal  # (3 + 2) hours x 50
+    assert "Ana runs studios" in html and "Ana runs studios" not in proposal  # notes stay internal
     assert "Internal preview" not in proposal and "The agent said" not in proposal and "/learning" not in proposal
 
     client.post("/projects/1/meetings", data={"title": "Follow-up", "transcript": FOLLOWUP})

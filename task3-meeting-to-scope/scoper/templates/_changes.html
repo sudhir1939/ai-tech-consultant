@@ -1,14 +1,15 @@
 {% macro change_table(changes, scope, price) %}
-{% set names = {"new": "New (outside the agreed scope)", "changed": "Changed", "clarified": "Clarified, same work", "removed": "Removed"} %}
-<table>
-  <tr><th>Item</th><th>What</th><th class="num">Before</th><th class="num">Now</th></tr>
+{% set names = {"new": "New, quoted extra", "changed": "Changed", "clarified": "Clarified, same work", "removed": "Removed"} %}
+<p class="muted">New items and extra work on changed items are outside the agreed scope and have their own price.</p>
+<table class="stack">
+  <tr class="head"><th>Item</th><th>What</th><th class="num">Before</th><th class="num">Now</th></tr>
   {% for kind, name in names.items() %}{% for c in changes[kind] %}
   <tr><td><span class="badge {{ kind }}">{{ name }}</span><br><b>{{ c.title }}</b></td><td>{{ c.text }}</td>
-      <td class="num">{{ "%g h"|format(c.before) if kind != "new" else "" }}</td><td class="num">{{ "%g h"|format(c.after) }}</td></tr>
+      {% if kind != "new" %}<td class="num" data-label="Before">{{ "%g h"|format(c.before) }}</td>{% else %}<td></td>{% endif %}<td class="num" data-label="Now">{{ "%g h"|format(c.after) }}</td></tr>
   {% endfor %}{% endfor %}
 </table>
 <p><b>To be quoted extra: {{ "%g"|format(scope.extra.likely) }} hours{% if price(scope.extra.likely, scope) %}, {{ price(scope.extra.likely, scope) }}{% endif %}</b>
 ({{ "%g"|format(scope.extra.low) }} to {{ "%g"|format(scope.extra.high) }} hours).
-{% if scope.saved_likely %}Saved by removed or smaller items: {{ "%g"|format(scope.saved_likely) }} hours.{% endif %}
+{% if scope.saved_likely %}Saved by removed or smaller items: {{ "%g"|format(scope.saved_likely) }} h.{% endif %}
 {% if changes.same %}Not changed: {% for c in changes.same %}{{ c.title }}{{ ", " if not loop.last }}{% endfor %}.{% endif %}</p>
 {% endmacro %}

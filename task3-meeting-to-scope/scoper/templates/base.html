@@ -34,6 +34,12 @@
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; } .stat b { display:block; font-size:22px; }
   blockquote { margin:6px 0; padding-left:12px; border-left:3px solid var(--line); color:var(--muted); }
   summary { cursor:pointer; color:var(--brand); } ul { margin:6px 0; padding-left:22px; }
+  @media (max-width:600px) {
+    .card { overflow-x:auto; }
+    .stack tr { display:block; padding:10px 0; border-bottom:1px solid var(--line); } .stack tr.head { display:none; }
+    .stack td, .stack th { display:block; border:0; padding:2px 0; text-align:left; } .stack td:empty { display:none; }
+    .stack [data-label]::before { content:attr(data-label) ": "; color:var(--muted); font-weight:400; }
+  }
   @media print { header, .noprint { display:none; } body { background:#fff; } .card { border:0; padding:0; } }
 </style>
 </head>

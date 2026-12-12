@@ -28,7 +28,7 @@ Sam: Good, I will update the document and send it to you."""
 
 def item(title: str, covers: list[str]) -> dict[str, object]:
     return {"title": title, "need": f"Need {title}", "acceptance": ["It works"], "priority": "must",
-            "product_question": f"How do I set up {title}?", "covers": covers}
+            "product_questions": [f"How do I set up {title}?"], "covers": covers}
 
 
 def task(likely: float = 2) -> dict[str, object]:
