@@ -6,3 +6,9 @@ __pycache__/
 *.db-wal
 *.db-shm
 task1-knowledge-brain/data/
+
+# Meeting audio stays private
+*.mp3
+*.m4a
+*.wav
+*.mp4
