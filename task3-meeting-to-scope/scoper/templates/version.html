@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_changes.html" import change_table %}
+{% block title %}{{ project.name }}: version {{ v.version }}{% endblock %}
+{% block body %}
+{% set editable = v.status == "draft" %}
+<p><a href="/projects/{{ project.id }}">{{ project.name }}</a></p>
+<div class="row between"><h1>Version {{ v.version }}</h1><span class="badge {{ v.status }}">{{ v.status }}</span></div>
+<p class="sub">{{ scope.summary }}</p>
+{% if v.status == "approved" %}<div class="notice">Approved by {{ v.decided_by }} on {{ v.decided_at[:10] }}. Client link: <a href="/p/{{ v.client_token }}">/p/{{ v.client_token }}</a></div>{% endif %}
+
+<div class="card stats">
+  <div class="stat"><b>{{ "%g"|format(scope.total.likely) }} h</b>likely total</div>
+  <div class="stat"><b>{{ "%g"|format(scope.total.low) }} to {{ "%g"|format(scope.total.high) }} h</b>range</div>
+  <div class="stat"><b>{{ price(scope.total.likely, scope) or "no rate yet" }}</b>price</div>
+  <div class="stat"><b>{{ scope["items"]|selectattr("active")|selectattr("solution", "equalto", "existing_setting")|list|length }} of {{ scope["items"]|selectattr("active")|list|length }}</b>solved with existing settings</div>
+</div>
+
+{% if scope.baseline_version %}<div class="card"><h2>What changed since approved version {{ scope.baseline_version }}</h2>{{ change_table(changes, scope, price) }}</div>{% endif %}
+
+{% if scope.warnings or scope.issues %}<div class="card"><h2>Check before you approve</h2>
+  <ul>{% for i in scope.issues %}<li><b>{{ "Important" if i.severity == "high" else "Minor" }}{% if i.item_id %}, {{ i.item_id }}{% endif %}:</b> {{ i.problem }} <span class="muted">{{ i.suggestion }}</span></li>{% endfor %}
+  {% for w in scope.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
+
+{% if scope.questions %}<div class="card"><h2>Questions for the client</h2><ul>{% for q in scope.questions %}<li>{{ q.question }} <span class="muted">Why: {{ q.why }}</span></li>{% endfor %}</ul></div>{% endif %}
+
+<form method="post" action="/projects/{{ project.id }}/versions/{{ v.version }}">
+<fieldset style="border:0;padding:0;margin:0" {% if not editable %}disabled{% endif %}>
+<div class="card"><h2>Words for the client</h2>
+  <label for="intro">Introduction</label><textarea id="intro" name="intro">{{ scope.intro }}</textarea>
+  <label for="next_steps">Next steps</label><textarea id="next_steps" name="next_steps">{{ scope.next_steps }}</textarea>
+  <div class="row"><div><label for="rate">Hourly rate (empty: price to be confirmed)</label><input type="number" id="rate" name="rate" min="0" step="any" value="{{ scope.hourly_rate or '' }}"></div>
+  <div><label for="currency">Currency</label><input type="text" id="currency" name="currency" maxlength="3" size="4" value="{{ scope.currency }}"></div></div>
+</div>
+
+{% for i in scope["items"] %}
+<div class="card">
+  <div class="row between"><h3>{{ i.id }} {{ i.title }}</h3><span>
+    {% if i.change %}<span class="badge {{ i.change.kind }}">{{ i.change.kind }}</span>{% endif %}
+    <span class="badge">{{ i.priority }}</span> <span class="badge {{ i.solution }}">{{ labels[i.solution] }}</span></span></div>
+  {% if i.change and i.change.kind == "removed" %}<p>{{ i.change.what_changed }}</p>{% else %}
+  <p>{{ i.need }}</p>
+  <ul>{% for a in i.acceptance %}<li>{{ a }}</li>{% endfor %}</ul>
+  <p class="muted">{{ i.solution_note }}{% for s in i.sources %} <a href="{{ s.url }}" rel="noreferrer">{{ s.title }}</a>{{ "," if not loop.last }}{% endfor %}</p>
+  <details><summary>What the client said</summary>{% for e in i.evidence %}<blockquote>"{{ e.quote }}" <a href="/meetings/{{ e.meeting_id }}#t{{ e.turn }}">line {{ e.turn }}</a>{% if not e.verified %} <span class="badge custom">not found in transcript</span>{% endif %}</blockquote>{% endfor %}</details>
+  <table class="hours"><tr><th>Task</th><th>Low</th><th>Likely</th><th>High</th></tr>
+  {% for t in i.tasks %}<tr><td>{{ t.title }}<br><span class="muted">{{ t.basis }}{% if t.likely != t.ai_likely %} The agent said {{ "%g"|format(t.ai_likely) }} h.{% endif %}</span></td>
+    {% for part in ("low", "likely", "high") %}<td><input type="number" step="any" min="0" aria-label="{{ part }} hours for {{ t.title }}" name="{{ part }}:{{ t.id }}" value="{{ '%g'|format(t[part]) }}"></td>{% endfor %}</tr>{% endfor %}</table>
+  <label for="why:{{ i.id }}">If you change hours: why? (the Estimator learns from this)</label><input type="text" id="why:{{ i.id }}" name="why:{{ i.id }}" maxlength="300">
+  <label for="text:{{ i.id }}">Client reads</label><textarea id="text:{{ i.id }}" name="text:{{ i.id }}">{{ i.client_text }}</textarea>
+  <label class="check"><input type="checkbox" name="in:{{ i.id }}" {% if i.included %}checked{% endif %}> Include in the offer</label>
+  {% endif %}
+</div>
+{% endfor %}
+
+{% if scope.assumptions or scope.out_of_scope %}<div class="card"><h2>Assumptions and what is not included</h2>
+  <ul>{% for a in scope.assumptions %}<li>{{ a }}</li>{% endfor %}{% for o in scope.out_of_scope %}<li><b>Not included: {{ o.title }}.</b> {{ o.reason }}</li>{% endfor %}</ul></div>{% endif %}
+
+{% if editable %}<div class="card"><h2>Decide</h2>
+  <label for="who">Your name</label><input type="text" id="who" name="name" maxlength="100">
+  {% if scope.warnings or scope.issues %}<label class="check"><input type="checkbox" name="read_warnings"> I have read the points to check above</label>{% endif %}
+  <p class="row"><button name="action" value="save" class="ghost">Save changes</button><button name="action" value="approve">Save and approve</button>
+  <a href="/projects/{{ project.id }}/versions/{{ v.version }}/proposal">Preview the saved proposal</a></p>
+  <label for="rr">Or reject it, because</label><div class="row"><input class="grow" type="text" id="rr" name="reject_reason" maxlength="500"><button name="action" value="reject" class="danger">Reject</button></div>
+</div>{% endif %}
+</fieldset></form>
+{% endblock %}

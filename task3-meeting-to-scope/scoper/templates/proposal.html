@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_changes.html" import change_table %}
+{% block title %}Proposal: {{ project.name }}{% endblock %}
+{% block header %}{% endblock %}
+{% block body %}
+{% if preview %}<div class="notice warn noprint">Internal preview ({{ v.status }}). <a href="/projects/{{ project.id }}/versions/{{ v.version }}">Back to the review</a></div>{% endif %}
+<h1>{{ project.name }}</h1><p class="sub">Proposal for {{ project.client }}{% if scope.baseline_version %}, updated{% endif %}</p>
+<div class="card"><p>{{ scope.intro }}</p></div>
+{% if scope.baseline_version %}<div class="card"><h2>What changed since the agreed scope</h2>{{ change_table(changes, scope, price) }}</div>{% endif %}
+<div class="card"><h2>What you get</h2><table>
+  <tr><th>Item</th><th></th><th class="num">Hours</th>{% if scope.hourly_rate %}<th class="num">Price</th>{% endif %}</tr>
+  {% for i in scope["items"] if i.active %}<tr><td><b>{{ i.title }}</b>{% if i.solution == "existing_setting" %}<br><span class="muted">uses a feature you already have</span>{% endif %}</td><td>{{ i.client_text }}</td>
+  <td class="num">{{ "%g"|format(i.hours.likely) }}</td>{% if scope.hourly_rate %}<td class="num">{{ price(i.hours.likely, scope) }}</td>{% endif %}</tr>{% endfor %}
+  <tr><th>Total</th><td>Expected range: {{ "%g"|format(scope.total.low) }} to {{ "%g"|format(scope.total.high) }} hours</td><th class="num">{{ "%g"|format(scope.total.likely) }}</th>{% if scope.hourly_rate %}<th class="num">{{ price(scope.total.likely, scope) }}</th>{% endif %}</tr>
+</table>{% if not scope.hourly_rate %}<p class="muted">The price will be confirmed separately.</p>{% endif %}</div>
+{% if scope.questions %}<div class="card"><h2>Questions for you</h2><p class="muted">Your answers can change the estimate.</p><ul>{% for q in scope.questions %}<li>{{ q.question }}</li>{% endfor %}</ul></div>{% endif %}
+{% if scope.assumptions or scope.out_of_scope %}<div class="card"><h2>What this is based on</h2>
+  <ul>{% for a in scope.assumptions %}<li>{{ a }}</li>{% endfor %}</ul>
+  {% if scope.out_of_scope %}<h2>Not included</h2><ul>{% for o in scope.out_of_scope %}<li>{{ o.title }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
+<div class="card"><h2>Next steps</h2><p>{{ scope.next_steps }}</p></div>
+{% endblock %}

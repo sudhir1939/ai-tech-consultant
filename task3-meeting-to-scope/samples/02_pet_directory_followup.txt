@@ -1,0 +1,39 @@
+NOTE: SYNTHETIC SAMPLE. Written for development and tests, not a recording of a real meeting.
+This is the follow-up to 01_pet_directory_kickoff.txt and changes parts of it.
+
+[00:00:04] Sam: Morning Rosa. Just us today?
+[00:00:07] Rosa: Just us. Deepak is at the vet with Biscuit. Nothing bad, just his nails.
+[00:00:14] Sam: Good. So you've read the scope and you were happy with it. You said you had some changes.
+[00:00:21] Rosa: A few, yes. Small ones. I think they're small.
+[00:00:26] Sam: Let's hear them.
+[00:00:29] Rosa: So the spreadsheet. I sat down with it at the weekend. It's not 340 any more, it's 410, because Deepak found his old list. And I've taken out the ones that closed, so it's clean. I did that already.
+[00:00:46] Sam: Oh, brilliant. So 410 businesses, and the cleaning is done.
+[00:00:51] Rosa: Yes. And you asked about the animals. For the filter. It's dogs, cats, small animals, and also horses. We forgot horses. There are a lot of horse people up towards Harrogate.
+[00:01:04] Sam: Horses, okay. One more in the list.
+[00:01:08] Rosa: The reviews. So I thought about it and I don't want them. I had a long talk with one of the groomers and, no. It's going to be trouble. Take the reviews out.
+[00:01:21] Sam: Completely out, or later?
+[00:01:24] Rosa: Out. If I change my mind I'll tell you.
+[00:01:28] Sam: Fine. That makes it a bit smaller.
+[00:01:32] Rosa: Good, because now comes the bigger one. Booking. When somebody finds a dog walker, I want them to book right there. Pick a day, pick a time, and the walker gets it. And pay a deposit.
+[00:01:49] Sam: Okay. So booking with a calendar for each business, and a deposit paid online.
+[00:01:55] Rosa: Yes. Like when you book a haircut.
+[00:01:59] Sam: That wasn't in what we agreed, so I'd price that separately for you. Is that all right?
+[00:02:05] Rosa: I thought you might say that. Yes, tell me what it costs and then I'll decide.
+[00:02:12] Sam: Would the deposit go to you or to the business?
+[00:02:16] Rosa: Um. To the business. I think? I don't want to hold anybody's money.
+[00:02:23] Sam: That's an important detail, I'll write it down as a question.
+[00:02:28] Rosa: And while you're in there, the lost pets page. Could it also send a text message to people who live nearby? Like, a dog was lost near you.
+[00:02:40] Sam: So people would sign up with their number and their area, and get a text when a pet is lost close to them.
+[00:02:47] Rosa: Exactly. It's such a nice idea, no?
+[00:02:50] Sam: It is a nice idea. It's also extra, there's a cost for every message.
+[00:02:56] Rosa: Is there? Oh. Well, put it in and let me see.
+[00:03:01] Sam: The paid page. Last time it was fifteen pounds a month and maybe a yearly price.
+[00:03:07] Rosa: Right, so I decided. Fifteen a month or a hundred and fifty for the year. That's it.
+[00:03:14] Sam: Perfect. Two prices for the same level.
+[00:03:18] Rosa: And the sign-ups going to the Mailchimp, that's still in, yes?
+[00:03:22] Sam: Yes, that's in there already.
+[00:03:25] Rosa: Good. Don't take that out, whatever happens. I've told my sister I'm free on Sundays.
+[00:03:31] Sam: It stays. And the dog show, the fourteenth of March?
+[00:03:36] Rosa: Still the fourteenth. The booking doesn't have to be ready for that. The businesses and the search do.
+[00:03:43] Sam: Understood. I'll send you an updated version that shows what changed, and the new things with their own price.
+[00:03:50] Rosa: Lovely. Thank you Sam.

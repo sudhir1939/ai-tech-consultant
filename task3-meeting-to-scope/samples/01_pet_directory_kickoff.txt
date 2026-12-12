@@ -1,0 +1,83 @@
+NOTE: SYNTHETIC SAMPLE. Written for development and tests, not a recording of a real meeting.
+
+Sam: Hi Rosa, hi Deepak. Can you both hear me okay?
+Rosa: Yes, loud and clear. Deepak is just getting his coffee.
+Deepak: I'm here, I'm here. Sorry.
+Sam: No problem. So this is our first proper call. I'd love to hear about the business first, and then what you want from the website. I'm recording so I don't have to type, if that's fine.
+Rosa: That's fine. So, we are Happy Paws. My husband and I started it as a Facebook group for dog owners in Leeds, like six years ago. People kept asking, who's a good groomer, who walks dogs on a Sunday, which vet is open late. And we had the same answers again and again.
+Deepak: So we made a spreadsheet.
+Rosa: We made a spreadsheet, yes. It has about 340 businesses in it now. Groomers, walkers, sitters, vets, trainers. And last spring we moved it to the directory website on your platform, but honestly we only did the basics.
+Sam: So the site is live today?
+Rosa: It's live. It's a bit sad, but it's live. We typed in about 60 of them by hand and then we gave up.
+Sam: Okay. So 60 businesses on the site, and 340 in the spreadsheet.
+Rosa: Right. So that is the first thing really. I want all of them on there. I cannot type in another 280 by hand, I will lose my mind.
+Sam: Understood. What does the spreadsheet have for each business?
+Deepak: Name, phone, the area, what they do, a website if they have one. Email for maybe half of them. No pictures.
+Rosa: Some of them are out of date, to be fair. I'd say one in ten has closed.
+Sam: Good to know. Who would clean that up?
+Rosa: Oh. Me, I suppose. Let me think about that.
+Sam: Sure. What else?
+Rosa: The search. People complain about the search. It needs to be better.
+Sam: When they say that, what do they mean? What do they type in?
+Rosa: Well, they want somebody near them. So they put in their postcode and they want to see who is, I don't know, within five miles. And now they just get a list of everybody in Leeds.
+Deepak: And a map. They want to see it on a map. I want to see it on a map.
+Rosa: And then, by type of animal. Because some walkers only do small dogs, and some of the sitters take cats, some don't. We get so many messages about cats.
+Sam: So filter by animal type.
+Rosa: Yes. Dogs, cats, small animals like rabbits. Maybe that's it.
+Deepak: And emergency. For vets. Who is open at night.
+Rosa: Oh yes, that's a big one. When your dog eats chocolate at eleven at night, you do not want to phone ten vets. A button or something, open now, emergency vets.
+Sam: That's a lovely idea, actually. Do you know the opening hours of the vets?
+Rosa: Not in the spreadsheet, no. They'd have to tell us. Or put it in themselves.
+Sam: Right, which brings me to, do the businesses log in themselves today?
+Rosa: No. Nobody logs in except me. But I want them to. I want them to claim their page and fix it themselves. Their phone number, their photos, their opening times.
+Deepak: And then pay us.
+Rosa: Deepak.
+Deepak: What? That's the plan.
+Rosa: It is the plan. So, the basic page is free. And then we thought maybe fifteen pounds a month for a better page. At the top of the results, with photos, with a button to send a message. We already have a Stripe account because of the calendar we sell at Christmas.
+Sam: Okay, so a free level and a paid level at fifteen pounds a month, paid through Stripe.
+Rosa: Yes. And maybe a yearly price, with a bit off. I don't know yet.
+Sam: That's fine, we can leave the exact prices to you. Would a business be able to switch from free to paid on their own?
+Rosa: They have to. I don't want to do anything by hand. That's the whole point.
+Sam: Got it. What about reviews?
+Rosa: Yes! Reviews. People ask for that constantly. Stars and a comment. But I'm scared of it.
+Sam: Why scared?
+Rosa: Because two groomers here hate each other, and they will write horrible things about each other. I want to see a review before it goes up.
+Sam: So you approve every review first.
+Rosa: Yes. Every single one.
+Deepak: And could we do an app? Like a proper app in the app store?
+Rosa: We talked about this, Deepak.
+Deepak: I know, but people like apps.
+Rosa: It's too much money. Let's not do the app. The website has to work well on the phone, that's what matters. Seven out of ten people are on their phone.
+Sam: So no app, but the site must be good on a phone.
+Rosa: Yes. Right now the buttons are tiny. My mum can't press them.
+Sam: Noted. Do you send out emails to people today, a newsletter?
+Deepak: We have a Mailchimp. About 2,100 people.
+Rosa: I'd like it if people can sign up on the website and they just land in the Mailchimp. At the moment there's a form and I copy the addresses over on a Sunday night with a glass of wine.
+Sam: Let's get your Sundays back. So new sign-ups go to Mailchimp by themselves.
+Rosa: Please.
+Sam: Anything about the look? Colours, logo?
+Rosa: The logo is blurry on the new site, I don't know why. It's fine on Facebook. And I'd like it to be more, modern? Friendlier. Right now it looks like an accountant.
+Deepak: No offence to accountants.
+Rosa: My cousin is an accountant. She'd agree.
+Sam: Do you have a site you like the look of?
+Rosa: I'll send you two or three. I'll send them tonight.
+Sam: Great. And timing, is there a date in your head?
+Rosa: There's the Leeds Dog Show on the fourteenth of March. We have a stand there. It would be amazing to have it all ready by then. If not everything then at least the businesses and the search.
+Sam: Okay. I'll take that back to the team, I won't promise a date today. And the budget?
+Rosa: So, honestly, we are small. We have about two and a half thousand pounds. Total. If it's more then we have to do it in pieces.
+Sam: That helps, thank you. It means we should use as much as possible of what the platform already does, and only build what it can't.
+Deepak: That sounds sensible.
+Sam: Who makes the final decision, the two of you together?
+Rosa: Me. Deepak has opinions. I decide.
+Deepak: This is true.
+Sam: Last one from me. Is there anything that went wrong with the site that we should know about?
+Rosa: The contact form. Somebody told me they wrote to us and we never got it. I don't know if that's once or always.
+Sam: We'll look at that. Okay. I'll write this up, and you'll get a document with what we understood, some questions, and what it would take.
+Rosa: Perfect. Oh, one more thing, sorry. The lost pets.
+Sam: Lost pets?
+Rosa: On Facebook the thing people love most is when someone posts a lost dog and everybody shares it. I'd love a page where people can post a lost pet with a photo and where it was last seen. And when it's found, it comes down.
+Sam: Would they need to log in to post one?
+Rosa: No, no. If your dog's gone you're in a panic. It has to be simple. But I don't want rubbish on there either.
+Sam: Okay. I've got it. Thank you both, this was really useful.
+Deepak: Thank you, Sam.
+Rosa: Thanks Sam. Bye. Bye bye.

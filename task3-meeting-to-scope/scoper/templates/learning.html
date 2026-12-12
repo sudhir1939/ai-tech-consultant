@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Learning</h1>
+<p class="sub">When a person corrects hours and the version is approved, the Estimator sees that correction next time.</p>
+<div class="card"><h2>Is it getting better?</h2>
+{% if history %}<table><tr><th>Approved</th><th>Project</th><th class="num">Tasks</th><th class="num">Corrected</th><th class="num">Hours moved by people</th></tr>
+{% for h in history %}<tr><td>{{ h.date }}</td><td>{{ h.project }}, version {{ h.version }}</td><td class="num">{{ h.tasks }}</td><td class="num">{{ h.edited }}</td><td class="num">{{ h.moved_pct }}%</td></tr>{% endfor %}</table>
+<p class="muted">0% means the hours were approved unchanged. If the number rises after a lesson, switch that lesson off.</p>
+{% else %}<p class="muted">Nothing approved yet.</p>{% endif %}</div>
+<div class="card"><h2>Lessons</h2>
+{% if lessons %}<table><tr><th>Task</th><th class="num">Agent</th><th class="num">Person</th><th>Why</th><th></th></tr>
+{% for l in lessons %}<tr><td>{{ l.task }}<br><span class="muted">{{ labels[l.solution] }}, by {{ l.author }}</span></td><td class="num">{{ "%g h"|format(l.ai_hours) }}</td><td class="num">{{ "%g h"|format(l.human_hours) }}</td><td>{{ l.reason }}</td>
+<td>{% if l.version_status != "approved" %}<span class="muted">waits for approval</span>{% else %}<form method="post" action="/learning/{{ l.id }}"><input type="hidden" name="active" value="{{ 0 if l.active else 1 }}"><button class="ghost">{{ "Switch off" if l.active else "Switch on" }}</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No corrections yet.</p>{% endif %}</div>
+{% endblock %}

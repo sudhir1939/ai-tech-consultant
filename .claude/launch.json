@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "task2-inbox-agent", "start"],
       "port": 8002
+    },
+    {
+      "name": "meeting-to-scope",
+      "runtimeExecutable": "C:\\Users\\sudhi\\Projects\\ai-tech-consultant\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "--app-dir", "task3-meeting-to-scope", "--factory", "scoper.app:create_app", "--port", "8003"],
+      "port": 8003
     }
   ]
 }

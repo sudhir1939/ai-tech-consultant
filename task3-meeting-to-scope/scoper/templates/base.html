@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if refresh %}<meta http-equiv="refresh" content="5">{% endif %}
+<title>{% block title %}Meeting to Scope{% endblock %}</title>
+<style>
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#f6f8fb; --brand:#2952cc;
+          --ok:#1d7a46; --okbg:#e7f6ee; --warn:#8a5a00; --warnbg:#fff4dc; --bad:#a3262a; --badbg:#fdecec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .bar, main { max-width:960px; margin:0 auto; padding:14px 20px; }
+  .bar { display:flex; gap:24px; align-items:center; } .logo { font-weight:700; }
+  nav a { color:var(--muted); text-decoration:none; margin-right:16px; }
+  main { padding:24px 20px 60px; } a { color:var(--brand); }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:18px; margin:0 0 10px; } h3 { font-size:16px; margin:0; }
+  .sub, .muted { color:var(--muted); } .muted { font-size:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:10px 0 4px; } label.check { font-weight:400; }
+  textarea, input[type=text], input[type=number] { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { min-height:70px; resize:vertical; } textarea.tall { min-height:200px; }
+  .hours input { width:76px; padding:4px 6px; }
+  button, .button { font:inherit; padding:9px 18px; border-radius:8px; border:1px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; text-decoration:none; display:inline-block; }
+  .ghost { background:#fff; color:var(--brand); } .danger { background:#fff; color:var(--bad); border-color:var(--bad); }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; } .grow { flex:1; min-width:180px; } .between { justify-content:space-between; }
+  .badge { display:inline-block; font-size:13px; font-weight:600; padding:2px 10px; border-radius:99px; background:#eef1f6; color:var(--muted); }
+  .existing_setting, .approved, .done, .removed { background:var(--okbg); color:var(--ok); }
+  .setting_plus_custom, .draft, .paused, .running, .changed { background:var(--warnbg); color:var(--warn); }
+  .custom, .failed, .rejected, .not_checked, .new { background:var(--badbg); color:var(--bad); }
+  .notice { padding:10px 14px; border-radius:8px; margin:12px 0; background:#e9effd; } .notice.warn { background:var(--warnbg); } .notice.bad { background:var(--badbg); color:var(--bad); }
+  table { width:100%; border-collapse:collapse; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; } .num { text-align:right; white-space:nowrap; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; } .stat b { display:block; font-size:22px; }
+  blockquote { margin:6px 0; padding-left:12px; border-left:3px solid var(--line); color:var(--muted); }
+  summary { cursor:pointer; color:var(--brand); } ul { margin:6px 0; padding-left:22px; }
+  @media print { header, .noprint { display:none; } body { background:#fff; } .card { border:0; padding:0; } }
+</style>
+</head>
+<body>
+{% block header %}<header><div class="bar"><span class="logo">Meeting to Scope</span>
+  <nav><a href="/">Projects</a><a href="/learning">Learning</a><a href="/docs">API docs</a></nav></div></header>{% endblock %}
+<main>{% if msg %}<div class="notice" role="status">{{ msg }}</div>{% endif %}{% block body %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ meeting.title }}{% endblock %}
+{% block body %}
+<p><a href="/projects/{{ meeting.project_id }}">Back to the project</a></p>
+<h1>{{ meeting.title }}</h1>
+<div class="card"><table>{% for t in turns %}<tr id="t{{ t.n }}"><td class="muted">{{ t.n }}</td><td><b>{{ t.speaker }}</b></td><td>{{ t.text }}</td></tr>{% endfor %}</table></div>
+{% endblock %}
