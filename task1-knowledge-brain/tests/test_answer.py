@@ -152,3 +152,9 @@ def test_parse_model_reply_accepts_fenced_json_and_rejects_bad_status() -> None:
     assert parse_model_reply('```json\n{"status":"answered","answer":"x [S1]","citations":["S1"]}\n```').status == "answered"
     with pytest.raises(ValueError):
         parse_model_reply('{"status":"maybe","answer":"x"}')
+
+
+def test_no_expert_is_mentioned_when_no_task_was_opened(conn) -> None:  # type: ignore[no-untyped-def]
+    service = AnswerService(conn, Searcher(conn), FakeLLM([reply("insufficient_evidence", "n/a", [])]))
+    r = asyncio.run(service.answer(QueryRequest(question="Do you sell gift cards?", create_escalation=False)))
+    assert r.escalation_id is None and "expert" not in r.answer

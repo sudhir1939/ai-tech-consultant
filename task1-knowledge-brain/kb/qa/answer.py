@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS query_log (
 """
 
 NOT_COVERED = "The help center does not cover this question, so it has been passed to a human expert."
+NOT_COVERED_NO_TASK = "The help center does not cover this question."  # when the caller wants no expert task
 
 
 def load_prompt(version: str = PROMPT_VERSION) -> str:
@@ -184,6 +185,9 @@ class AnswerService:
             escalation_id = create_escalation(
                 self.conn, request.question, reason, [h.chunk_id for h in hits[:5]]
             )
+
+        if answer == NOT_COVERED and escalation_id is None:
+            answer = NOT_COVERED_NO_TASK
 
         sources = [
             SourceRef(
