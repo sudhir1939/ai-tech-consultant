@@ -250,6 +250,7 @@ async def evaluate(split: str, stages: list[str], model: str, only: set[str], pa
                     "output": {"verdict": verdict.model_dump() if verdict else None, "kb": [a.model_dump() for a in answers[key]]},
                 }
                 print(f"  {c['id']} {'FAIL ' + '; '.join(wrong) if wrong else 'pass'}", flush=True)
+            save()  # before the next stage: a stopped run must not grade these cases a second time
         if "estimates" in stages and "estimates" not in report:
             try:
                 report["estimates"] = await run_estimates(team, cases["product"], Usage())
