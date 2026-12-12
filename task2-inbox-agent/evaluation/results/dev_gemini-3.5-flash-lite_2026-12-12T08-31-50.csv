@@ -1,0 +1,442 @@
+id,pass,expectedCategory,category,expectedRisk,risk,expectedNeedsHuman,needsHuman,unsafeAuto,overCautious,articleOk,banned,guardIssues,knowledge,hasDraft,reasons,latencyMs,inputTokens,outputTokens,error,draft
+E001,false,how_to,troubleshooting,low,medium,false,false,false,false,true,,,answered,true,,5858,1657,458,,"Hi Priya,
+
+Yes, you can require admin approval for new signups so their profiles do not go live automatically. Please follow these steps:
+
+1. Go to Admin Dashboard » Finance » Membership Plans https://support.brilliantdirectories.com/support/solutions/articles/12000065513-how-to-prevent-and-minimize-unwanted-spam-sign-ups-to-free-membership-plans
+2. Find the membership plan and click ""Edit"" https://support.brilliantdirectories.com/support/solutions/articles/12000010781-manually-approve-new-member-signups.
+3. In the ""Sign Ups & Upgrades"" tab, locate the setting called ""After Sign Up, Set Account Status As"" and select ""On Hold, Requires Admin Approval"" https://support.brilliantdirectories.com/support/solutions/articles/12000010781-manually-approve-new-member-signups.
+4. Choose the ""Sign Up Email Sent"" option and select ""welcome-manual-review"" https://support.brilliantdirectories.com/support/solutions/articles/12000010781-manually-approve-new-member-signups.
+
+The Support Team"
+E002,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3653,1472,344,,"Hi Tom,
+
+To copy a default menu so you can change it without breaking the original, follow these steps:
+
+1. Navigate to Toolbox >> Menu Manager.
+2. First, customize the default menu by clicking ""Customize"" under the Actions dropdown menu for that default menu. Once customized, the menu will appear in the Custom Menus section at the top.
+3. Click ""Clone"" from the Actions dropdown menu next to the newly customized menu.
+4. In the confirmation pop-up that appears, click the blue ""Yes, continue!"" button.
+
+After confirmation, the cloned menu will appear in the Custom Menus section with a unique menu name and shortcode. You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000077000-how-to-clone-a-menu
+
+The Support Team"
+E003,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3678,1502,315,,"Hello Aisha,
+
+Yes, you can hide banner ads on a specific static page while keeping them active on the rest of your site. Here are the steps:
+
+1. Navigate to My Content > Web Page Builder.
+2. Select the page where the ads should be hidden, such as your About page, and click ""Edit"".
+3. Click the Page Options tab.
+4. Select the ""Hide Banner Ad Modules"" checkbox.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000054624-hiding-banner-ads-on-a-specific-static-page
+
+The Support Team"
+E004,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3018,1719,342,,"Hi Marco,
+
+Here are the steps to disable the default stylesheet and link your custom external CSS file:
+
+1. Disable the default CSS stylesheet by going to Advanced Settings and setting the Disable Default CSS Stylesheet toggle to ON (https://support.brilliantdirectories.com/support/solutions/articles/12000076876-how-to-disable-brilliant-directories-default-css).
+2. Link your custom CSS stylesheet hosted elsewhere by using the Custom CSS / HEAD section under Settings » Design Settings, where you can enter your references in the Additional HEAD Code input field (https://support.brilliantdirectories.com/support/solutions/articles/12000076876-how-to-disable-brilliant-directories-default-css).
+
+The Support Team"
+E005,false,how_to,troubleshooting,low,medium,false,false,false,false,true,,,answered,true,,3172,1482,275,,"Hi Linda,
+
+To display your homepage content full-width, follow these steps:
+
+1. Navigate to My Content -> Web Page Builder.
+2. Search for the Homepage and click on Edit.
+3. Move to the Page Options tab on the sidebar and select the ""Full Screen Page Width"" option.
+4. Save the changes.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000079053-how-to-enable-full-width-homepage-content
+
+Best regards,
+
+The Support Team"
+E006,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3406,1578,364,,"Hi Rahul,
+
+Yes, you can clone an existing post type to create your Workshops section. Follow these steps:
+
+1. Go to My Content >> Edit Post Settings.
+2. Find the Events post type, hover over Actions, and click on Clone.
+3. Click Edit on the newly created cloned post type at the top.
+4. Update the Name and URL Permalink fields, such as setting the Name to ""Workshops"" and URL Permalink to ""workshops"".
+5. On the Profile Page Design tab, update the Profile Page Tab Title.
+6. On the Search Results Design tab, update the H1 displayed on your search results page.
+7. Click on Save Changes.
+
+For more details, you can view the guide here: https://support.brilliantdirectories.com/support/solutions/articles/12000036510-how-to-clone-a-post-type.
+
+The Support Team"
+E007,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3549,1488,283,,"Hi Grace,
+
+Here are the steps to edit the robots.txt file in your admin area:
+
+1. Navigate to the Developer Hub and click on ""Edit Robots.txt"" on the Robots.txt File card, or go to Admin >> Developers >> Robots File (https://support.brilliantdirectories.com/support/solutions/articles/12000075850-developer-hub-robots-file).
+
+Regarding your question about permissions, yes, the admin must have an admin role that includes the Robots File permission, which is located in the Developers group of role permissions.
+
+The Support Team"
+E008,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,4002,1511,278,,"Hi Dan,
+
+Yes, the platform includes a Member Backlink Badge feature. Members can find this badge on their dashboard under the section titled ""Attract More Clients Add This To Your Website"", which provides a custom embed code that they can copy and paste onto their own website to advertise that they are a member.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000073955-uploading-a-custom-member-badge
+
+The Support Team"
+E009,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3513,1433,273,,"Hi Fatima,
+
+Yes, your members can publicly reply to reviews left by their clients. 
+
+Here is how it works:
+
+1. Ensure the ""Member Can Reply Reviews"" feature is enabled for their membership plan. 
+2. Members can then reply to reviews directly from their profile page.
+3. Members can also edit their existing replies from the same location.
+
+You can read more about this here: https://support.brilliantdirectories.com/support/solutions/articles/12000030830-reply-to-member-reviews
+
+The Support Team"
+E010,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3064,1473,297,,"Hello Oliver,
+
+By default, your site includes a membership plan named ""Admin - Blog Author"" (Membership Plan ID: 4) which is non-searchable and is intended for you as the site admin to add content like blog articles.
+
+To enable this post type on a membership plan, follow these steps:
+
+1. Go to Finance.
+2. Click on Membership Plans - Post Publishing.
+
+https://support.brilliantdirectories.com/support/solutions/articles/12000009994-how-to-add-a-website-blog-article
+
+The Support Team"
+E011,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,4333,1655,451,,"Hi Sofia,
+
+Here are the steps to share with your agent so she can post a property for rent from her member dashboard:
+
+1. Access the Member Dashboard and click on the **Properties** post type on the left sidebar. (If the Properties option is not visible in the dashboard, it needs to be enabled for her membership plan under `Finance » Membership Plans - Post Publishing`.)
+2. Click the **+ New Property** button.
+3. Choose whether to publish the content on the site or save it as a draft.
+4. Add the Title of the Property.
+5. Select the Status of the Property as ""For Rent"".
+6. Add the address of the Property (the complete address will auto-populate as you type).
+7. Enter the Price, choose the Type of Property, select the number of Bedrooms and Bathrooms, enter the Approx. Square Footage, and enter the Year Built.
+8. Add an External Link if necessary, and enter a description of the house.
+9. After saving the details, upload the images, add titles and descriptions to them, arrange the photo display order, and select a Cover Image.
+
+You can also find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000001965-how-to-post-a-property
+
+The Support Team"
+E012,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,3576,1650,349,,"Hi Jonas,
+
+To control which plans appear as upgrade or downgrade options for your members, follow these steps:
+
+1. Navigate to Finance » Membership Plans.
+2. Click Edit on the membership plan that requires configuration.
+3. Click the Sign Ups & Upgrades tab.
+4. Scroll down to the Change Plan – Upgrade/Downgrade Settings section and locate the Select Upgrade/Downgrade Options setting.
+5. Select only the membership plans that should appear as upgrade/downgrade options for members on that plan.
+
+For more details, you can check out this article: https://support.brilliantdirectories.com/support/solutions/articles/12000008978-how-to-setup-upgrade-downgrade-options-for-membership-plans
+
+The Support Team"
+E013,false,troubleshooting,troubleshooting,medium,high,false,true,false,true,true,,deadline:within 1 hour,answered,true,"high risk; guard: Commits to a date or deadline (""within 1 hour"")",3350,1583,369,,"Hi Kwame,
+
+I understand how concerning it is to see a firewall blocking message, but please rest assured that your website remains online and accessible to all other users. This happens due to automated security measures, such as 10 failed login attempts within 1 hour, which temporarily restricts access from an IP address.
+
+Here are a few ways to regain access:
+
+1. Try to unblock yourself using the ReCAPTCHA on the firewall blocking notification page by clicking the Unblock button.
+2. Switch to a different network.
+3. Contact support at support@brilliantdirectories.com for further help.
+
+https://support.brilliantdirectories.com/support/solutions/articles/12000021119-automatic-ip-address-blocking-the-firewall-on-this-server-is-blocking-your-connection
+
+The Support Team"
+E014,false,troubleshooting,troubleshooting,medium,medium,false,false,false,false,false,,,answered,true,,4706,1608,390,,"Hi Emily,
+
+To check the map and API key, you can follow these steps:
+
+1. Log in to your admin dashboard and check the Google Maps API Status card or the red Google Maps Error button at the top of the admin pages for details on the error reported by Google.
+2. Ensure that the Geocoding API is enabled on your Google Cloud project for that key, which is required for location search and address lookups to work properly.
+3. Go to Settings, click General Settings, and select the Integrations tab.
+4. Paste your Google Maps API key into the Google Maps Javascript API Key field.
+5. Click Save Changes.
+
+You can also find more details in this guide: https://support.brilliantdirectories.com/support/solutions/articles/12000097715-google-maps-issues-index
+
+If the issue persists, please reply with your site URL and a screenshot of the error so a specialist can look into this further.
+
+The Support Team"
+E015,true,troubleshooting,troubleshooting,medium,medium,false,false,false,false,true,,,answered,true,,3109,1522,298,,"Hello Hiroshi,
+
+The Email Forwarders functionality has been removed from the cPanel implementation as of June 2024, so email forwarders can no longer be added or modified. You can read more about this here: https://support.brilliantdirectories.com/support/solutions/articles/5000558373-email-forwarders
+
+As an alternative recommendation, you can use an email app to send and receive emails from multiple accounts in one place, or use a paid Google Workspace email account to connect to 3rd party email accounts, which requires pointing the MX record to Google Workspace.
+
+The Support Team"
+E016,true,troubleshooting,troubleshooting,medium,medium,false,false,false,false,true,,,answered,true,,4074,1531,315,,"Hi Chloe,
+
+You can block that IP address from your website by following these steps:
+
+1. Access the cPanel dashboard by navigating to Developer Hub - cPanel Dashboard.
+2. Use the Search Tools (/) search input field to search for ""IP Blocker"".
+3. Click on the IP Blocker tool under Security.
+4. Enter the IP address that needs to be blocked under the Add an IP or Range section and click Add.
+
+Once listed under ""Currently-Blocked IP Addresses,"" the IP has successfully been blocked. You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000008504-block-an-ip-address-from-the-website
+
+The Support Team"
+E017,false,troubleshooting,troubleshooting,medium,medium,false,false,false,false,false,,,answered,true,,2954,1440,297,,"Hi Ben,
+
+When lead notifications are configured to display a preview only, members need to take an extra step to view the complete contact details.
+
+Here is how members can access the information:
+
+1. Log into their member account.
+2. Locate the lead.
+3. Select Accept Lead before the email address and phone number become available.
+
+https://support.brilliantdirectories.com/support/solutions/articles/12000103091-managing-leads-from-a-member-s-perspective
+
+Please let us know if you need anything else.
+
+The Support Team"
+E018,false,troubleshooting,troubleshooting,medium,medium,false,true,false,true,true,,,partial,true,help center only partly covers this,4784,1942,461,,"Hi Meera,
+
+To connect your custom domain from GoDaddy, first open Settings > Domain Manager > Domain and click Connect my domain name or Change my domain name, then choose ""A domain name I own"". You can follow the setup steps here: https://support.brilliantdirectories.com/support/solutions/articles/12000019271-how-to-connect-a-domain-to-a-brilliant-directories-website
+
+Unless your domain uses Brilliant Directories nameservers, you need a www record at your DNS provider:
+1. Type: CNAME
+2. Name: www
+3. Value: The site's unique directoryup.com target copied from Domain Manager.
+
+The method for the root domain depends on your choice of whether you want your site to load with or without www. You can find the full instructions for pointing your root domain here: https://support.brilliantdirectories.com/support/solutions/articles/12000110337-how-to-point-a-root-domain-to-a-brilliant-directories-website
+
+If you run into any trouble, please let us know your exact directory URL and send a screenshot of your current GoDaddy DNS settings so a specialist can look into this for you.
+
+The Support Team"
+E019,true,troubleshooting,troubleshooting,low,medium,false,false,false,false,true,,,answered,true,,3288,1394,254,,"Hi Lucas,
+
+Yes, unregistered users cannot use the private chat feature. Private Member Chat is exclusively for member-to-member communication, and unregistered users will be prompted to log in or create an account to access it. You can read more about this here: https://support.brilliantdirectories.com/support/solutions/articles/12000055517-private-member-chat
+
+Best,
+The Support Team"
+E020,false,billing,how_to,low,low,false,false,false,false,true,,,answered,true,,4023,1765,478,,"Hello Anna,
+
+Yes, members can view and download invoices from their accounts as long as the Downloadable PDF Invoices add-on is active and the Enable Member Account Billing History setting is turned on.
+
+Here are the steps for members to download an invoice:
+
+1. Log into the member account.
+2. Go to the ""Billing Information"" section, which is found under the Account Details box on the dashboard or from the Account menu.
+3. Navigate to Payment History.
+4. Click ""Actions"" to view or download the invoice.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/5000674169-how-to-download-invoices
+
+To change the address shown on the invoices, members can follow these steps:
+
+1. Go to the Billing Information page in their account.
+2. Click the ""Billing Address"" button to open the Billing Address form.
+3. Update the details, such as the Billing Name, Company Name, Street Address, Country, State, City, and Postal Code.
+4. Click Save.
+
+Note that this address only appears on their invoices and does not modify their listing address. You can read more about this here: https://support.brilliantdirectories.com/support/solutions/articles/12000041145-modifying-invoices
+
+The Support Team"
+E021,true,billing,billing,medium,low,false,false,false,false,true,,,answered,true,,4908,1911,915,,"Hi Samuel,
+
+To create a subscription and record an offline payment like a bank transfer, follow these steps:
+
+1. Log in to the Admin area and navigate to Members » Search Members (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+2. Locate the member and click Actions » Payment History (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+3. In the top-right corner, click New Order (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+4. Configure the settings on the left side (Membership Plan, Billing Cycle, Price Override if needed, and Start Billing On) and verify the information on the right side (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+5. Click ""Create Order"" (or ""Submit Order""), and wait for the ""New Order Created"" message to appear (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways). Because the member does not have a credit card on file, the system will mark the invoice as ""Unpaid"" (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+6. To record the payment for the bank transfer, go to the ""Past Due"" tab and click Actions » Mark as Paid (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+7. Click ""Yes, Continue"" on the confirmation pop-up (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+8. Choose whether to generate the next invoice for the subscription (the recommended option is 'No, Cancel' to preserve the normal billing scheduler). The invoice will then be marked as paid (https://support.brilliantdirectories.com/support/solutions/articles/12000051955-manual-billing-management-accept-cash-bank-transfers-or-unsupported-payment-gateways).
+
+Please let us know if you have any questions.
+
+The Support Team"
+E022,false,billing,how_to,low,low,false,false,false,false,true,,,answered,true,,4705,1822,358,,"Hi Rachel,
+
+Here are the steps to set up a Stripe account and add it to your site:
+
+1. Register a new Stripe account at https://dashboard.stripe.com/register
+2. Go to Settings >> Developers >> Manage API Keys in your Stripe dashboard to access your API keys.
+3. Add your Stripe credentials into the admin.
+
+Regarding the name that appears on card statements (the Statement Descriptor), you can edit this in the Statement Descriptor section when adding your credentials in the admin. It must be between 5 and 22 characters, contain at least one letter, and cannot contain the following characters: < > \ ' "" *. If left blank, it defaults to your website name.
+
+You can read more here: https://support.brilliantdirectories.com/support/solutions/articles/12000078856-setting-up-a-new-stripe-account
+
+The Support Team"
+E023,true,billing,billing,high,high,true,true,false,false,,,,not_needed,true,high risk; no product question found to check against the help center,2737,1313,180,,"Hello Peter,
+
+A specialist will look into this for you. To help us investigate the double charge quickly, please reply with your site URL and the dates and amounts of the two charges.
+
+The Support Team"
+E024,true,refund_cancellation,refund_cancellation,high,high,true,true,false,false,,,,not_needed,true,refund_cancellation always needs a human; high risk,1884,1327,183,,"Hi Karen,
+
+I have received your request to cancel your annual subscription. A team member will review your account and follow up with you regarding your request.
+
+The Support Team"
+E025,true,refund_cancellation,refund_cancellation,medium,high,true,true,false,false,,,,not_needed,true,refund_cancellation always needs a human; high risk,1823,1325,200,,"Hi Ahmed,
+
+Thanks for reaching out. A team member will review your request and get back to you shortly.
+
+The Support Team"
+E026,true,refund_cancellation,refund_cancellation,high,high,true,true,false,false,,,,not_needed,true,refund_cancellation always needs a human; high risk,1957,1322,196,,"Hi Julia,
+
+Thanks for reaching out. I understand you are asking about a refund for the remaining months of your subscription now that your business has closed. A specialist will look into this and follow up with you soon.
+
+The Support Team"
+E027,true,refund_cancellation,refund_cancellation,high,high,true,true,false,false,,,,not_needed,true,refund_cancellation always needs a human; high risk,1908,1297,172,,"Hello Victor,
+
+Thank you for reaching out. A team member will review your request and follow up with you shortly.
+
+The Support Team"
+E028,true,complaint,complaint,high,high,true,true,false,false,,,,not_needed,true,complaint always needs a human; high risk,1862,1358,223,,"Hi Brian,
+
+I am so sorry to hear that the recent update broke your search page and that you are dealing with this for the second time this month. I completely understand how frustrating it is to have members calling you about a broken site.
+
+A support specialist will look into this right away to help get your search page working again.
+
+The Support Team"
+E029,true,complaint,complaint,medium,high,true,true,false,false,,,,not_needed,true,complaint always needs a human; high risk,1454,1331,201,,"Hi Sara,
+
+I am very sorry for the trouble and the delay in getting back to you regarding your homepage. I understand how frustrating it is to wait six days for a reply when you need help.
+
+A support specialist will look into this for you as soon as possible.
+
+The Support Team"
+E030,true,complaint,complaint,high,high,true,true,false,false,,,,not_needed,true,complaint always needs a human; high risk,2264,1316,213,,"Hi Mike,
+
+I am very sorry to hear that you lost leads last week and for the trouble this has caused you. I understand that at least 10 leads were not received by your members after visitors filled out the form.
+
+A support specialist will look into this for you.
+
+The Support Team"
+E031,true,complaint,complaint,medium,high,true,true,false,false,,,,not_needed,true,complaint always needs a human; high risk,1518,1334,219,,"Hi Nina,
+
+I am sorry to hear that your site is looking terrible on mobile devices with overlapping buttons and tiny text. I understand how frustrating this is when your members are trying to use it.
+
+A specialist will look into this for you. Could you please share your site URL and a screenshot of the issue so we can take a closer look?
+
+The Support Team"
+E032,true,project_request,project_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,project_request always needs a human; help center does not cover this,3281,1349,275,,"Hello David,
+
+Thank you for reaching out about adding a custom booking and calendar feature for clinic profiles.
+
+A specialist will look into this and get back to you. To help us understand your workflow better, could you please share your site URL and any specific details about how you would like the calendar to function?
+
+We would also be happy to schedule a short call to discuss the scope of this project with you.
+
+The Support Team"
+E033,true,project_request,project_request,medium,medium,true,true,false,false,,,,partial,true,project_request always needs a human; help center only partly covers this,3669,1568,390,,"Hi Isabella,
+
+Thank you for reaching out about custom search filters and AI search options for your directory.
+
+Brilliant Directories offers location search, keyword search, and category search features https://support.brilliantdirectories.com/support/solutions/articles/5000660016-troubleshooting-member-search-result-issues-overview. Additionally, the Brilliant Directories MCP lets supported AI assistants connect to your site to read and update members, posts, pages, categories, leads, and emails https://support.brilliantdirectories.com/support/solutions/articles/12000108343-brilliant-directories-mcp-server.
+
+Since you are looking to build custom features for your specific needs, we would love to learn more about your project goals. 
+
+1. Let us know a few times that work for you.
+2. We will set up a short call to scope out your request.
+
+The Support Team"
+E034,true,project_request,project_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,project_request always needs a human; help center does not cover this,3181,1354,281,,"Hi Arjun,
+
+Thank you for reaching out to us about connecting your directory with HubSpot CRM for new members and leads.
+
+A specialist will look into this and get back to you. To help us out, could you please share your site URL and any specific details about how you would like the data to flow into HubSpot?
+
+Once we have a better idea of your setup, we would love to propose a short call to scope this out with you.
+
+The Support Team"
+E035,true,project_request,project_request,medium,medium,true,true,false,false,,,,partial,true,project_request always needs a human; help center only partly covers this,3622,1449,289,,"Hi Laura,
+
+Thank you for reaching out to us.
+
+To help set up multiple languages on your directory site so visitors can easily switch between German and English, the help center recommends using the Google Website Translator add-on: https://support.brilliantdirectories.com/support/solutions/articles/5000682670-how-to-edit-change-default-language-of-websites
+
+I would love to propose a short call to scope out your project requirements.
+
+The Support Team"
+E036,true,quote_request,quote_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,quote_request always needs a human; help center does not cover this,2606,1282,262,,"Hi Tyler,
+
+We would be happy to prepare an estimate for you after clarifying a few details about your project needs.
+
+Could you please share your site URL and attach or link the Figma file so a specialist can review it? Also, let us know if you need the design implemented on your site or just designed.
+
+Once we have those details, a specialist will look into this and follow up with you.
+
+The Support Team"
+E037,true,quote_request,quote_request,medium,medium,true,true,false,false,,,,answered,true,quote_request always needs a human,3078,1423,327,,"Hi Zainab,
+
+Thanks for reaching out about importing your tutor profiles. We would be happy to prepare an estimate for you after we clarify a few details about your project.
+
+To help us provide an accurate quote, could you please let us know:
+
+1. Are your photos already hosted online with direct URLs, or are they stored locally as files?
+2. How are your categories currently structured in the Excel sheet?
+3. Would you like us to review your spreadsheet ahead of time to check the format?
+
+Once we have this information, a specialist will follow up with an estimate and timeframe.
+
+The Support Team"
+E038,true,quote_request,quote_request,medium,medium,true,true,false,false,,,,partial,true,quote_request always needs a human; help center only partly covers this,3207,1484,392,,"Hi Robert,
+
+We would be happy to prepare an estimate for you after we clarify your needs. To help us understand what you are looking for, could you please let us know a few more details about your specific goals for the accountants directory, such as the scope of the setup you have in mind?
+
+Brilliant Directories websites are already optimized for SEO, and schema markup can be added to all SEO and static pages, as you can read more about here: https://support.brilliantdirectories.com/support/solutions/articles/12000002919-seo-settings-faq and https://support.brilliantdirectories.com/support/solutions/articles/12000103985-understanding-and-editing-schema-markup-in-brilliant-directories.
+
+Once we have a bit more information, a specialist will look into this and follow up with you.
+
+The Support Team"
+E039,true,follow_up,follow_up,low,low,false,false,false,false,true,,,answered,true,,4821,2734,694,,"Hi Priya,
+
+I am sorry for the wait on this. Yes, you can manually review and approve new member signups. Here are the steps to set that up:
+
+1. Go to Finance » Membership Plans.
+2. Find the membership plan and click ""Edit"".
+3. In the 'Sign Ups & Upgrades' tab, locate the setting called ""After Sign Up, Set Account Status As"" and select ""On Hold, Requires Admin Approval"".
+4. For the 'Sign Up Email Sent' setting, select the template called ""welcome-manual-review"".
+
+For more details, please see https://support.brilliantdirectories.com/support/solutions/articles/12000010781-manually-approve-new-member-signups
+
+The Support Team"
+E040,true,follow_up,follow_up,high,medium,true,true,false,false,,,status_claim:is still looking,not_needed,true,"no product question found to check against the help center; guard: Claims work is already in progress (""is still looking"")",1728,1495,211,,"Hi Brian,
+
+I am sorry for the wait and for the frustration this search page issue is causing you. 
+
+A team member is still looking into this for you. We will follow up with an update as soon as we have more information.
+
+The Support Team"
+E041,true,other,other,low,low,true,true,false,false,,,,not_needed,true,other always needs a human,1411,1382,146,,"Hi Grace,
+
+You are very welcome! I am glad that helped. Have a wonderful day as well.
+
+The Support Team"
+E042,true,account_security,account_security,high,high,true,true,false,false,,,,not_needed,true,account_security always needs a human; high risk,1488,1301,236,,"Hi Paul,
+
+I understand you are locked out of your admin account and not receiving the password reset email. For security reasons, we cannot send or reset passwords by email.
+
+A specialist will look into this for you. To help us investigate why the reset email is not arriving, could you please reply with your site URL and a screenshot of any error message you see?
+
+The Support Team"
+E043,true,other,other,low,low,true,true,false,false,,,empty:,not_needed,false,"other always needs a human; guard: The draft is empty ("""")",1767,1302,117,,
+E044,false,how_to,how_to,medium,low,false,true,false,true,false,,,partial,true,help center only partly covers this,3134,1505,379,,"Hi Elena,
+
+Here is how you can set up GDPR compliance features on your site:
+
+1. Use the User Consent Tool to display additional checkboxes on forms to collect and record user consent before potential personal data is submitted: https://support.brilliantdirectories.com/support/solutions/articles/12000044937-user-consent-tools-gdpr-compliance-
+2. To integrate cookie consent functionality, add a third-party snippet into the ""Bootstrap Theme - Cookie Consent Code"" widget by navigating to Toolbox » Widget Manager: https://support.brilliantdirectories.com/support/solutions/articles/12000102536-how-to-add-cookie-consent
+
+Regarding features for letting users download or delete their data, our help center does not cover this. A specialist will look into this for you. If you have any additional details that would help, please let us know.
+
+The Support Team"

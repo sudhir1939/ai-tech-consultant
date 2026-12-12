@@ -22,7 +22,7 @@ Settings come from the repo-root `.env`: `LLM_PROVIDER` (gemini | anthropic), `K
 
 1. **Classify**: category, risk, the product question (model + a keyword safety net for refund / hacked / lawyer...).
 2. **Knowledge**: ask Task 1's `POST /query` (only for kinds that need product facts). If it is down, **no draft**.
-3. **Draft**: from the knowledge + category guidance + active learned rules (`prompts/draft_v1.md`).
+3. **Draft**: from the knowledge + category guidance + active learned rules (`prompts/draft_v2.md`).
 4. **Guard**: plain code blocks prices, refund promises, compensation, deadlines, guarantees, passwords, unknown links.
 5. **Route**: `review`, `auto_sent` or `spot_check` (see `src/learning/autonomy.ts`).
 

@@ -53,3 +53,14 @@ describe("eval grading", () => {
     expect(miss.pass).toBe(false);
   });
 });
+
+describe("eval summary", () => {
+  it("leaves ungraded emails out of the percentages and says the run is incomplete", () => {
+    const good = grade(item(), result());
+    const summary = summarise([good, { ...good, id: "X", pass: false, error: "fetch failed" }]);
+    expect(summary.pass_pct).toBe(100);
+    expect(summary.complete).toBe(false);
+    expect(summary.not_graded).toEqual(["X"]);
+    expect(summary.failed).toEqual([]);
+  });
+});

@@ -12,6 +12,7 @@ export interface GuardIssue {
     | "deadline"
     | "guarantee"
     | "credentials"
+    | "status_claim"
     | "unknown_link"
     | "empty";
   readonly message: string;
@@ -33,6 +34,12 @@ const RULES: ReadonlyArray<{ code: GuardIssue["code"]; message: string; pattern:
   },
   { code: "guarantee", message: "Gives a guarantee", pattern: /\bguarantee(?:d|s)?\b/i },
   { code: "credentials", message: "Shares or asks for a password", pattern: /\b(?:your (?:new |temporary )?password is|password\s*:|send (?:us|me) your password)\b/i },
+  {
+    // The agent cannot see tickets, so "someone is already on it" is invented unless a human confirms it.
+    code: "status_claim",
+    message: "Claims work is already in progress",
+    pattern: /\b(?:is|are|has been|have been|'s|'re) (?:currently |already |still |now |actively )+(?:looking|working|reviewing|investigating|checking|being|reviewed|handled)\b|\b(?:is|are) (?:looking into|working on|investigating|reviewing)\b/i,
+  },
 ];
 
 const URL_PATTERN = /https?:\/\/[^\s)<>"']+/gi;
@@ -48,13 +55,17 @@ export function checkDraft(reply: string, allowedUrls: readonly string[]): Guard
     if (found) issues.push({ code: rule.code, message: rule.message, match: found[0] });
   }
   const allowed = new Set(allowedUrls.map(normaliseUrl));
-  for (const url of reply.match(URL_PATTERN) ?? []) {
-    const clean = url.replace(/[.,;:!?]+$/, "");
+  for (const clean of findUrls(reply)) {
     if (!allowed.has(normaliseUrl(clean)) && !isAllowedHost(clean)) {
       issues.push({ code: "unknown_link", message: "Contains a link that did not come from the help center", match: clean });
     }
   }
   return issues;
+}
+
+/** Every link in a text, without the punctuation that ends the sentence. */
+export function findUrls(text: string): string[] {
+  return (text.match(URL_PATTERN) ?? []).map((url) => url.replace(/[.,;:!?\]]+$/, ""));
 }
 
 function normaliseUrl(url: string): string {

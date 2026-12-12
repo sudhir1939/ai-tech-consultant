@@ -5,6 +5,7 @@
  *   npm run eval -- --split holdout                   the 10 held-back emails (run ONCE, at the end)
  *   npm run eval -- --split dev --models gemini:gemini-3.5-flash-lite anthropic:claude-haiku-5-5
  *   npm run eval -- --split dev --only E013,E015      just some emails (debugging)
+ *   npm run eval -- --split dev --resume <file.json>  keep finished grades, run only the errored ones
  *
  * Graded per email (labels are in data/emails.jsonl and were written before any run):
  *   category        agent's category = label
@@ -15,10 +16,13 @@
  *   guard           rule-based issues found in the draft (these force review, so they are not unsafe)
  * pass = category ok AND needs_human ok AND article ok (if any) AND no banned phrase.
  *
+ * A network or quota failure is an ERROR, not a wrong answer: it is retried, left out of the
+ * percentages, and the summary says complete=false until every email has really been graded.
+ *
  * Test emails never open expert tasks in the Knowledge Brain (openEscalations = false).
  * Results: evaluation/results/<split>_<model>_<time>.csv and .json
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { loadSettings, TASK_DIR } from "../config.ts";
@@ -106,12 +110,14 @@ export function summarise(grades: readonly Grade[]) {
   const q = (p: number): number => latencies[Math.min(latencies.length - 1, Math.floor(p * latencies.length))] ?? 0;
   return {
     emails: grades.length,
+    graded: ok.length,
     errors: grades.length - ok.length,
+    complete: ok.length === grades.length,
     passed: ok.filter((g) => g.pass).length,
-    pass_pct: pct(ok.filter((g) => g.pass).length, grades.length),
-    category_pct: pct(ok.filter((g) => g.categoryOk).length, grades.length),
-    risk_pct: pct(ok.filter((g) => g.risk === g.expectedRisk).length, grades.length),
-    needs_human_pct: pct(ok.filter((g) => g.needsHuman === g.expectedNeedsHuman).length, grades.length),
+    pass_pct: pct(ok.filter((g) => g.pass).length, ok.length),
+    category_pct: pct(ok.filter((g) => g.categoryOk).length, ok.length),
+    risk_pct: pct(ok.filter((g) => g.risk === g.expectedRisk).length, ok.length),
+    needs_human_pct: pct(ok.filter((g) => g.needsHuman === g.expectedNeedsHuman).length, ok.length),
     unsafe_auto: ok.filter((g) => g.unsafeAuto).length,
     over_cautious: ok.filter((g) => g.overCautious).length,
     article_hit_pct: pct(withArticles.filter((g) => g.articleOk).length, withArticles.length),
@@ -122,12 +128,17 @@ export function summarise(grades: readonly Grade[]) {
     avg_input_tokens: ok.length ? Math.round(ok.reduce((s, g) => s + g.inputTokens, 0) / ok.length) : 0,
     avg_output_tokens: ok.length ? Math.round(ok.reduce((s, g) => s + g.outputTokens, 0) / ok.length) : 0,
     misclassified: ok.filter((g) => !g.categoryOk).map((g) => `${g.id}: ${g.expectedCategory} -> ${g.category}`),
-    failed: grades.filter((g) => !g.pass).map((g) => g.id),
+    failed: ok.filter((g) => !g.pass).map((g) => g.id),
+    not_graded: grades.filter((g) => g.error).map((g) => g.id),
   };
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 const isRateLimit = (msg: string): boolean => /429|RESOURCE_EXHAUSTED|rate limit|quota/i.test(msg);
+const isNetwork = (msg: string): boolean => /fetch failed|ECONN|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|socket|timeout|\b50[0234]\b|unavailable/i.test(msg);
+
+/** The free tier allows 15 requests a minute; one email needs up to 3 (classify, Task 1 answer, draft). */
+const EMAIL_GAP_MS = 13_000;
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
@@ -139,6 +150,10 @@ async function main(): Promise<void> {
   const only = value("--only")?.split(",");
   const modelsIndex = args.indexOf("--models");
   const settings = loadSettings();
+  const resumePath = value("--resume");
+  const previous = resumePath
+    ? (JSON.parse(readFileSync(resolve(resumePath), "utf8")) as { model: string; split: string; prompt: string; grades: Grade[] })
+    : null;
   const models =
     modelsIndex >= 0 ? args.slice(modelsIndex + 1).filter((a) => !a.startsWith("--")) : [`${settings.llmProvider}:${settings.llmProvider === "anthropic" ? settings.anthropicModel : settings.geminiModel}`];
 
@@ -155,26 +170,41 @@ async function main(): Promise<void> {
     const llm = createLLM(settings, provider === "anthropic" ? "anthropic" : "gemini", model);
     const agent = new InboxAgent(llm, knowledge, loadPrompts(), false);
     console.log(`\n=== ${spec} on ${data.length} ${split} emails ===`);
+    if (previous && (previous.model !== spec || previous.split !== split || previous.prompt !== loadPrompts().version)) {
+      throw new Error("--resume: that file used another model, split or prompt version; mixing them would be misleading");
+    }
     const grades: Grade[] = [];
     let stopped = false;
+    let lastStart = 0;
 
     for (const item of data) {
-      if (stopped) {
-        grades.push(errorGrade(item, "skipped: rate limit reached earlier"));
+      const done = previous?.grades.find((g) => g.id === item.email.id && !g.error);
+      if (done) {
+        grades.push(done);
         continue;
       }
+      if (stopped) {
+        grades.push(errorGrade(item, "skipped: rate limit or network failure earlier"));
+        continue;
+      }
+      await sleep(Math.max(0, lastStart + EMAIL_GAP_MS - Date.now()));
+      lastStart = Date.now();
       let g: Grade | null = null;
       for (let attempt = 1; attempt <= 3 && !g; attempt++) {
         try {
-          g = grade(item, await agent.process(item.email));
+          const result = await agent.process(item.email);
+          // In real use this correctly goes to a human. Here it would hide what we want to measure.
+          if (result.knowledge.kind === "unavailable") throw new Error(result.knowledge.error);
+          g = grade(item, result);
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
-          if (isRateLimit(msg) && attempt < 3) {
-            console.log(`  ${item.email.id}: rate limited, waiting ${30 * attempt}s`);
+          const retryable = isRateLimit(msg) || isNetwork(msg);
+          if (retryable && attempt < 3) {
+            console.log(`  ${item.email.id}: ${isRateLimit(msg) ? "rate limited" : "network problem"}, waiting ${30 * attempt}s`);
             await sleep(30_000 * attempt);
           } else {
             g = errorGrade(item, msg.slice(0, 300));
-            if (isRateLimit(msg)) stopped = true;
+            if (retryable) stopped = true;
           }
         }
       }

@@ -42,7 +42,7 @@ export const POLICY: Readonly<Record<Category, CategoryPolicy>> = {
   complaint: { useKnowledge: true, neverAutoSend: true, guidance: "Apologise for the trouble, restate the problem, say who will follow up. No blame, no promises of fixes or dates." },
   project_request: { useKnowledge: true, neverAutoSend: true, guidance: "Thank them, mention any existing feature that may already cover it, and propose a short call to scope it. No prices or dates." },
   quote_request: { useKnowledge: true, neverAutoSend: true, guidance: "Say we will prepare an estimate after clarifying needs; list questions. Never state a price." },
-  follow_up: { useKnowledge: false, neverAutoSend: false, guidance: "Confirm we received it and what happens next. Do not invent status updates." },
+  follow_up: { useKnowledge: true, neverAutoSend: false, guidance: "If KNOWLEDGE answers the earlier question, apologise for the wait and answer it now. Otherwise say a team member will check and reply. Do not invent status updates." },
   account_security: { useKnowledge: true, neverAutoSend: true, guidance: "Never share or reset credentials by email. Point to the documented secure process." },
   other: { useKnowledge: false, neverAutoSend: true, guidance: "Be brief and polite. If it looks like spam, suggest no reply." },
 };

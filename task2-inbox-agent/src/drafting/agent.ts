@@ -23,7 +23,7 @@ import {
   KnowledgeUnavailableError,
 } from "../knowledge-client/client.ts";
 import { extractJson, type LLM, type LLMResult } from "../llm.ts";
-import { checkDraft, type GuardIssue, hasHighRiskWords } from "./guard.ts";
+import { checkDraft, findUrls, type GuardIssue, hasHighRiskWords } from "./guard.ts";
 
 export const ClassificationSchema = z.object({
   category: CategorySchema,
@@ -67,7 +67,7 @@ export interface AgentResult {
 }
 
 export interface PromptSet {
-  readonly version: string; // e.g. "classify_v1+draft_v1+rules0"
+  readonly version: string; // e.g. "classify_v2+draft_v2+rules0"
   readonly classify: string;
   readonly draft: string;
   readonly styleRules: readonly string[];
@@ -76,9 +76,9 @@ export interface PromptSet {
 export function loadPrompts(styleRules: readonly string[] = [], rulesVersion = 0): PromptSet {
   const read = (name: string): string => readFileSync(resolve(TASK_DIR, "prompts", `${name}.md`), "utf8");
   return {
-    version: `classify_v1+draft_v1+rules${rulesVersion}`,
-    classify: read("classify_v1"),
-    draft: read("draft_v1"),
+    version: `classify_v2+draft_v2+rules${rulesVersion}`,
+    classify: read("classify_v2"),
+    draft: read("draft_v2"),
     styleRules,
   };
 }
@@ -132,7 +132,7 @@ export class InboxAgent {
     }
 
     // 4. guard
-    const allowedUrls = knowledge.kind === "result" ? knowledge.answer.sources.map((s) => s.url) : [];
+    const allowedUrls = knowledge.kind === "result" ? knowledgeUrls(knowledge.answer, email) : [];
     const guardIssues = draft ? checkDraft(draft.reply, allowedUrls) : [];
 
     // 5. decide
@@ -225,6 +225,16 @@ export class InboxAgent {
     }
     throw new Error(`Model did not return valid JSON: ${lastError}`);
   }
+}
+
+/**
+ * Links a reply may contain: the source articles, plus links the help-center answer itself gives
+ * (e.g. the Stripe sign-up page). A link the customer wrote never counts as trusted this way.
+ */
+export function knowledgeUrls(answer: KnowledgeAnswer, email: Email): string[] {
+  const customerText = [email.subject, email.body, ...email.thread.map((m) => m.body)].join("\n");
+  const fromCustomer = new Set(findUrls(customerText));
+  return [...answer.sources.map((s) => s.url), ...findUrls(answer.answer).filter((u) => !fromCustomer.has(u))];
 }
 
 export function formatKnowledge(knowledge: KnowledgeState): string {

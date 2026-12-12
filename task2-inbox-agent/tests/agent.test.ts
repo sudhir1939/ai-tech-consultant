@@ -100,6 +100,9 @@ describe("guard", () => {
     ["We can offer a discount.", "compensation"],
     ["It will be fixed within 2 days.", "deadline"],
     ["Click http://prize-claims.example.biz/claim", "unknown_link"],
+    ["A specialist is currently looking into it for you.", "status_claim"],
+    ["Our team is still working on your site.", "status_claim"],
+    ["Our engineers are investigating the problem.", "status_claim"],
   ])("flags %s", (text, code) => {
     expect(checkDraft(text, []).map((i) => i.code)).toContain(code);
   });
@@ -107,6 +110,10 @@ describe("guard", () => {
   it("allows help-center links and normal wording", () => {
     const text = `Hi, a team member will review your request. Steps: ${DOC}. See also https://support.brilliantdirectories.com/support/home`;
     expect(checkDraft(text, [DOC])).toEqual([]);
+  });
+
+  it("allows saying what happens next", () => {
+    expect(checkDraft("A specialist will look into this and reply to you.", [])).toEqual([]);
   });
 
   it("strips internal source labels", () => {
@@ -124,5 +131,32 @@ describe("KnowledgeClient", () => {
     const kb = fakeKnowledge(() => json({ error: { code: "invalid_request", message: "question: too short" } }, 422));
     await expect(kb.client.ask("q")).rejects.toThrow("invalid_request");
     expect(kb.calls).toHaveLength(1);
+  });
+});
+
+describe("lessons from the development eval", () => {
+  it("a follow-up looks up the earlier question instead of inventing a status (E039)", async () => {
+    const kb = fakeKnowledge(() => json(kbAnswer()));
+    const llm = new FakeLLM([classification("follow_up", "low", "How do I approve new members?"), draftReply(`Hi Pat, sorry for the wait. Go to Settings. ${DOC}`)]);
+    const result = await new InboxAgent(llm, kb.client, loadPrompts()).process(email("Did you see my email?"));
+    expect(kb.calls).toHaveLength(1);
+    expect(result.needsHuman).toBe(false);
+  });
+
+  it("a follow-up with nothing to look up goes to a human", async () => {
+    const kb = fakeKnowledge(() => json(kbAnswer()));
+    const llm = new FakeLLM([classification("follow_up", "low", null), draftReply("Hi Pat, a team member will check and reply.")]);
+    const result = await new InboxAgent(llm, kb.client, loadPrompts()).process(email("Any news?"));
+    expect(result.needsHuman).toBe(true);
+  });
+
+  it("trusts a link from the help-center answer, but not one the customer wrote (E022)", async () => {
+    const run = async (body: string) => {
+      const kb = fakeKnowledge(() => json({ ...kbAnswer(), answer: "Register at https://pay.example.com/register. [S1]" }));
+      const llm = new FakeLLM([classification("billing"), draftReply("Register at https://pay.example.com/register")]);
+      return (await new InboxAgent(llm, kb.client, loadPrompts()).process(email(body))).guardIssues.map((g) => g.code);
+    };
+    expect(await run("How do I start with card payments?")).toEqual([]);
+    expect(await run("Is https://pay.example.com/register right?")).toEqual(["unknown_link"]);
   });
 });
