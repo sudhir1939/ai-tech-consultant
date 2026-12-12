@@ -62,3 +62,25 @@ export const email = (body: string, extra: Partial<Email> = {}): Email => ({
   thread: [],
   ...extra,
 });
+
+/** A model that answers by looking at which prompt it got (classify / draft / learn). */
+export class RoutingLLM implements LLM {
+  readonly model = "routing-fake";
+  calls = 0;
+  constructor(
+    public category: string = "how_to",
+    public replyText: string = "Hi Pat,\n\nThank you so much for reaching out to us today, we are always happy to help. Go to Settings.\n\nWarm regards,\nThe Support Team",
+    public rules: string[] = ["Keep replies under 80 words."],
+  ) {}
+
+  async generate(system: string, prompt: string): Promise<LLMResult> {
+    this.calls += 1;
+    let text: string;
+    if (system.includes("You sort customer emails")) text = classification(this.category, "low");
+    else if (system.includes("You improve the writing rules")) text = JSON.stringify({ rules: this.rules, changes: "test" });
+    // With learned rules in the prompt, the fake writes the shorter text reviewers prefer.
+    else text = draftReply(system.includes("STYLE RULES LEARNED") ? "Hi Pat, go to Settings. The Support Team" : this.replyText);
+    void prompt;
+    return { text, model: this.model, inputTokens: 10, outputTokens: 5, latencyMs: 1 };
+  }
+}

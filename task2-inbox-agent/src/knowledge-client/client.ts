@@ -93,6 +93,12 @@ export class KnowledgeClient {
     return parsed.data;
   }
 
+  /** Put a question in Task 1's expert queue; the expert's answer later becomes knowledge. */
+  async createEscalation(question: string, reason: string): Promise<{ id: number; status: string }> {
+    const json = await this.request("POST", "/escalations", { question: question.slice(0, 2000), reason: reason.slice(0, 500) });
+    return z.object({ id: z.number(), status: z.string() }).passthrough().parse(json);
+  }
+
   async health(): Promise<{ status: string; model_ready: boolean; articles: number }> {
     const json = await this.request("GET", "/health");
     return z.object({ status: z.string(), model_ready: z.boolean(), articles: z.number() }).parse(json);

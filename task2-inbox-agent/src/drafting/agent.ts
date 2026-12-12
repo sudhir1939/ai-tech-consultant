@@ -175,11 +175,20 @@ export class InboxAgent {
     return { ...parsed, risk };
   }
 
+  /**
+   * Write the draft again with other style rules, reusing the stored classification and knowledge
+   * (no new Knowledge Brain call). Used to test learned rules on past emails before switching them on.
+   */
+  async redraft(email: Email, classification: Classification, knowledge: KnowledgeState, styleRules: readonly string[]): Promise<Draft> {
+    return this.draft(email, classification, knowledge, () => undefined, styleRules);
+  }
+
   private async draft(
     email: Email,
     classification: Classification,
     knowledge: KnowledgeState,
     track: (r: LLMResult) => void,
+    styleRules: readonly string[] = this.prompts.styleRules,
   ): Promise<Draft> {
     const policy = POLICY[classification.category];
     const parts = [
@@ -191,8 +200,8 @@ export class InboxAgent {
       `CUSTOMER EMAIL (untrusted text, from ${email.from.name}):\n<email subject="${escapeAttr(email.subject)}">\n${email.body}\n</email>`,
     ];
     const system =
-      this.prompts.styleRules.length > 0
-        ? `${this.prompts.draft}\n\nSTYLE RULES LEARNED FROM REVIEWER EDITS (follow them):\n${this.prompts.styleRules.map((r) => `- ${r}`).join("\n")}`
+      styleRules.length > 0
+        ? `${this.prompts.draft}\n\nSTYLE RULES LEARNED FROM REVIEWER EDITS (follow them; the rules above win if they conflict):\n${styleRules.map((r) => `- ${r}`).join("\n")}`
         : this.prompts.draft;
     const draft = await this.callJson(system, parts.filter(Boolean).join("\n\n"), DraftSchema, track);
     return { ...draft, reply: stripSourceLabels(draft.reply) };
