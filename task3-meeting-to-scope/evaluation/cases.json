@@ -97,7 +97,30 @@
       "Ms. Adeyemi: That one I agree with. Filter events by month, yes.",
       "Sam: Good. So events by month, no dark mode.",
       "Ms. Adeyemi: And the certificates. When a member finishes a course they should get a certificate by email, automatically."],
-      "asks": ["month", "certificate"], "dropped": ["dark mode"], "max_items": 3}
+      "asks": ["month", "certificate"], "dropped": ["dark mode"], "max_items": 3},
+    {"id": "M13", "split": "dev", "added": "after the first held-back run, because of M11", "tests": "a part that must stay as it is", "transcript": [
+      "Bea: The members want to upload a logo for their company. That is the first thing.",
+      "Sam: A logo for each company. Okay.",
+      "Bea: The login page is fine, everybody knows it by now, so keep your hands off that one, please.",
+      "Sam: We do not touch the login.",
+      "Bea: And I need a list of all members that I can open in Excel.",
+      "Sam: An export to Excel. Good."],
+      "asks": ["logo", "excel|export"], "not_items": ["log-?in"], "max_items": 2},
+    {"id": "M14", "split": "dev", "added": "after the first held-back run, because of M11", "tests": "two things stay, one changes", "transcript": [
+      "Victor: The search works great. The colours too, I like them, they can stay.",
+      "Sam: Good to hear. So what is the problem?",
+      "Victor: The reviews. People write nonsense and it is online at once. I want to read them before they go live.",
+      "Sam: So you approve each review first.",
+      "Victor: Exactly. And nothing else, the rest is perfect."],
+      "asks": ["review"], "not_items": ["search", "colou?r|design"], "max_items": 1},
+    {"id": "M15", "split": "dev", "added": "after the first held-back run, because of M11", "tests": "control: 'keep' is real work here", "transcript": [
+      "Mina: We are moving to your platform from our old website.",
+      "Sam: What has to come along?",
+      "Mina: The old links must keep working. Google sends us many visitors to those pages, I can not lose them.",
+      "Sam: So the old addresses lead to the new pages.",
+      "Mina: Yes. And we need a page for our sponsors with their logos.",
+      "Sam: A sponsor page. Understood."],
+      "asks": ["link|redirect|address|url", "sponsor"], "max_items": 3}
   ],
   "baseline": {
     "summary": "An association wants a better member directory.",

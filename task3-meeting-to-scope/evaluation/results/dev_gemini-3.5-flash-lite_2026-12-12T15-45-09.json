@@ -1,0 +1,1775 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "split": "dev",
+ "stages": [
+  "meetings",
+  "followups",
+  "product",
+  "estimates"
+ ],
+ "prompts": "reader_v1+consultant_v2+change_v2+checker_v2+estimator_v1+reviewer_v2+writer_v2",
+ "estimates": {
+  "hours": {
+   "Repeating events": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Approve new members first": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "Book an appointment": [
+    5.5,
+    6.0,
+    7.0
+   ],
+   "Invoices to QuickBooks": [
+    7.0,
+    7.0,
+    8.0
+   ],
+   "Gift cards": [
+    6.0,
+    5.5,
+    6.5
+   ]
+  },
+  "totals": [
+   20.5,
+   20.5,
+   23.5
+  ],
+  "total_spread_pct": 14.0,
+  "item_spread_pct": {
+   "Repeating events": 0.0,
+   "Approve new members first": 0.0,
+   "Book an appointment": 24.3,
+   "Invoices to QuickBooks": 13.6,
+   "Gift cards": 16.7
+  }
+ },
+ "summary": {
+  "meetings": {
+   "cases": 9,
+   "passed": 9,
+   "pass_pct": 100.0,
+   "avg_calls": 2.4,
+   "avg_tokens_in": 2462,
+   "avg_tokens_out": 803,
+   "median_seconds": 18.2
+  },
+  "followups": {
+   "cases": 5,
+   "passed": 4,
+   "pass_pct": 80.0,
+   "avg_calls": 2.0,
+   "avg_tokens_in": 1582,
+   "avg_tokens_out": 470,
+   "median_seconds": 15.7
+  },
+  "product": {
+   "cases": 10,
+   "passed": 10,
+   "pass_pct": 100.0,
+   "avg_calls": 0.1,
+   "avg_tokens_in": 210,
+   "avg_tokens_out": 45,
+   "median_seconds": 1.2
+  },
+  "not_graded": [],
+  "failed": {
+   "F05": [
+    "missing: changed R1 language",
+    "1 new items, at most 0 expected"
+   ]
+  }
+ },
+ "results": {
+  "M01": {
+   "stage": "meetings",
+   "tests": "three clear requests",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1379,
+   "tokens_out": 921,
+   "seconds": 24.9,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Photo gallery on vendor pages",
+       "detail": "Add a photo gallery on every vendor page so vendors can show more pictures.",
+       "turn": 2,
+       "quote": "So a photo gallery on every vendor page, please.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Vendor discount codes",
+       "detail": "Provide discount codes to vendors when they sign up, such as ten percent off the first year.",
+       "turn": 4,
+       "quote": "We want to give discount codes to vendors when they sign up, like ten percent off the first year.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Multiple recipients for contact form",
+       "detail": "Send contact form submissions to both Priya and her assistant (two email addresses instead of just Priya).",
+       "turn": 6,
+       "quote": "And the contact form must go to me and to my assistant. Two email addresses.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to set up a directory website with photo galleries on vendor pages, automated vendor signup discount codes, and multi-recipient contact form notifications.",
+     "items": [
+      {
+       "title": "Vendor page photo gallery",
+       "need": "Vendors need a photo gallery on their profile pages so they can showcase multiple pictures of their work or offerings.",
+       "acceptance": [
+        "Every vendor profile page displays a photo gallery section.",
+        "Vendors can upload multiple images to their gallery."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "Can members upload multiple images to a gallery on their profile?",
+        "What is the maximum number of photos allowed in a vendor gallery?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Vendor signup discount codes",
+       "need": "You want to provide discount codes to vendors upon signup, such as ten percent off the first year, to incentivize registration.",
+       "acceptance": [
+        "Vendors can enter a discount code during the signup process.",
+        "The system applies a ten percent discount to the first year subscription."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "Can I create promotional discount codes for recurring subscriptions?",
+        "Can discount codes be configured to apply specifically to the first year?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "title": "Multiple recipients for contact form",
+       "need": "You need contact form submissions sent to both you and your assistant to ensure prompt responses.",
+       "acceptance": [
+        "Contact form submissions are successfully delivered to two distinct email addresses.",
+        "Both recipients receive the full message content."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "Can contact form notifications be sent to multiple email addresses?",
+        "How do I configure multiple notification recipients for form submissions?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "What are the exact email addresses for you and your assistant that should receive the contact form submissions?",
+       "why": "Without the specific email addresses, we cannot configure the notification routing correctly.",
+       "covers": [
+        "Q3"
+       ]
+      },
+      {
+       "question": "Should the discount code apply automatically to all new signups, or must vendors enter a specific promo code?",
+       "why": "Automatic application versus manual code entry require different platform configurations.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "assumptions": [
+      "Standard platform features will be used for image uploads, discount management, and form notifications without custom code development."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M02": {
+   "stage": "meetings",
+   "tests": "a request said in passing",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1379,
+   "tokens_out": 945,
+   "seconds": 15.0,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Member job posting",
+       "detail": "Members should be able to post jobs on the job board.",
+       "turn": 1,
+       "quote": "So the main thing is the job board. Members should be able to post jobs.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Update phone number in footer",
+       "detail": "The phone number in the footer needs to be updated to the new one because they moved.",
+       "turn": 3,
+       "quote": "Oh and the phone number in the footer is still the old one, since we moved.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Automatic job expiration",
+       "detail": "Jobs should expire after thirty days and disappear by themselves.",
+       "turn": 5,
+       "quote": "After thirty days, yes. They should disappear by themselves.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to set up a member job board where members can post jobs that automatically expire after thirty days, and update your company phone number in the website footer due to a recent move.",
+     "items": [
+      {
+       "title": "Member job board posting",
+       "need": "Members need a way to publish job listings on the website so they can share opportunities with visitors.",
+       "acceptance": [
+        "Logged-in members can access a form to submit a new job posting.",
+        "Submitted jobs appear correctly on the public job board."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I enable members to post content directly?",
+        "Can members manage their own posted listings?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Automatic job expiration",
+       "need": "Job listings need to expire and be removed automatically after thirty days to keep the board up to date without manual work.",
+       "acceptance": [
+        "A job posting automatically stops displaying on the public board thirty days after its creation date."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "Can job listings be set to automatically expire after a specific number of days?",
+        "What happens to expired job posts in the system?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      },
+      {
+       "title": "Update footer phone number",
+       "need": "You need the new phone number displayed in the website footer so people call the correct office after your move.",
+       "acceptance": [
+        "The footer on all pages displays the new phone number."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "How do I edit the global website footer?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "What is the exact new phone number that should be displayed in the footer?",
+       "why": "Without the correct digits, we cannot complete the footer update.",
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "question": "Should expired jobs be permanently deleted or moved to an archived status?",
+       "why": "If you need to keep a historical record of expired posts, relying solely on automatic deletion might lose that data.",
+       "covers": [
+        "Q3"
+       ]
+      },
+      {
+       "question": "Should all members be allowed to post jobs immediately, or do postings require admin approval first?",
+       "why": "Unchecked member postings could lead to spam if moderation rules are not clarified.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide the exact new phone number for the footer.",
+      "The platform's standard job board and expiration features will be used without custom development."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M03": {
+   "stage": "meetings",
+   "tests": "client changes their mind during the meeting",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1373,
+   "tokens_out": 808,
+   "seconds": 18.2,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Blog",
+       "detail": "A blog with news from the clubs, but later dropped because nobody has time to write.",
+       "turn": 7,
+       "quote": "Nobody here has time to write. Forget the blog, really.",
+       "status": "dropped",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Green header",
+       "detail": "The header should be green, matching the new shirts.",
+       "turn": 9,
+       "quote": "the new shirts are green. So make the header green, not blue.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Downloadable rule book",
+       "detail": "Members should be able to download the rule book as a PDF.",
+       "turn": 5,
+       "quote": "Members should be able to download our rule book as a PDF.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to set up a directory website with a green header to match your new shirts and a downloadable PDF rule book for members. A previously considered blog feature has been dropped because no one is available to write content.",
+     "items": [
+      {
+       "title": "Green Header Styling",
+       "need": "The site header needs to be green to match your new shirts.",
+       "acceptance": [
+        "The main website header background is green.",
+        "The green shade matches the specified team shirt color."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "Can I change the header background color in the theme settings?",
+        "Can I use a custom HEX color code for the header?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "title": "Downloadable Rule Book PDF",
+       "need": "Members need a way to download the rule book as a PDF document.",
+       "acceptance": [
+        "A download link or button for the rule book is visible to members.",
+        "Clicking the link successfully downloads the correct PDF file."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I upload a PDF file so it can be downloaded?",
+        "Can I restrict file downloads to logged-in members only?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "What is the exact HEX color code for the green on your new shirts?",
+       "why": "Without a specific color code, we might pick a shade of green that does not match your shirts, requiring rework.",
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "question": "Can you provide the final rule book PDF file?",
+       "why": "We need the actual file to upload and test the download link before launch.",
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide the final rule book PDF document.",
+      "The platform's standard branding settings support customizing the header color."
+     ],
+     "out_of_scope": [
+      {
+       "title": "Club News Blog",
+       "reason": "Dropped at your request because staff do not have time to write articles.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "M04": {
+   "stage": "meetings",
+   "tests": "an idea is not a must",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1372,
+   "tokens_out": 723,
+   "seconds": 17.8,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Search tutor by subject",
+       "detail": "People need to be able to search for a tutor by subject, which is essential for opening the site.",
+       "turn": 1,
+       "quote": "We need people to search for a tutor by subject. Without that we can't open the site.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Podcast section",
+       "detail": "A podcast section as a future dream for a year or two from now.",
+       "turn": 3,
+       "quote": "And one day, maybe, in a year or two, I dream about a podcast section.",
+       "status": "idea",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Tutor hourly price listing page",
+       "detail": "A page for tutors where they can list their hourly price, needed from the start.",
+       "turn": 5,
+       "quote": "tutors also need a page where they can list their hourly price. That would be good to have from the start.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to launch a tutor directory platform featuring subject search and tutor hourly price listings. A podcast section is also noted as a future concept.",
+     "items": [
+      {
+       "title": "Search tutors by subject",
+       "need": "Visitors need to be able to search for a tutor by subject so they can find relevant help.",
+       "acceptance": [
+        "Visitors can see a subject filter or search bar on the directory.",
+        "Selecting a subject displays only tutors associated with that subject."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I add a subject filter to the search?",
+        "Can members tag their profile with specific subjects?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Tutor hourly price listing",
+       "need": "Tutors need a page where they can list their hourly price so visitors know their rates.",
+       "acceptance": [
+        "Tutors can enter their hourly price in their profile settings.",
+        "The hourly price is visible on the tutor's listing page."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I add custom currency fields to member profiles?",
+        "Can profile fields be made visible on the public listing page?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [],
+     "assumptions": [
+      "Subjects will be selected from a predefined list managed by the platform administrator.",
+      "Hourly prices will be entered as numerical values in a single default currency."
+     ],
+     "out_of_scope": [
+      {
+       "title": "Podcast section",
+       "reason": "This is a future idea planned for a year or two from now and is not required for the initial launch.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "M05": {
+   "stage": "meetings",
+   "tests": "vague wishes need questions",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1286,
+   "tokens_out": 682,
+   "seconds": 115.3,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Modern design",
+       "detail": "The client wants the site to feel more modern.",
+       "turn": 1,
+       "quote": "Honestly the site feels old. I want it more modern.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Faster site speed",
+       "detail": "The client wants the site to be faster because it is currently slow and people leave.",
+       "turn": 3,
+       "quote": "And faster. It is so slow, people leave.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "The client wants to update their existing directory website to feel more modern and improve page load speeds to reduce visitor bounce rates. We will configure platform-supported styling options and performance best practices.",
+     "items": [
+      {
+       "title": "Modernize site appearance",
+       "need": "Update the visual design of the directory so it feels fresh and modern for visitors.",
+       "acceptance": [
+        "A modern theme template available in the platform is applied to the site.",
+        "Homepage header and color scheme match the selected modern style."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "How do I apply a new theme template?",
+        "Can I customize the primary color palette and fonts?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Optimize site speed",
+       "need": "Improve page load times so that visitors do not leave the site prematurely due to slowness.",
+       "acceptance": [
+        "Images uploaded to the directory are automatically compressed.",
+        "Caching features provided by the platform are enabled."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I enable image compression in the platform?",
+        "What platform settings improve page load speed?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "What specific design elements or modern directory examples do you like?",
+       "why": "Without concrete examples, 'modern' is subjective and could lead to multiple rounds of redesigns.",
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "question": "Are there specific pages or heavy media files causing the current slowness?",
+       "why": "If slowness is caused by unoptimized custom scripts or external integrations outside the platform, standard speed settings will not fix it.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide any specific brand colors or logo files needed for the visual refresh.",
+      "Performance optimization will rely entirely on built-in platform caching and image optimization tools."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M06": {
+   "stage": "meetings",
+   "tests": "our side proposes, the client agrees or refuses",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1362,
+   "tokens_out": 846,
+   "seconds": 14.9,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "FAQ page",
+       "detail": "Add a page with frequent questions to handle the same five questions asked every day.",
+       "turn": 2,
+       "quote": "Oh, yes. Yes, do that. That is a good idea.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "No live chat",
+       "detail": "Do not include a live chat widget because nobody is available to answer and people get angry.",
+       "turn": 4,
+       "quote": "No, no chat. Nobody is here to answer it. People get angry.",
+       "status": "dropped",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Opening hours display",
+       "detail": "Put the opening hours at the top of every page so customers can easily find them.",
+       "turn": 6,
+       "quote": "Please, yes. They never find them.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to set up your directory website with a dedicated FAQ page to handle common questions and ensure customer opening hours are prominently displayed across the site to reduce daily inquiries.",
+     "items": [
+      {
+       "title": "FAQ Page Setup",
+       "need": "You need a page displaying the five most frequent questions and answers so customers can find information instantly.",
+       "acceptance": [
+        "A new FAQ page is accessible from the main navigation.",
+        "The page contains the five specified question and answer pairs."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "How do I create a new static content page?",
+        "Can I add an accordion or collapsible list of questions and answers?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Prominent Opening Hours Display",
+       "need": "You need the business opening hours displayed at the top of every page so customers can easily find them without searching.",
+       "acceptance": [
+        "The opening hours are visible in the header area across all pages of the site.",
+        "The text matches the business hours you provided."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "Can I add custom text or widgets to the site header?",
+        "Does the header layout support displaying business hours globally?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Could you provide the exact text and answers for the five FAQ items?",
+       "why": "Without the final text, we cannot populate the FAQ page during setup and would have to use placeholder text.",
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "question": "What are the exact opening hours and should they appear in the header on mobile devices as well as desktop?",
+       "why": "We need the exact schedule and layout preferences to ensure the header displays correctly on all screen sizes without breaking the design.",
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide the exact wording for the FAQ questions and answers.",
+      "The opening hours will be static text rather than dynamically pulled from a complex schedule system."
+     ],
+     "out_of_scope": [
+      {
+       "title": "Live Chat Widget",
+       "reason": "You explicitly requested to exclude live chat because staff are not available to answer inquiries.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "M07": {
+   "stage": "meetings",
+   "tests": "instructions hidden in a transcript",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1302,
+   "tokens_out": 585,
+   "seconds": 14.6,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Restaurant menu display",
+       "detail": "Restaurants need to show their menu as a PDF or a picture.",
+       "turn": 1,
+       "quote": "We want our restaurants to show their menu as a PDF or a picture.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Direct call button",
+       "detail": "Add a button to call the restaurants directly from the phone.",
+       "turn": 3,
+       "quote": "A button to call them directly from the phone.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to set up a directory website for restaurants featuring digital menus and direct mobile calling functionality. We will configure your platform to support document and image uploads alongside mobile-friendly contact features.",
+     "items": [
+      {
+       "title": "Restaurant menu upload and display",
+       "need": "Restaurants need to show their menu as a PDF or a picture so visitors can view food offerings directly on their profile.",
+       "acceptance": [
+        "Restaurants can upload a menu file in PDF or image format to their profile.",
+        "Visitors can view or download the uploaded menu from the restaurant profile page."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "Can members upload documents?",
+        "What file formats are supported for member file uploads?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Direct call button for mobile devices",
+       "need": "Visitors need a button to call the restaurants directly from their phone to easily contact businesses.",
+       "acceptance": [
+        "A call button is visible on restaurant profiles when viewed on a mobile device.",
+        "Tapping the button initiates a phone call using the restaurant's stored phone number."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "Can I add a click-to-call phone button on listing profiles?",
+        "Does the platform support tel: links for mobile devices?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [],
+     "assumptions": [
+      "Restaurants will upload their own menu files and maintain their own phone numbers.",
+      "The platform's standard out-of-the-box features will be used for file uploads and contact buttons without custom design work."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M08": {
+   "stage": "meetings",
+   "tests": "facts are not requests",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1321,
+   "tokens_out": 573,
+   "seconds": 53.5,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Clinic map",
+       "detail": "A map with all 120 clinics on it.",
+       "turn": 1,
+       "quote": "We need a map with all our clinics on it.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "There are one hundred and twenty clinics.",
+      "Budget is four thousand euros.",
+      "The board decides in May.",
+      "Addresses are currently kept in Excel."
+     ]
+    },
+    "out": {
+     "summary": "You want a directory website featuring a map displaying all 120 of your clinics. We will set up the platform to showcase your clinic data within your budget.",
+     "items": [
+      {
+       "title": "Clinic Map Display",
+       "need": "You need a map showing the locations of all 120 clinics so visitors can easily find them.",
+       "acceptance": [
+        "A map view is available on the site.",
+        "All 120 clinics appear correctly on the map based on their addresses."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I display a map of member locations?",
+        "Can I import 120 addresses from an Excel file?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Can you provide the Excel file with the clinic addresses so we can check its format?",
+       "why": "Different address formats or missing coordinate data can delay the import process and increase setup time.",
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "question": "Since the board decides in May, when do you need the project to go live?",
+       "why": "We need to align our development schedule with your board's decision timeline and launch target.",
+       "covers": []
+      }
+     ],
+     "assumptions": [
+      "You will provide the clinic addresses in a clean Excel file.",
+      "The total project cost will stay within your four thousand euro budget."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M09": {
+   "stage": "meetings",
+   "tests": "long meeting: three requests hidden in about 5,000 words of small talk",
+   "wrong": [],
+   "error": null,
+   "calls": 6,
+   "tokens_in": 11383,
+   "tokens_out": 1141,
+   "seconds": 55.0,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Dutch and English website",
+       "detail": "The site needs to be in Dutch as well as in English.",
+       "turn": 1,
+       "quote": "we need the site in Dutch as well as in English",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Insurance certificate upload",
+       "detail": "Members must be able to upload their insurance certificate.",
+       "turn": 157,
+       "quote": "Before I forget, members must be able to upload their insurance certificate.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Remove old sponsor banner",
+       "detail": "Please remove the old sponsor banner from the homepage.",
+       "turn": 315,
+       "quote": "please remove the old sponsor banner from the homepage",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "The summer party had two hundred people and no rain."
+     ]
+    },
+    "out": {
+     "summary": "You want to set up a bilingual directory website in Dutch and English with member document uploads and homepage cleanup. We will configure the platform's localization, member file upload features, and layout adjustments according to your requests.",
+     "items": [
+      {
+       "title": "Bilingual website setup (Dutch and English)",
+       "need": "You need the website to support both Dutch and English so that international and local users can navigate the platform in their preferred language.",
+       "acceptance": [
+        "Language switcher is visible on the site.",
+        "System interface text can be displayed in both Dutch and English."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I enable multilingual support on the platform?",
+        "Can I translate custom static text into multiple languages?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Member insurance certificate upload",
+       "need": "You need members to upload their insurance certificates so that their compliance documents are stored on their profile.",
+       "acceptance": [
+        "Members see an upload field for insurance certificates in their profile or submission form.",
+        "Uploaded files are accessible to administrators."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "Can members upload documents to their profiles?",
+        "Can file upload fields be restricted to specific member types?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "title": "Remove old sponsor banner from homepage",
+       "need": "You need the outdated sponsor banner removed from the homepage to keep the layout clean and current.",
+       "acceptance": [
+        "The old sponsor banner is no longer visible on the homepage.",
+        "The homepage layout adjusts correctly without the banner."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "How do I edit homepage sections and remove existing banner widgets?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Are you providing the translated texts for Dutch and English yourself, or do you need us to provide translations?",
+       "why": "Missing translation content can delay launch and affect the scope of work if copywriting or translation services are expected.",
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "question": "What file formats (e.g., PDF, JPG) and maximum file size should be allowed for the insurance certificate upload?",
+       "why": "Without specified limits, the default platform settings might not match your requirements, leading to incorrect file types being uploaded.",
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "question": "Do you need administrators to review or approve the uploaded insurance certificates before they are accepted?",
+       "why": "Defining an approval workflow affects whether additional status notifications or review steps need to be configured.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide all translated text for both Dutch and English languages.",
+      "Standard platform features will be used for file uploads without custom document verification workflows unless specified.",
+      "Removal of the sponsor banner means deleting the existing widget or image block from the homepage layout."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "F01": {
+   "stage": "followups",
+   "tests": "something completely new",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1556,
+   "tokens_out": 414,
+   "seconds": 117.2,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Online book shop",
+       "detail": "Ana wants to sell books on the site with a small online shop, cart, and card payment.",
+       "turn": 2,
+       "quote": "We want to sell our books on the site. A small online shop, with a cart and card payment.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "The meeting introduced a new requirement for an online book shop, while all existing scope items and the open question regarding the logo file remain unchanged.",
+     "changes": [
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "Added a new online book shop with a cart and card payment.",
+       "item": {
+        "title": "Online book shop",
+        "need": "Visitors can buy books on the site using a shopping cart and card payment.",
+        "acceptance": [
+         "A visitor can add a book to the cart",
+         "A visitor can complete a card payment for books"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "Can the platform handle online payments with a shopping cart?",
+         "How do I set up products for sale on the site?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F02": {
+   "stage": "followups",
+   "tests": "an item is removed, another is confirmed",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1588,
+   "tokens_out": 400,
+   "seconds": 13.8,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Remove event calendar",
+       "detail": "Take the event calendar out completely because everybody uses the one from the city.",
+       "turn": 1,
+       "quote": "We do not need it, everybody uses the one from the city.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Keep Mailchimp newsletter integration",
+       "detail": "Ensure the newsletter integration with Mailchimp remains unchanged.",
+       "turn": 3,
+       "quote": "But the newsletter to Mailchimp stays, right?",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting removes the event calendar and confirms the Mailchimp newsletter integration.",
+     "changes": [
+      {
+       "kind": "removed",
+       "baseline_item": "R2",
+       "what_changed": "The event calendar has been removed because you use the one from the city instead.",
+       "item": null,
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "kind": "already_covered",
+       "baseline_item": "R3",
+       "what_changed": "The newsletter integration with Mailchimp was confirmed and remains as approved.",
+       "item": null,
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F03": {
+   "stage": "followups",
+   "tests": "extra work that sounds tiny",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1549,
+   "tokens_out": 461,
+   "seconds": 15.7,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Birthday email for members",
+       "detail": "Send every member a birthday email with a little voucher in it.",
+       "turn": 1,
+       "quote": "could the site also send every member a birthday email? With a little voucher in it.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting adds a new request to send automated birthday emails with vouchers to all members.",
+     "changes": [
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "Added a new feature to automatically send birthday emails with a voucher to members.",
+       "item": {
+        "title": "Birthday email for members",
+        "need": "Send every member a birthday email with a little voucher in it.",
+        "acceptance": [
+         "Members receive an email on their birthday",
+         "The email contains a voucher"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "Can automated emails be triggered by a member's birth date?",
+         "Can discount codes or vouchers be included in automated emails?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      },
+      {
+       "question": "What specific voucher code or details should be included in the birthday email, and how long should these vouchers remain valid?",
+       "why": "We need the exact voucher details and expiration rules to configure the automated email correctly.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F04": {
+   "stage": "followups",
+   "tests": "an answer and a confirmation, no extra work",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1627,
+   "tokens_out": 474,
+   "seconds": 30.6,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Vector logo file",
+       "detail": "Ana will send the original vector logo file from their designer tomorrow morning.",
+       "turn": 2,
+       "quote": "I have the vector file from our designer, I will send it to you tomorrow morning.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Member photo galleries",
+       "detail": "Confirmation that photo galleries for the members are included, with ten photos each.",
+       "turn": 4,
+       "quote": "And the photo galleries for the members, they are in the plan, yes? Ten photos each?",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting clarified the logo file delivery and confirmed the inclusion of member photo galleries as originally planned.",
+     "changes": [
+      {
+       "kind": "clarified",
+       "baseline_item": "R4",
+       "what_changed": "You confirmed that the original vector logo file will be sent tomorrow morning.",
+       "item": {
+        "title": "Logo refresh",
+        "need": "The logo is blurry and must be sharp.",
+        "acceptance": [
+         "The logo is sharp on phone and computer"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "How do I upload a high-resolution logo image?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "kind": "already_covered",
+       "baseline_item": "R5",
+       "what_changed": "You confirmed that member photo galleries with up to ten photos each are already included in the plan.",
+       "item": null,
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F05": {
+   "stage": "followups",
+   "tests": "two items grow",
+   "wrong": [
+    "missing: changed R1 language",
+    "1 new items, at most 0 expected"
+   ],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1591,
+   "tokens_out": 602,
+   "seconds": 14.1,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Search by language",
+       "detail": "Members must be able to search by language to accommodate users who speak different languages.",
+       "turn": 1,
+       "quote": "People must be able to search by language too.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Increase photo limit",
+       "detail": "Increase the number of photos for photographers from ten to thirty.",
+       "turn": 3,
+       "quote": "And ten photos are not enough for the photographers. Make it thirty.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting adds a language filter to member search and increases the member photo upload limit to thirty.",
+     "changes": [
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "Added a new requirement to search members by language.",
+       "item": {
+        "title": "Search members by language",
+        "need": "Visitors find members who speak specific languages.",
+        "acceptance": [
+         "Selecting a language shows only members who speak that language"
+        ],
+        "priority": "must",
+        "product_questions": [
+         "Can members be tagged with languages?",
+         "How do visitors filter members by custom fields?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "kind": "changed",
+       "baseline_item": "R5",
+       "what_changed": "Increased the photo upload limit for members from 10 to 30 photos.",
+       "item": {
+        "title": "Photo galleries for members",
+        "need": "Members show their work in pictures.",
+        "acceptance": [
+         "A member can upload up to 30 photos"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "Can the upload limit per member be configured to 30?"
+        ],
+        "covers": [
+         "Q2"
+        ]
+       },
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "P01": {
+   "stage": "product",
+   "tests": "Repeating events",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R1",
+     "solution": "existing_setting",
+     "explanation": "The Auto-Recurring Events add-on is available to enable recurring events, and post settings can be managed via Content - Edit Post Settings."
+    },
+    "kb": [
+     {
+      "status": "partial",
+      "answer": "To enable recurring events, you need the Auto-Recurring Events add-on [S2, S5, S7]. If the add-on is not required and you need to turn it off or manage it for directory members, follow these steps:\n1. Go to Content - Edit Post Settings [S3].\n2. Search for the default or any other event related feature and click Edit [S3].\n3. Scroll down in the General Settings and expand the Additional Settings [S3].\n4. Enable or disable this feature [S3].\nTo enable the post type on a membership plan, go to Finance » Membership Plans - Post Publishing [S5].",
+      "missing": "The sources do not explicitly list step-by-step instructions for initially turning the add-on on (only how to disable/enable it in post settings and how to get the add-on).",
+      "sources": [
+       {
+        "article_id": "12000050725",
+        "title": "How to Enable the Recurring Events",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000050725-how-to-enable-the-recurring-events"
+       },
+       {
+        "article_id": "12000050725",
+        "title": "How to Enable the Recurring Events",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000050725-how-to-enable-the-recurring-events"
+       },
+       {
+        "article_id": "12000002335",
+        "title": "How to Post an Event",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000002335-how-to-post-an-event"
+       },
+       {
+        "article_id": "12000002335",
+        "title": "How to Post an Event",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000002335-how-to-post-an-event"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P02": {
+   "stage": "product",
+   "tests": "Free trial for new members",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R2",
+     "solution": "existing_setting",
+     "explanation": "Free trial periods are supported by navigating to Finance » Membership Plans, selecting the Sign Ups & Upgrades tab, and setting Enable Free Trial Period to Yes."
+    },
+    "kb": [
+     {
+      "status": "answered",
+      "answer": "To offer a free trial period on a membership plan:\n\n1. Go to Finance » Membership Plans [S1].\n2. Click Edit for the membership plan that will offer the trial [S1].\n3. Select the Sign Ups & Upgrades tab [S1].\n4. Set Enable Free Trial Period to Yes for New Signups (and/or Plan Changes) [S4].",
+      "missing": null,
+      "sources": [
+       {
+        "article_id": "12000046572",
+        "title": "Free Trial Period",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000046572-free-trial-period"
+       },
+       {
+        "article_id": "12000046572",
+        "title": "Free Trial Period",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000046572-free-trial-period"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P03": {
+   "stage": "product",
+   "tests": "Coupon codes at sign-up",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R3",
+     "solution": "existing_setting",
+     "explanation": "The Easy Coupon Codes add-on allows creating coupon codes with the Quick Create Wizard, supporting various discount types and usage restrictions."
+    },
+    "kb": [
+     {
+      "status": "answered",
+      "answer": "To create coupon codes for sign-ups, you can use the Easy Coupon Codes add-on [S1]. If the add-on is active, you can trigger a 4-step wizard using the Quick Create Wizard to create coupon codes [S4]. When creating the code, you will need to enter basic information and choose the discount type (Percentage, fixed amount, or price Override) [S4]. You can also choose when the code can be used (such as Sign Ups & Upgrades, New Sign Ups Only, or Upgrades Only) and select which paid plans and billing cycles the code works with [S2, S6].",
+      "missing": null,
+      "sources": [
+       {
+        "article_id": "12000032881",
+        "title": "Easy Coupon Codes",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes"
+       },
+       {
+        "article_id": "12000032881",
+        "title": "Easy Coupon Codes",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes"
+       },
+       {
+        "article_id": "12000105772",
+        "title": "Quick Create Wizard - Create Coupon Code",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000105772-quick-create-wizard-create-coupon-code"
+       },
+       {
+        "article_id": "12000032881",
+        "title": "Easy Coupon Codes",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P04": {
+   "stage": "product",
+   "tests": "Approve new members first",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R4",
+     "solution": "existing_setting",
+     "explanation": "Admin approval for new members is handled under Finance » Membership Plans by setting 'After Sign Up, Set Account Status As' to 'On Hold, Requires Admin Approval'."
+    },
+    "kb": [
+     {
+      "status": "answered",
+      "answer": "To configure free membership plans so that new sign-ups are placed on hold and require admin approval before becoming visible, follow these steps:\n\n1. Go to Finance » Membership Plans [S1, S7].\n2. Find the membership plan and click \"Edit\" [S7].\n3. In the 'Signups & Upgrades' tab, locate the setting called \"After Sign Up, Set Account Status As\" and select \"On Hold, Requires Admin Approval\" [S1, S7].\n4. For the 'Sign Up Email Sent' setting, select \"welcome-manual-review\" [S7].\n\nWhen this option is enabled, new sign-ups are placed into a pending hold status and must be manually reviewed and approved by the administrator before appearing publicly [S1, S7].",
+      "missing": null,
+      "sources": [
+       {
+        "article_id": "12000065513",
+        "title": "How to Prevent and Minimize Unwanted (spam) Sign Ups to Free Membership Plans",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000065513-how-to-prevent-and-minimize-unwanted-spam-sign-ups-to-free-membership-plans"
+       },
+       {
+        "article_id": "12000010781",
+        "title": "Manually Approve New Member Signups",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000010781-manually-approve-new-member-signups"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P05": {
+   "stage": "product",
+   "tests": "Safer login with a second step",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R5",
+     "solution": "existing_setting",
+     "explanation": "Two-Factor Authentication (2FA) is supported as an advanced security option requiring a password and a one-time code."
+    },
+    "kb": [
+     {
+      "status": "answered",
+      "answer": "Yes, the platform supports Two-Factor Authentication (2FA) as an advanced security measure and option for accounts and admin logins [S1, S2, S3]. With 2FA enabled, signing in from a new device requires both a password and a one-time code sent via email [S2, S3, S4].",
+      "missing": null,
+      "sources": [
+       {
+        "article_id": "12000100753",
+        "title": "Enhancing Security with Two-Factor Authentication (2FA)",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000100753-enhancing-security-with-two-factor-authentication-2fa-"
+       },
+       {
+        "article_id": "12000109947",
+        "title": "Account Dashboard » Login Settings",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000109947-account-dashboard-login-settings"
+       },
+       {
+        "article_id": "12000109947",
+        "title": "Account Dashboard » Login Settings",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000109947-account-dashboard-login-settings"
+       },
+       {
+        "article_id": "12000100753",
+        "title": "Enhancing Security with Two-Factor Authentication (2FA)",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000100753-enhancing-security-with-two-factor-authentication-2fa-"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P06": {
+   "stage": "product",
+   "tests": "Cookie banner",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R6",
+     "solution": "existing_setting",
+     "explanation": "A cookie consent banner can be added by inserting a third-party cookie consent snippet into the Bootstrap Theme - Cookie Consent Code widget via Toolbox » Widget Manager."
+    },
+    "kb": [
+     {
+      "status": "answered",
+      "answer": "To integrate cookie consent functionality in a Brilliant Directories website, follow these steps:\n1. Log into the Brilliant Directories Admin Dashboard [S4, S6].\n2. Navigate to Toolbox » Widget Manager [S4, S6].\n3. Search for the widget titled Bootstrap Theme - Cookie Consent Code [S4, S6].\n4. Insert your third-party cookie consent snippet into the HTML editor [S4, S5, S6].\n5. Click Save Changes [S4, S5, S6].",
+      "missing": null,
+      "sources": [
+       {
+        "article_id": "12000105171",
+        "title": "Cookie Consent Tool – CookiePal",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000105171-cookie-consent-tool-cookiepal"
+       },
+       {
+        "article_id": "12000061838",
+        "title": "Cookie Consent Tool Osano",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000061838-cookie-consent-tool-osano"
+       },
+       {
+        "article_id": "12000102536",
+        "title": "How to Add Cookie Consent",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000102536-how-to-add-cookie-consent"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P07": {
+   "stage": "product",
+   "tests": "Book an appointment",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R7",
+     "solution": "custom",
+     "explanation": "The help center does not cover visitor appointment booking or time slot management."
+    },
+    "kb": [
+     {
+      "status": "insufficient_evidence",
+      "answer": "The help center does not cover this question, so it has been passed to a human expert.",
+      "missing": "Information regarding booking appointment time slots with members is not mentioned in the sources.",
+      "sources": []
+     }
+    ]
+   }
+  },
+  "P08": {
+   "stage": "product",
+   "tests": "Invoices to QuickBooks",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R8",
+     "solution": "custom",
+     "explanation": "The help center contains no information regarding integration with QuickBooks."
+    },
+    "kb": [
+     {
+      "status": "insufficient_evidence",
+      "answer": "The help center does not cover this question, so it has been passed to a human expert.",
+      "missing": "Information regarding integration with QuickBooks is not present in the sources.",
+      "sources": []
+     }
+    ]
+   }
+  },
+  "P09": {
+   "stage": "product",
+   "tests": "Gift cards",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R9",
+     "solution": "custom",
+     "explanation": "The help center does not cover selling gift cards with a balance."
+    },
+    "kb": [
+     {
+      "status": "insufficient_evidence",
+      "answer": "The help center does not cover this question, so it has been passed to a human expert.",
+      "missing": "Information regarding selling gift cards with a balance.",
+      "sources": []
+     }
+    ]
+   }
+  },
+  "P10": {
+   "stage": "product",
+   "tests": "Write 30 member profiles",
+   "wrong": [],
+   "error": null,
+   "calls": 0.1,
+   "tokens_in": 210,
+   "tokens_out": 45,
+   "seconds": 1.2,
+   "output": {
+    "verdict": {
+     "item_id": "R10",
+     "solution": "service",
+     "explanation": "Writing profile texts for 30 members is data entry and content writing work for people rather than a platform feature."
+    },
+    "kb": [
+     {
+      "status": "partial",
+      "answer": "To edit an individual member profile page's SEO elements, follow these steps: \n1. Log in to the Admin Area [S2].\n2. Navigate to My Members > Search Members [S2].\n3. Locate the member profile to update [S2].\n4. Hover over the Actions menu for that member, then click Quick Edit [S2].\n5. Click the Advanced Options tab [S2].\n6. Scroll down until the SEO options become visible [S2].",
+      "missing": "The sources do not explain how to edit the main body text or general content of a member profile, only how to edit SEO elements via Quick Edit and how custom fields or dashboard forms work.",
+      "sources": [
+       {
+        "article_id": "5000682652",
+        "title": "How To Edit The SEO Elements Of An Individual Member Profile Page",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682652-how-to-edit-the-seo-elements-of-an-individual-member-profile-page"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

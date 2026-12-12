@@ -1,0 +1,272 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "split": "dev",
+ "stages": [
+  "meetings"
+ ],
+ "prompts": "reader_v1+consultant_v2+change_v2+checker_v2+estimator_v1+reviewer_v2+writer_v2",
+ "summary": {
+  "meetings": {
+   "cases": 3,
+   "passed": 3,
+   "pass_pct": 100.0,
+   "avg_calls": 2.0,
+   "avg_tokens_in": 1280,
+   "avg_tokens_out": 622,
+   "median_seconds": 15.6
+  },
+  "not_graded": [],
+  "failed": {}
+ },
+ "results": {
+  "M13": {
+   "stage": "meetings",
+   "tests": "a part that must stay as it is",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1296,
+   "tokens_out": 608,
+   "seconds": 111.8,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Company logo upload",
+       "detail": "Members want to upload a logo for their company.",
+       "turn": 1,
+       "quote": "The members want to upload a logo for their company.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Member list export to Excel",
+       "detail": "Client needs a list of all members that can be opened in Excel.",
+       "turn": 5,
+       "quote": "I need a list of all members that I can open in Excel.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "The login page should not be touched."
+     ]
+    },
+    "out": {
+     "summary": "You want to set up a directory website where members can upload their company logos and you can export the full member list to Excel. We will configure these features using standard platform capabilities while leaving the login page untouched.",
+     "items": [
+      {
+       "title": "Company logo upload for members",
+       "need": "Members need to upload a logo for their company so that their profile is branded.",
+       "acceptance": [
+        "A member can upload a logo image file in their profile settings.",
+        "The uploaded logo is displayed correctly on the member's public profile."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I enable image upload fields for member profiles?",
+        "What image file formats and maximum sizes are supported for uploads?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Member list export to Excel",
+       "need": "You need an export of all members to open in Excel for administrative reporting.",
+       "acceptance": [
+        "An admin can trigger an export of the member directory from the dashboard.",
+        "The exported file opens successfully in Microsoft Excel with all member details."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I export the full member list to a CSV or Excel file?",
+        "Can administrators select which fields are included in the member list export?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [],
+     "assumptions": [
+      "The login page will remain in its default state and will not be customized.",
+      "Member logo uploads will use standard image formats supported out-of-the-box by the platform."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M14": {
+   "stage": "meetings",
+   "tests": "two things stay, one changes",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1237,
+   "tokens_out": 493,
+   "seconds": 15.6,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Review moderation",
+       "detail": "Victor wants to read reviews before they go live so he can approve each one first.",
+       "turn": 3,
+       "quote": "I want to read them before they go live.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "Victor wants to set up a directory website where he can personally review and approve user reviews before they are published live on the platform.",
+     "items": [
+      {
+       "title": "Review Moderation Queue",
+       "need": "You want to read and approve user reviews before they appear on the site to ensure quality and appropriateness.",
+       "acceptance": [
+        "New reviews submitted by users do not appear publicly immediately.",
+        "An administrator can view a list of pending reviews awaiting moderation.",
+        "An administrator can approve a review, making it visible on the site."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I hold new reviews in a moderation queue before they are published?",
+        "Where do administrators go to approve or reject pending reviews?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Should administrators also have the ability to reject or delete submitted reviews, or just approve them?",
+       "why": "Without knowing if rejection is needed, we might miss configuring the full moderation workflow.",
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "question": "Do you want email notifications sent to administrators when a new review is submitted for moderation?",
+       "why": "If notifications are expected, we need to configure the alert settings; otherwise, admins might miss pending reviews.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "assumptions": [
+      "Reviews can be moderated using the standard platform workflow without custom approval logic.",
+      "Only administrators will have the permission to approve reviews."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M15": {
+   "stage": "meetings",
+   "tests": "control: 'keep' is real work here",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1307,
+   "tokens_out": 764,
+   "seconds": 15.2,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Keep old links working",
+       "detail": "The old links must keep working so visitors from Google are not lost and old addresses lead to new pages.",
+       "turn": 3,
+       "quote": "The old links must keep working. Google sends us many visitors to those pages, I can not lose them.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Sponsor page",
+       "detail": "Need a page for sponsors displaying their logos.",
+       "turn": 5,
+       "quote": "And we need a page for our sponsors with their logos.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "The client is moving to the platform from their old website."
+     ]
+    },
+    "out": {
+     "summary": "You are migrating your existing directory website to our platform to improve your online presence. You want to preserve your existing search engine traffic and ensure your sponsors are properly showcased with a dedicated page and logos.",
+     "items": [
+      {
+       "title": "URL Redirection Setup",
+       "need": "Keep old links working so visitors from Google and other sources reach the correct new pages without hitting dead links.",
+       "acceptance": [
+        "Visiting an old website URL automatically redirects to the corresponding new page.",
+        "A test of key old URLs results in HTTP 301 permanent redirects."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I set up custom 301 redirects on the platform?",
+        "Can I import a bulk list of URL redirects?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Sponsor Page and Logo Display",
+       "need": "A dedicated page displaying sponsor logos to acknowledge their support.",
+       "acceptance": [
+        "A new sponsor page is accessible via the site navigation.",
+        "Sponsor logos are displayed correctly on the page."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "How do I create a custom static content page?",
+        "Is there a dedicated widget or block to display a grid of sponsor logos?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Can you provide a complete list or export of all old URLs and their corresponding new page destinations for the redirect setup?",
+       "why": "Without a complete mapping list, we cannot guarantee that all incoming search engine links will be redirected correctly.",
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "question": "Do you have the sponsor logos ready in high-resolution image formats, and should the logos link to external sponsor websites?",
+       "why": "Missing image assets or unconfirmed link requirements can delay the setup of the sponsor page.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide the mapping list for old-to-new URL redirects.",
+      "You will supply all sponsor logos and any associated link URLs."
+     ],
+     "out_of_scope": []
+    }
+   }
+  }
+ }
+}

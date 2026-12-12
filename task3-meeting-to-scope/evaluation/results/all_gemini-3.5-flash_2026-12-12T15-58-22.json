@@ -1,0 +1,696 @@
+{
+ "model": "gemini:gemini-3.5-flash",
+ "split": "all",
+ "stages": [
+  "followups"
+ ],
+ "prompts": "reader_v1+consultant_v2+change_v2+checker_v2+estimator_v1+reviewer_v2+writer_v2",
+ "summary": {
+  "followups": {
+   "cases": 8,
+   "passed": 7,
+   "pass_pct": 87.5,
+   "avg_calls": 2.0,
+   "avg_tokens_in": 1588,
+   "avg_tokens_out": 550,
+   "median_seconds": 51.1
+  },
+  "not_graded": [],
+  "failed": {
+   "F04": [
+    "asked again although answered: who can send|original logo"
+   ]
+  }
+ },
+ "results": {
+  "F01": {
+   "stage": "followups",
+   "tests": "something completely new",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1596,
+   "tokens_out": 545,
+   "seconds": 150.6,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Online book shop",
+       "detail": "The client wants to sell books on their site using a small online shop that includes a cart and card payment.",
+       "turn": 2,
+       "quote": "We want to sell our books on the site. A small online shop, with a cart and card payment.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Cost estimate",
+       "detail": "The client wants to know the cost of adding the online book shop to the scope.",
+       "turn": 4,
+       "quote": "Please tell me what it would cost.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting introduces a request to add an online book shop with a shopping cart and credit card payment processing to the website.",
+     "changes": [
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "Added an online book shop to sell books with a cart and card payment.",
+       "item": {
+        "title": "Online book shop",
+        "need": "Sell books on the website using a cart and card payment.",
+        "acceptance": [
+         "Visitors can add books to a shopping cart",
+         "Visitors can pay for their cart items using a credit card"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "How do I add products to the store?",
+         "How do I enable credit card payments?"
+        ],
+        "covers": [
+         "Q1",
+         "Q2"
+        ]
+       },
+       "covers": [
+        "Q1",
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us your original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      },
+      {
+       "question": "Are the books physical items that require shipping, or digital downloads?",
+       "why": "Physical shipping requires setting up shipping rates and address fields at checkout.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F02": {
+   "stage": "followups",
+   "tests": "an item is removed, another is confirmed",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1577,
+   "tokens_out": 417,
+   "seconds": 77.1,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Event calendar",
+       "detail": "Remove the calendar from the board completely.",
+       "turn": 3,
+       "quote": "Yes, take it out completely.",
+       "status": "dropped",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Mailchimp newsletter integration",
+       "detail": "Keep the newsletter integration to Mailchimp unchanged.",
+       "turn": 3,
+       "quote": "But the newsletter to Mailchimp stays, right?",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "Everybody uses the calendar from the city."
+     ]
+    },
+    "out": {
+     "summary": "This meeting confirms the removal of the event calendar from the project scope while keeping the Mailchimp newsletter integration unchanged.",
+     "changes": [
+      {
+       "kind": "removed",
+       "baseline_item": "R2",
+       "what_changed": "The event calendar feature has been removed from the scope.",
+       "item": null,
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "kind": "already_covered",
+       "baseline_item": "R3",
+       "what_changed": "The newsletter sign-up to Mailchimp remains unchanged as previously approved.",
+       "item": null,
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us your original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F03": {
+   "stage": "followups",
+   "tests": "extra work that sounds tiny",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1550,
+   "tokens_out": 457,
+   "seconds": 44.0,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Birthday email with voucher",
+       "detail": "The site should send a birthday email with a voucher to every member.",
+       "turn": 1,
+       "quote": "could the site also send every member a birthday email? With a little voucher in it.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting introduces a request to send automated birthday emails containing a voucher to every member.",
+     "changes": [
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "Added a requirement to automatically send members a birthday email with a voucher.",
+       "item": {
+        "title": "Birthday email with voucher",
+        "need": "Members receive a birthday email with a voucher.",
+        "acceptance": [
+         "An email is automatically sent to a member on their birthday",
+         "The birthday email includes a voucher code"
+        ],
+        "priority": "could",
+        "product_questions": [
+         "Can automated emails be sent based on a date field?",
+         "Can voucher codes be included in automated emails?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us your original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      },
+      {
+       "question": "Where should the voucher codes come from, and what details or rules should apply to them?",
+       "why": "We need to know if vouchers are static codes or unique generated codes and how they are redeemed.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F04": {
+   "stage": "followups",
+   "tests": "an answer and a confirmation, no extra work",
+   "wrong": [
+    "asked again although answered: who can send|original logo"
+   ],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1586,
+   "tokens_out": 332,
+   "seconds": 43.4,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Member photo galleries",
+       "detail": "Photo galleries for members allowing ten photos for each member.",
+       "turn": 4,
+       "quote": "And the photo galleries for the members, they are in the plan, yes? Ten photos each?",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "Ana has the original logo vector file from their designer."
+     ]
+    },
+    "out": {
+     "summary": "You confirmed the member photo gallery requirement, which is already included in the approved scope. No scope changes were made during this meeting.",
+     "changes": [
+      {
+       "kind": "already_covered",
+       "baseline_item": "R5",
+       "what_changed": "You asked about member photo galleries allowing 10 photos each, which is already included in the approved scope under R5.",
+       "item": null,
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Could you provide the original logo vector file from your designer?",
+       "why": "Without the original vector file, the logo refresh cannot be completed without the image remaining blurry.",
+       "covers": []
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F05": {
+   "stage": "followups",
+   "tests": "two items grow",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1590,
+   "tokens_out": 708,
+   "seconds": 41.1,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Search by language",
+       "detail": "Enable users to search for members by language in addition to city.",
+       "turn": 1,
+       "quote": "People must be able to search by language too.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Increase photo limit to thirty",
+       "detail": "Increase the photo limit for photographers from ten to thirty photos.",
+       "turn": 3,
+       "quote": "And ten photos are not enough for the photographers. Make it thirty.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting expands member search to include language filtering alongside city search, and increases the gallery photo limit from 10 to 30 photos.",
+     "changes": [
+      {
+       "kind": "changed",
+       "baseline_item": "R1",
+       "what_changed": "Member search was updated from searching by city only to searching by city and language.",
+       "item": {
+        "title": "Search members by city and language",
+        "need": "Visitors find members in their city and by language.",
+        "acceptance": [
+         "Typing a city shows only members in that city",
+         "Searching by language shows only members who speak that language"
+        ],
+        "priority": "must",
+        "product_questions": [
+         "Can users filter members by language?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "kind": "changed",
+       "baseline_item": "R5",
+       "what_changed": "The photo upload limit for galleries was increased from 10 to 30 photos.",
+       "item": {
+        "title": "Photo galleries for members",
+        "need": "Members show their work in pictures.",
+        "acceptance": [
+         "A member can upload up to 30 photos"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "How to set a maximum limit on user photo uploads?",
+         "Can photo upload limits differ by user role?"
+        ],
+        "covers": [
+         "Q2"
+        ]
+       },
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      },
+      {
+       "question": "Should the 30-photo limit apply to all members, or only to photographers?",
+       "why": "If different photo limits apply to photographers than to other members, we need to implement role-specific limits.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "F06": {
+   "stage": "followups",
+   "tests": "something that was excluded comes back",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1549,
+   "tokens_out": 506,
+   "seconds": 51.1,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Mobile app for member directory",
+       "detail": "An app for members to see the directory, available on both iPhone and Android.",
+       "turn": 3,
+       "quote": "An app where members can see the directory, for iPhone and Android.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "The board gave funding for the mobile app."
+     ]
+    },
+    "out": {
+     "summary": "This meeting adds a mobile app for iOS and Android to view the member directory. This feature was previously agreed as not included.",
+     "changes": [
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "A mobile app for iOS and Android to access the member directory has been added to the project scope.",
+       "item": {
+        "title": "Mobile app for member directory",
+        "need": "Members access the directory through an app on iPhone and Android.",
+        "acceptance": [
+         "The member directory is accessible in an iOS app",
+         "The member directory is accessible in an Android app"
+        ],
+        "priority": "must",
+        "product_questions": [
+         "Can the member directory be published as a mobile app for iOS and Android?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      },
+      {
+       "question": "Will members need to log in to view the directory on the app, or will it be open to the public?",
+       "why": "To know if user authentication must be set up for the mobile app.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": [
+      "Mobile app"
+     ]
+    }
+   }
+  },
+  "F07": {
+   "stage": "followups",
+   "tests": "a wish that is taken back in the same meeting",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1615,
+   "tokens_out": 521,
+   "seconds": 26.2,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Members forum",
+       "detail": "Ana considered a members forum for discussions, but dropped the idea because no one would moderate it.",
+       "turn": 3,
+       "quote": "Nobody, honestly. No, leave it. No forum.",
+       "status": "dropped",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Show members with photos first in search",
+       "detail": "Search results should show members who have a photo first so that it doesn't look empty.",
+       "turn": 5,
+       "quote": "The search should show the members with a photo first.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting updates the member search to display members with photos first and confirms that a members forum will not be built.",
+     "changes": [
+      {
+       "kind": "changed",
+       "baseline_item": "R1",
+       "what_changed": "Search results will now display members who have a photo before members without one.",
+       "item": {
+        "title": "Search members by city",
+        "need": "Visitors find members in their city, seeing members with photos listed first.",
+        "acceptance": [
+         "Typing a city shows only members in that city.",
+         "Members with a photo appear above members without a photo in search results."
+        ],
+        "priority": "must",
+        "product_questions": [
+         "Can search results be sorted by profile photo availability?"
+        ],
+        "covers": [
+         "Q2"
+        ]
+       },
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      }
+     ],
+     "out_of_scope": [
+      {
+       "title": "Members forum",
+       "reason": "You decided to drop the forum idea as no one would moderate it.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "now_included": []
+    }
+   }
+  },
+  "F08": {
+   "stage": "followups",
+   "tests": "remove, change and add in one meeting",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1640,
+   "tokens_out": 910,
+   "seconds": 89.3,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Logo",
+       "detail": "Remove the logo feature from the project because their in-house designer is handling it.",
+       "turn": 1,
+       "quote": "The logo, leave it, our designer does that now. Take it out.",
+       "status": "dropped",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Weekly recurring events",
+       "detail": "The calendar must support events that repeat every week, such as a weekly Tuesday meeting.",
+       "turn": 3,
+       "quote": "The calendar must also handle events that come back every week, like the Tuesday meeting.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Job board",
+       "detail": "Provide a job board feature where members can post open jobs.",
+       "turn": 5,
+       "quote": "A job board. Members want to post open jobs there.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "The client has their own designer who handles the logo."
+     ]
+    },
+    "out": {
+     "summary": "This meeting removes the logo refresh from the scope as your designer is handling it, expands the event calendar to support weekly recurring events, and adds a new job board feature for members.",
+     "changes": [
+      {
+       "kind": "removed",
+       "baseline_item": "R4",
+       "what_changed": "The logo refresh feature was removed from the scope because your in-house designer is handling it.",
+       "item": null,
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "kind": "changed",
+       "baseline_item": "R2",
+       "what_changed": "The event calendar now supports weekly recurring events in addition to displaying events in a month view.",
+       "item": {
+        "title": "Event calendar",
+        "need": "Show the association's events on one page, including weekly recurring events.",
+        "acceptance": [
+         "Events appear in a month view",
+         "Events can be scheduled to repeat on a weekly basis"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "How do I set up recurring events in the calendar?"
+        ],
+        "covers": [
+         "Q2"
+        ]
+       },
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "A job board feature was added allowing members to post open jobs.",
+       "item": {
+        "title": "Job board",
+        "need": "Members can post open job opportunities on the platform.",
+        "acceptance": [
+         "Members can submit job listings",
+         "Open jobs are displayed on a dedicated job board page"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "Can members post job listings on the site?"
+        ],
+        "covers": [
+         "Q3"
+        ]
+       },
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Should weekly recurring events continue indefinitely, or do you need an end date option when creating them?",
+       "why": "Determines whether recurrence end-date rules need to be configured.",
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "question": "Should member job postings be published immediately, or do you need an admin approval workflow first?",
+       "why": "Determines whether admin moderation permissions and notification flows are required.",
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  }
+ }
+}

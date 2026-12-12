@@ -1,0 +1,808 @@
+{
+ "model": "gemini:gemini-3.5-flash-lite",
+ "split": "holdout",
+ "stages": [
+  "meetings",
+  "followups",
+  "product"
+ ],
+ "prompts": "reader_v1+consultant_v2+change_v2+checker_v2+estimator_v1+reviewer_v2+writer_v2",
+ "summary": {
+  "meetings": {
+   "cases": 3,
+   "passed": 2,
+   "pass_pct": 66.7,
+   "avg_calls": 2.0,
+   "avg_tokens_in": 1381,
+   "avg_tokens_out": 943,
+   "median_seconds": 14.3
+  },
+  "followups": {
+   "cases": 3,
+   "passed": 3,
+   "pass_pct": 100.0,
+   "avg_calls": 2.0,
+   "avg_tokens_in": 1596,
+   "avg_tokens_out": 583,
+   "median_seconds": 16.3
+  },
+  "product": {
+   "cases": 4,
+   "passed": 4,
+   "pass_pct": 100.0,
+   "avg_calls": 0.2,
+   "avg_tokens_in": 200,
+   "avg_tokens_out": 49,
+   "median_seconds": 1.5
+  },
+  "not_graded": [],
+  "failed": {
+   "M11": [
+    "invented item: payment"
+   ]
+  }
+ },
+ "results": {
+  "M10": {
+   "stage": "meetings",
+   "tests": "no speaker names, typing mistakes",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1341,
+   "tokens_out": 958,
+   "seconds": 11.8,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Postcode search",
+       "detail": "People need to find a plumber by postcode and not only by city.",
+       "turn": 1,
+       "quote": "main thing is ppl need to find a plumer by postcode and not only by city",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Review approval",
+       "detail": "Approve reviews first before they go live because some might be from competitors.",
+       "turn": 1,
+       "quote": "i want to aprove them first befor they go live",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Email delivery fix",
+       "detail": "Fix the issue where emails from the site land in spam.",
+       "turn": 1,
+       "quote": "the emails from the site land in spam, customers tell me that all the time, pls fix that",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "Budget is small."
+     ]
+    },
+    "out": {
+     "summary": "You want to set up a directory website for plumbers that supports location searches by postcode in addition to city. Additionally, you need to manage review moderation and ensure transactional emails reach user inboxes instead of spam.",
+     "items": [
+      {
+       "title": "Postcode search filter",
+       "need": "Users need to search for plumbers using their postcode so they can find local services more accurately than searching by city alone.",
+       "acceptance": [
+        "The search bar allows entering a postcode.",
+        "Results display plumbers matching or near the entered postcode."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "Can users search directory listings by postcode?",
+        "Does the platform support radius-based postcode searches?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Review moderation queue",
+       "need": "You need to approve all user reviews before they become visible on the site to prevent competitor spam or fake feedback.",
+       "acceptance": [
+        "New reviews are held in a pending state upon submission.",
+        "Reviews are not visible on the public profile until approved by an administrator."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I approve new reviews before they are visible?",
+        "Can administrators receive notifications for pending reviews?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "title": "Email delivery and domain configuration",
+       "need": "System emails need to reach user inboxes reliably instead of being marked as spam.",
+       "acceptance": [
+        "Test emails sent from the platform arrive in the inbox rather than the spam folder.",
+        "Sender authentication records are correctly configured for your domain."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "Can I configure custom SMTP settings for outgoing emails?",
+        "How do I set up SPF and DKIM records for the platform domain?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Do you have access to your domain's DNS settings so we can configure SPF and DKIM records to fix the email spam issue?",
+       "why": "Without DNS access, we cannot authenticate the sending domain, and emails will likely continue landing in spam.",
+       "covers": [
+        "Q3"
+       ]
+      },
+      {
+       "question": "Which postcode format or country should the postcode search support?",
+       "why": "Postcode validation and radius matching rules differ significantly by country.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide access to your domain DNS registrar if required for email authentication.",
+      "The platform's built-in review moderation and location search features will be used without custom development."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M11": {
+   "stage": "meetings",
+   "tests": "somebody else's wish, refused; something that must not be touched",
+   "wrong": [
+    "invented item: payment"
+   ],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1415,
+   "tokens_out": 1077,
+   "seconds": 15.0,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "No forum",
+       "detail": "Do not include a forum because a previous one was a disaster.",
+       "turn": 1,
+       "quote": "My business partner keeps talking about a forum. I do not want a forum.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Seasonal marks for farms",
+       "detail": "Farms should be able to mark what is in season, such as strawberries in June.",
+       "turn": 3,
+       "quote": "What I do want is that farms can mark what is in season. Strawberries in June and so on.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Leave payments unchanged",
+       "detail": "Keep the payments working as they currently do without any changes.",
+       "turn": 5,
+       "quote": "And the payments work fine, please do not change anything there.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Save favourite farms",
+       "detail": "Visitors should be able to save their favourite farms in a list.",
+       "turn": 7,
+       "quote": "Visitors should be able to save their favourite farms in a list.",
+       "status": "requested",
+       "id": "Q4",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to launch a farm directory website that focuses on connecting visitors with local farms. The platform will include seasonal availability tags for farm produce and a favorite farms list for visitors, while explicitly excluding a forum and keeping the existing payment setup untouched.",
+     "items": [
+      {
+       "title": "Seasonal produce tags for farms",
+       "need": "Farms need to indicate which months specific produce items, such as strawberries in June, are in season so visitors know what is available.",
+       "acceptance": [
+        "A farm profile can select seasonal availability tags for their produce items.",
+        "Visitors viewing a farm profile can see the active seasonal marks."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "Can members add custom tags or attributes to their listings?",
+        "Can listing attributes be filtered by month or season?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "title": "Visitor favourite farms list",
+       "need": "Visitors need a way to save and view their favourite farms so they can easily find them again later.",
+       "acceptance": [
+        "A logged-in visitor can click a button on a farm listing to save it to a personal list.",
+        "A visitor can view their saved list of favourite farms from their account menu."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "Can visitors save listings to a favorites or bookmarks list?",
+        "Is visitor registration required to save favorite listings?"
+       ],
+       "covers": [
+        "Q4"
+       ]
+      },
+      {
+       "title": "Preserve existing payment configuration",
+       "need": "You want to keep the current payment setup entirely unchanged to avoid disrupting ongoing transactions.",
+       "acceptance": [
+        "Existing payment gateways and settings remain unmodified in the platform configuration.",
+        "Checkout and payment flows function exactly as they currently do without alterations."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I lock existing payment gateway settings to prevent accidental modifications?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Which specific payment gateway and provider are you currently using, and do you have admin access ready for us?",
+       "why": "We need to verify compatibility and access to ensure payments truly remain unchanged.",
+       "covers": [
+        "Q3"
+       ]
+      },
+      {
+       "question": "How should the seasonal produce tags be displayed on the farm profiles and search filters?",
+       "why": "Without a specific layout or filter requirement, the built-in platform defaults will be used, which might not match your exact vision.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "assumptions": [
+      "No forum feature or community discussion board will be built or configured on the platform.",
+      "Existing payment settings will be left untouched in their current state on the platform."
+     ],
+     "out_of_scope": [
+      {
+       "title": "Community Forum",
+       "reason": "Excluded per your explicit request to avoid past issues with community forums.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "M12": {
+   "stage": "meetings",
+   "tests": "two clients disagree, one decides",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1387,
+   "tokens_out": 795,
+   "seconds": 14.3,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Dark mode",
+       "detail": "Paul wanted a dark mode, but Ms. Adeyemi rejected it and decided they are not paying for it.",
+       "turn": 2,
+       "quote": "Paul, no. I decide about the design and we are not paying for a dark mode.",
+       "status": "dropped",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Filter events by month",
+       "detail": "People should be able to filter the event list by month.",
+       "turn": 4,
+       "quote": "That one I agree with. Filter events by month, yes.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Automated course completion certificates",
+       "detail": "When a member finishes a course, they should get a certificate by email, automatically.",
+       "turn": 6,
+       "quote": "And the certificates. When a member finishes a course they should get a certificate by email, automatically.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "You want to set up your directory platform with an event filtering feature by month and automated course completion certificates sent by email. A dark mode request was explicitly rejected and will not be built.",
+     "items": [
+      {
+       "title": "Filter events by month",
+       "need": "Visitors need to filter the event list by month to easily find upcoming events.",
+       "acceptance": [
+        "The event list page displays a month filter control.",
+        "Selecting a specific month filters the displayed events to only those occurring in that month."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "How do I add a month filter to the event list?",
+        "Can event lists be filtered by date ranges or months out of the box?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "title": "Automated course completion certificates",
+       "need": "Members need to receive a certificate by email automatically upon finishing a course.",
+       "acceptance": [
+        "Completing a course triggers an automated email to the member.",
+        "The email includes a course completion certificate."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "Can the platform automatically send emails when a course is completed?",
+        "How do I attach a generated certificate to a course completion email?"
+       ],
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "What template design and wording should be used for the automated course completion certificates?",
+       "why": "Without a specific template or required text fields, we cannot build or configure the certificate generation properly.",
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "assumptions": [
+      "Standard platform functionality will be used for course tracking and event listings without custom code extensions unless specified.",
+      "You will provide all necessary text and branding assets for the course certificates."
+     ],
+     "out_of_scope": [
+      {
+       "title": "Dark mode design and implementation",
+       "reason": "You explicitly rejected the dark mode request and decided not to pay for it.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "F06": {
+   "stage": "followups",
+   "tests": "something that was excluded comes back",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1544,
+   "tokens_out": 490,
+   "seconds": 14.6,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Mobile app",
+       "detail": "An app where members can see the directory, for iPhone and Android.",
+       "turn": 3,
+       "quote": "An app where members can see the directory, for iPhone and Android.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "The board gave money for the mobile app."
+     ]
+    },
+    "out": {
+     "summary": "This meeting adds a mobile app for iOS and Android, bringing a previously excluded item into the project scope.",
+     "changes": [
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "The mobile app is now included, allowing members to view the directory on iPhone and Android.",
+       "item": {
+        "title": "Mobile app",
+        "need": "An app where members can see the directory, for iPhone and Android.",
+        "acceptance": [
+         "App is available for iPhone",
+         "App is available for Android",
+         "Members can see the directory in the app"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "Can we publish a mobile app for iOS and Android through the platform?",
+         "Does the platform provide a member directory view for mobile apps?"
+        ],
+        "covers": [
+         "Q1"
+        ]
+       },
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      },
+      {
+       "question": "Which specific platform or store accounts do you already have for publishing the iOS and Android apps?",
+       "why": "We need to know who owns the developer accounts to handle app store submissions.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "out_of_scope": [],
+     "now_included": [
+      "Mobile app"
+     ]
+    }
+   }
+  },
+  "F07": {
+   "stage": "followups",
+   "tests": "a wish that is taken back in the same meeting",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1616,
+   "tokens_out": 524,
+   "seconds": 22.0,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Members forum",
+       "detail": "Client initially thought about a members forum for discussions, but then dropped the idea.",
+       "turn": 3,
+       "quote": "Hm. Nobody, honestly. No, leave it. No forum.",
+       "status": "dropped",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Search results priority for members with photos",
+       "detail": "The search should display members with a photo first so it does not look empty.",
+       "turn": 5,
+       "quote": "The search should show the members with a photo first. Otherwise it looks empty.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting adds priority sorting for members with photos in the member search and drops the idea of a members forum.",
+     "changes": [
+      {
+       "kind": "changed",
+       "baseline_item": "R1",
+       "what_changed": "Member search now prioritizes members who have a photo uploaded so the results page does not look empty.",
+       "item": {
+        "title": "Search members by city",
+        "need": "Visitors find members in their city, with members who have a photo displayed first.",
+        "acceptance": [
+         "Typing a city shows only members in that city",
+         "Members with a photo appear before members without a photo"
+        ],
+        "priority": "must",
+        "product_questions": [
+         "Can search results be sorted by whether a profile has an image?"
+        ],
+        "covers": [
+         "Q2"
+        ]
+       },
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Who can send us the original logo file?",
+       "why": "Without it the logo stays blurry.",
+       "covers": []
+      }
+     ],
+     "out_of_scope": [
+      {
+       "title": "Members forum",
+       "reason": "You decided not to include a forum for discussions.",
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "now_included": []
+    }
+   }
+  },
+  "F08": {
+   "stage": "followups",
+   "tests": "remove, change and add in one meeting",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1627,
+   "tokens_out": 734,
+   "seconds": 16.3,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Remove logo work",
+       "detail": "Leave the logo out because their designer handles that now.",
+       "turn": 1,
+       "quote": "The logo, leave it, our designer does that now. Take it out.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Weekly repeating events in calendar",
+       "detail": "The calendar must handle events that come back every week, such as a Tuesday meeting.",
+       "turn": 3,
+       "quote": "The calendar must also handle events that come back every week, like the Tuesday meeting.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 2,
+       "verified": true
+      },
+      {
+       "title": "Job board",
+       "detail": "A job board where members can post open jobs.",
+       "turn": 5,
+       "quote": "A job board. Members want to post open jobs there.",
+       "status": "requested",
+       "id": "Q3",
+       "meeting_id": 2,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "This meeting removes the logo refresh from the scope, adds weekly repeating events to the calendar, and introduces a new job board feature.",
+     "changes": [
+      {
+       "kind": "removed",
+       "baseline_item": "R4",
+       "what_changed": "The logo refresh has been removed from the scope because your designer is handling it now.",
+       "item": null,
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "kind": "changed",
+       "baseline_item": "R2",
+       "what_changed": "The event calendar now supports weekly repeating events, such as regular Tuesday meetings, in addition to the month view.",
+       "item": {
+        "title": "Event calendar",
+        "need": "Show the association's events on one page, including recurring weekly meetings.",
+        "acceptance": [
+         "Events appear in a month view",
+         "Events can be set to repeat weekly"
+        ],
+        "priority": "should",
+        "product_questions": [
+         "Can events repeat weekly?"
+        ],
+        "covers": [
+         "Q2"
+        ]
+       },
+       "covers": [
+        "Q2"
+       ]
+      },
+      {
+       "kind": "new",
+       "baseline_item": null,
+       "what_changed": "A new job board is added where members can post open jobs.",
+       "item": {
+        "title": "Job board",
+        "need": "Members want to post open jobs on the site.",
+        "acceptance": [
+         "Members can submit an open job posting",
+         "Job postings are visible on the site"
+        ],
+        "priority": "must",
+        "product_questions": [
+         "Can members post content directly?",
+         "Is there a job board or classifieds feature?"
+        ],
+        "covers": [
+         "Q3"
+        ]
+       },
+       "covers": [
+        "Q3"
+       ]
+      }
+     ],
+     "questions": [],
+     "out_of_scope": [],
+     "now_included": []
+    }
+   }
+  },
+  "P11": {
+   "stage": "product",
+   "tests": "Save favourites",
+   "wrong": [],
+   "error": null,
+   "calls": 0.25,
+   "tokens_in": 200,
+   "tokens_out": 49,
+   "seconds": 1.5,
+   "output": {
+    "verdict": {
+     "item_id": "R11",
+     "solution": "existing_setting",
+     "explanation": "The Bookmark My Favorites Add-On allows users to bookmark favorite members and view them in the 'My Saved Members' section of their dashboard, fully meeting the requirement."
+    },
+    "kb": [
+     {
+      "status": "answered",
+      "answer": "Yes, users can bookmark their favorite members [S2]. When a member likes or bookmarks a listing, it is saved under the \"My Saved Members\" section in their dashboard [S1].",
+      "missing": null,
+      "sources": [
+       {
+        "article_id": "12000049688",
+        "title": "Bookmark My Favorites Add-On",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000049688-bookmark-my-favorites-add-on"
+       },
+       {
+        "article_id": "12000049688",
+        "title": "Bookmark My Favorites Add-On",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000049688-bookmark-my-favorites-add-on"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P12": {
+   "stage": "product",
+   "tests": "Businesses claim their listing",
+   "wrong": [],
+   "error": null,
+   "calls": 0.25,
+   "tokens_in": 200,
+   "tokens_out": 49,
+   "seconds": 1.5,
+   "output": {
+    "verdict": {
+     "item_id": "R12",
+     "solution": "existing_setting",
+     "explanation": "The Claimable Business Listings feature provides a 'Claim Listing' button on profiles that guides businesses through selecting a membership, registering, and adding their details."
+    },
+    "kb": [
+     {
+      "status": "answered",
+      "answer": "To claim a listing, a prospective member can follow these steps on the website:\n1. Find their business profile on the website [S1, S2].\n2. Click the \"Claim Listing\" button on the profile [S1].\n3. Select the Membership Level or Product they would like to acquire on the pricing page [S1].\n4. Enter their email and password on the secure page [S1].\n5. Add all of their details to their profile [S1].",
+      "missing": null,
+      "sources": [
+       {
+        "article_id": "12000028644",
+        "title": "Claimable Business Listings",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000028644-claimable-business-listings"
+       },
+       {
+        "article_id": "12000028644",
+        "title": "Claimable Business Listings",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000028644-claimable-business-listings"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "P13": {
+   "stage": "product",
+   "tests": "New members to HubSpot",
+   "wrong": [],
+   "error": null,
+   "calls": 0.25,
+   "tokens_in": 200,
+   "tokens_out": 49,
+   "seconds": 1.5,
+   "output": {
+    "verdict": {
+     "item_id": "R13",
+     "solution": "custom",
+     "explanation": "The help center contains no information regarding HubSpot integration, so custom code is required to sync new members as contacts."
+    },
+    "kb": [
+     {
+      "status": "insufficient_evidence",
+      "answer": "The help center does not cover this question, so it has been passed to a human expert.",
+      "missing": "Information regarding HubSpot integration.",
+      "sources": []
+     }
+    ]
+   }
+  },
+  "P14": {
+   "stage": "product",
+   "tests": "Loyalty points",
+   "wrong": [],
+   "error": null,
+   "calls": 0.25,
+   "tokens_in": 200,
+   "tokens_out": 49,
+   "seconds": 1.5,
+   "output": {
+    "verdict": {
+     "item_id": "R14",
+     "solution": "custom",
+     "explanation": "The help center provides no information about loyalty points, meaning custom development is needed to implement points collection and exchange."
+    },
+    "kb": [
+     {
+      "status": "insufficient_evidence",
+      "answer": "The help center does not cover this question, so it has been passed to a human expert.",
+      "missing": "Information regarding loyalty points for visitors.",
+      "sources": []
+     }
+    ]
+   }
+  }
+ }
+}

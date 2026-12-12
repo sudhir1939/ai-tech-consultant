@@ -40,7 +40,7 @@ from .transcript import Turn, quote_is_real, split_turns
 PROMPTS = Path(__file__).parent / "prompts"
 PROMPT_FILES = {
     "reader": "reader_v1",
-    "consultant": "consultant_v2",
+    "consultant": "consultant_v3",
     "change": "change_v2",
     "checker": "checker_v2",
     "estimator": "estimator_v1",

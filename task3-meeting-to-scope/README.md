@@ -55,3 +55,11 @@ time. The Learning page shows how far people still move its hours, and each less
 ## Samples
 
 The transcripts in `samples/` are **synthetic**: written for development, not recorded meetings.
+
+## Eval
+
+```powershell
+python -m scoper.evaluation --split dev
+```
+
+Results and every failure: [evaluation/findings.md](evaluation/findings.md).

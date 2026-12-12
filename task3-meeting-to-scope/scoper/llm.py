@@ -136,6 +136,8 @@ class ReliableLLM:
                 if wait is None or "PerDay" in last:
                     break
                 await asyncio.sleep(wait)
+        if "PerDay" in last:
+            raise ModelUnavailable(f"The daily request limit of {self.model} is used up. Continue after it resets.")
         raise ModelUnavailable(last[:300])
 
     async def _take_slot(self) -> None:
