@@ -88,6 +88,8 @@ export class InboxAgent {
     private readonly llm: LLM,
     private readonly knowledge: KnowledgeClient,
     private readonly prompts: PromptSet,
+    /** false in evals: test emails must not open real expert tasks in the Knowledge Brain. */
+    private readonly openEscalations = true,
   ) {}
 
   async process(email: Email): Promise<AgentResult> {
@@ -109,7 +111,8 @@ export class InboxAgent {
         const answer = await this.knowledge.ask(classification.product_question, {
           context: `Customer email subject: ${email.subject}\n\n${email.body}`,
           // Questions about custom work are not help-center gaps; don't fill the expert queue.
-          createEscalation: classification.category === "how_to" || classification.category === "troubleshooting",
+          createEscalation:
+            this.openEscalations && (classification.category === "how_to" || classification.category === "troubleshooting"),
           requestId: email.id,
         });
         knowledge = { kind: "result", answer };

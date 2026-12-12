@@ -22,7 +22,7 @@ export const classification = (category: string, risk = "low", productQuestion: 
 export const draftReply = (reply: string): string =>
   JSON.stringify({ reply, sources_used: ["S1"], follow_up: { needed: false, in_days: null, note: null }, commitments: [] });
 
-export const kbAnswer = (status = "answered", url = "https://support.brilliantdirectories.com/support/solutions/articles/1-x") => ({
+export const kbAnswer = (status: "answered" | "partial" | "insufficient_evidence" = "answered", url = "https://support.brilliantdirectories.com/support/solutions/articles/1-x") => ({
   request_id: "r1",
   status,
   answer: status === "answered" ? "Go to Settings [S1]." : "The help center does not cover this question.",
