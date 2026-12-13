@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{% if refresh %}<meta http-equiv="refresh" content="4;url=/status">{% endif %}
 <title>Knowledge Brain{% block title %}{% endblock %}</title>
 <style>
   :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#f6f8fb; --brand:#2952cc;
@@ -11,7 +12,7 @@
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
   header { background:#fff; border-bottom:1px solid var(--line); }
   .bar { max-width:900px; margin:0 auto; padding:14px 20px; display:flex; gap:24px; align-items:center; }
-  .logo { font-weight:700; }
+  .logo { font-weight:700; white-space:nowrap; } header .bar { flex-wrap:wrap; row-gap:4px; } nav a { display:inline-block; }
   nav a { color:var(--muted); text-decoration:none; margin-right:16px; padding:6px 0; }
   nav a.on { color:var(--brand); border-bottom:2px solid var(--brand); }
   main { max-width:900px; margin:0 auto; padding:24px 20px 60px; }
@@ -36,16 +37,27 @@
   table { width:100%; border-collapse:collapse; } td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
   .stat b { display:block; font-size:24px; }
+  .suite { background:var(--ink); color:#c3cad6; font-size:14px; } .suite .bar { padding:8px 20px; gap:18px; flex-wrap:wrap; }
+  .suite a { color:#c3cad6; text-decoration:none; } .suite a:hover, .suite b { color:#fff; }
+  details > summary { cursor:pointer; color:var(--brand); } details.card > summary { font-weight:600; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:12px; }
+  .steps b { display:block; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  button.chip { background:#fff; color:var(--brand); border-color:var(--line); border-radius:99px; padding:7px 14px; text-align:left; }
+  button.chip:hover { border-color:var(--brand); background:#eef3ff; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid #9db6f5; outline-offset:2px; }
 </style>
 </head>
 <body>
+<div class="suite"><div class="bar"><b>1. Knowledge Brain</b>
+  <a href="http://localhost:8002">2. Inbox Agent</a><a href="http://localhost:8003">3. Meeting to Scope</a></div></div>
 <header><div class="bar">
   <span class="logo">Knowledge Brain</span>
   <nav>
-    <a href="/" class="{{ 'on' if page=='ask' }}">Ask</a>
-    <a href="/experts" class="{{ 'on' if page=='experts' }}">Expert queue</a>
-    <a href="/status" class="{{ 'on' if page=='status' }}">Status</a>
-    <a href="/docs">API docs</a>
+    <a href="/" class="{{ 'on' if page=='ask' }}">Ask a question</a>
+    <a href="/experts" class="{{ 'on' if page=='experts' }}">Expert queue{% if waiting %} ({{ waiting }}){% endif %}</a>
+    <a href="/status" class="{{ 'on' if page=='status' }}">What it knows</a>
+    <a href="/docs">For developers</a>
   </nav>
 </div></header>
 <main>{% block body %}{% endblock %}</main>

@@ -1,27 +1,38 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>Projects</h1>
-<p class="sub">Paste a client meeting. The team writes the scope, the hours and the proposal. You approve it.</p>
+<p class="sub">Turn a client meeting into a clear offer.</p>
+<details class="card" {% if projects|length < 4 %}open{% endif %}><summary>How does this work?</summary>
+  <div class="how">
+    <div><b>1. Add a meeting</b><span class="muted">Paste the text of a talk with a client.</span></div>
+    <div><b>2. The AI team works</b><span class="muted">Six agents find the requests, check what the product already does, and estimate the hours. You can watch.</span></div>
+    <div><b>3. You check and approve</b><span class="muted">Correct anything that is wrong. The client sees nothing before that.</span></div>
+    <div><b>4. The client changes their mind</b><span class="muted">Add the next meeting. You see what is new, changed and costs extra.</span></div>
+  </div>
+</details>
 {% if error %}<div class="notice bad" role="alert">{{ error }}</div>{% endif %}
 {% if projects %}
 <div class="card"><table>
-  <tr><th>Project</th><th>Client</th><th>Meetings</th><th>Latest version</th><th></th></tr>
+  <tr><th>Project</th><th>Client</th><th>Meetings</th><th>Latest offer</th><th></th></tr>
   {% for p in projects %}
   <tr><td><a href="/projects/{{ p.id }}">{{ p.name }}</a></td><td>{{ p.client }}</td><td>{{ p.meetings }}</td>
       <td>{{ p.latest or "none yet" }}</td><td>{% if p.run in ("running", "paused", "failed") %}<span class="badge {{ p.run }}">{{ p.run }}</span>{% endif %}</td></tr>
   {% endfor %}
 </table></div>
 {% endif %}
-<form class="card" method="post" action="/projects" enctype="multipart/form-data">
+<form class="card" id="new" method="post" action="/projects" enctype="multipart/form-data">
   <h2>New project</h2>
+  <p>No meeting at hand? Fill the form with an example:
+    <a href="/?example=pets#new">Pet directory</a> or <a href="/?example=clinics#new">Clinic finder</a>.</p>
+  {% if example %}<div class="notice">The form is filled with a made-up example. Read it, then press "Write the offer".</div>{% endif %}
   <div class="row">
-    <div class="grow"><label for="name">Project</label><input type="text" id="name" name="name" required maxlength="200" value="{{ form.name or '' }}"></div>
+    <div class="grow"><label for="name">Project name</label><input type="text" id="name" name="name" required maxlength="200" value="{{ form.name or '' }}"></div>
     <div class="grow"><label for="client">Client</label><input type="text" id="client" name="client" required maxlength="200" value="{{ form.client or '' }}"></div>
-    <div class="grow"><label for="title">Meeting</label><input type="text" id="title" name="title" value="{{ form.title or 'First meeting' }}"></div>
+    <div class="grow"><label for="title">Meeting name</label><input type="text" id="title" name="title" value="{{ form.title or 'First meeting' }}"></div>
   </div>
-  <label for="transcript">Transcript</label>
+  <label for="transcript">What was said <span class="muted">(the transcript)</span></label>
   <textarea class="tall" id="transcript" name="transcript" placeholder="Maria: Hi, thanks for calling...">{{ form.transcript or '' }}</textarea>
   <label for="file">or a file (.txt, .vtt, .srt)</label><input type="file" id="file" name="file" accept=".txt,.vtt,.srt,.md">
-  <p><button>Write the scope</button></p>
+  <p class="row"><button>Write the offer</button><span class="muted">Takes 1 to 2 minutes. You can watch the team.</span></p>
 </form>
 {% endblock %}

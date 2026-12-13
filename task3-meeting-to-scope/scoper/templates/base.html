@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if refresh %}<meta http-equiv="refresh" content="5">{% endif %}
+{% if refresh %}<meta http-equiv="refresh" content="3">{% endif %}
 <title>{% block title %}Meeting to Scope{% endblock %}</title>
 <style>
   :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#f6f8fb; --brand:#2952cc;
@@ -34,6 +34,18 @@
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; } .stat b { display:block; font-size:22px; }
   blockquote { margin:6px 0; padding-left:12px; border-left:3px solid var(--line); color:var(--muted); }
   summary { cursor:pointer; color:var(--brand); } ul { margin:6px 0; padding-left:22px; }
+  .suite { background:var(--ink); color:#c3cad6; font-size:14px; } .suite .bar { padding:8px 20px; gap:18px; flex-wrap:wrap; }
+  .suite a { color:#c3cad6; text-decoration:none; } .suite a:hover, .suite b { color:#fff; }
+  .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-top:12px; } .how b { display:block; }
+  .todo { border-left:4px solid var(--brand); } details.card > summary { font-weight:600; }
+  .team { list-style:none; padding:0; margin:0; } .team li { display:flex; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); } .team li:last-child { border:0; }
+  .dot { flex:none; width:26px; height:26px; border-radius:50%; background:#eef1f6; color:var(--muted); display:grid; place-items:center; font-size:14px; font-weight:700; }
+  .is-done .dot { background:var(--ok); color:#fff; } .is-now .dot { background:var(--brand); color:#fff; animation:pulse 1.2s infinite alternate; } .is-wait { color:var(--muted); }
+  @keyframes pulse { to { opacity:.45; } } @media (prefers-reduced-motion:reduce) { .is-now .dot { animation:none; } }
+  .item > summary { display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap; color:var(--ink); list-style:none; }
+  .item > summary::before { content:"+"; color:var(--brand); font-weight:700; width:14px; } .item[open] > summary::before { content:"\2212"; }
+  .item > summary h3 { flex:1; min-width:200px; } dt { font-weight:600; margin-top:8px; } dd { margin:0; color:var(--muted); }
+  a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid #9db6f5; outline-offset:2px; }
   @media (max-width:600px) {
     .card { overflow-x:auto; }
     .stack tr { display:block; padding:10px 0; border-bottom:1px solid var(--line); } .stack tr.head { display:none; }
@@ -44,8 +56,10 @@
 </style>
 </head>
 <body>
-{% block header %}<header><div class="bar"><span class="logo">Meeting to Scope</span>
-  <nav><a href="/">Projects</a><a href="/learning">Learning</a><a href="/docs">API docs</a></nav></div></header>{% endblock %}
+{% block header %}<div class="suite noprint"><div class="bar"><a href="http://localhost:8001">1. Knowledge Brain</a>
+  <a href="http://localhost:8002">2. Inbox Agent</a><b>3. Meeting to Scope</b></div></div>
+<header><div class="bar"><span class="logo">Meeting to Scope</span>
+  <nav><a href="/">Projects</a><a href="/learning">What it learned</a><a href="/docs">For developers</a></nav></div></header>{% endblock %}
 <main>{% if msg %}<div class="notice" role="status">{{ msg }}</div>{% endif %}{% block body %}{% endblock %}</main>
 </body>
 </html>

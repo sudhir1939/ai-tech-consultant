@@ -106,3 +106,10 @@ def test_json_api(client: TestClient) -> None:
     assert client.post(f"/api/projects/{pid}/versions/1/decision", json={"approve": True, "name": ""}).status_code == 409
     done = client.post(f"/api/projects/{pid}/versions/1/decision", json={"approve": True, "name": "Lee"}).json()
     assert client.get(done["client_path"]).status_code == 200
+
+
+def test_examples_fill_the_form_but_start_nothing(client: TestClient) -> None:
+    html = client.get("/?example=pets").text
+    assert "Happy Paws directory" in html and "SYNTHETIC SAMPLE" in html
+    assert client.get("/?example=../../.env").status_code == 200  # unknown names are ignored, never opened
+    assert client.get("/projects/1").status_code == 404

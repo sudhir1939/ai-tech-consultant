@@ -2,17 +2,22 @@
 {% block title %} · Expert queue{% endblock %}
 {% block body %}
 <h1>Expert queue</h1>
-<p class="sub">Questions the help center could not answer. A <b>general</b> answer becomes searchable for everyone;
-a <b>customer-specific</b> answer is stored but never shown to other customers.</p>
+<p class="sub">These questions had no answer in the help center. You are the expert: write the answer once, and the
+Knowledge Brain can use it next time.</p>
+<details class="card"><summary>General or customer-specific?</summary>
+  <p><b>General:</b> true for every customer, such as "Can I change my plan later?". It becomes searchable for everyone.</p>
+  <p><b>Customer-specific:</b> only about one person, such as "Where is my invoice?". It is saved, but never shown to others.</p>
+</details>
 
 {% if msg %}<div class="notice answered">{{ msg }}</div>{% endif %}
 
-{% if not open %}<div class="card muted">No open questions. Nice.</div>{% endif %}
+{% if not open %}<div class="card muted">No questions are waiting. Ask something the help center does not cover, and it appears here. <a href="/">Ask a question</a></div>{% endif %}
 
 {% for e in open %}
 <div class="card">
   <strong>#{{ e.id }} · {{ e.question }}</strong>
   <div class="muted">Why it was sent here: {{ e.reason }} · {{ e.created_at }}</div>
+  <details><summary>Answer or dismiss</summary>
   <form method="post" action="/experts/{{ e.id }}/resolve">
     <div class="row"><textarea name="answer" required minlength="3" placeholder="Write the correct answer"></textarea></div>
     <div class="row">
@@ -27,7 +32,7 @@ a <b>customer-specific</b> answer is stored but never shown to other customers.<
   </form>
   <form method="post" action="/experts/{{ e.id }}/dismiss" class="row">
     <button type="submit" class="ghost">Dismiss (spam / off-topic)</button>
-  </form>
+  </form></details>
 </div>
 {% endfor %}
 

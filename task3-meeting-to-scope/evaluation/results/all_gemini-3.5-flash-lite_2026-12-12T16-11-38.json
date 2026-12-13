@@ -7,17 +7,15 @@
  "prompts": "reader_v1+consultant_v3+change_v2+checker_v2+estimator_v1+reviewer_v2+writer_v2",
  "summary": {
   "meetings": {
-   "cases": 11,
-   "passed": 11,
+   "cases": 13,
+   "passed": 13,
    "pass_pct": 100.0,
-   "avg_calls": 2.4,
-   "avg_tokens_in": 2325,
-   "avg_tokens_out": 812,
-   "median_seconds": 18.9
+   "avg_calls": 2.3,
+   "avg_tokens_in": 2172,
+   "avg_tokens_out": 771,
+   "median_seconds": 15.8
   },
-  "not_graded": [
-   "M14"
-  ],
+  "not_graded": [],
   "failed": {}
  },
  "results": {
@@ -1194,12 +1192,152 @@
    "stage": "meetings",
    "tests": "two things stay, one changes",
    "wrong": [],
-   "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate",
-   "calls": 0,
-   "tokens_in": 0,
-   "tokens_out": 0,
-   "seconds": 2.2,
-   "output": null
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1296,
+   "tokens_out": 342,
+   "seconds": 10.3,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Review moderation",
+       "detail": "Victor wants to read reviews before they go live so he can approve each one first.",
+       "turn": 3,
+       "quote": "I want to read them before they go live.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": []
+    },
+    "out": {
+     "summary": "Victor wants to set up a directory website where he can personally review and approve all user submissions before they are published. We will configure the platform's moderation workflow to meet this requirement.",
+     "items": [
+      {
+       "title": "Review Moderation Queue",
+       "need": "Victor wants to read reviews before they go live so he can approve each one first.",
+       "acceptance": [
+        "New reviews submitted by users do not appear publicly on the site immediately.",
+        "An administrator can view a list of pending reviews awaiting approval.",
+        "An approved review is published and visible on the site."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I enable moderation for new reviews?",
+        "Where can administrators view and approve pending reviews?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      }
+     ],
+     "questions": [],
+     "assumptions": [
+      "The existing platform supports manual moderation workflows for user-generated reviews out of the box."
+     ],
+     "out_of_scope": []
+    }
+   }
+  },
+  "M15": {
+   "stage": "meetings",
+   "tests": "control: 'keep' is real work here",
+   "wrong": [],
+   "error": null,
+   "calls": 2,
+   "tokens_in": 1364,
+   "tokens_out": 745,
+   "seconds": 15.8,
+   "output": {
+    "notes": {
+     "heard": [
+      {
+       "title": "Keep old links working",
+       "detail": "The old links must keep working so visitors from Google are not lost and old addresses lead to the new pages.",
+       "turn": 3,
+       "quote": "The old links must keep working. Google sends us many visitors to those pages, I can not lose them.",
+       "status": "requested",
+       "id": "Q1",
+       "meeting_id": 1,
+       "verified": true
+      },
+      {
+       "title": "Sponsor page",
+       "detail": "A dedicated page for sponsors featuring their logos.",
+       "turn": 5,
+       "quote": "And we need a page for our sponsors with their logos.",
+       "status": "requested",
+       "id": "Q2",
+       "meeting_id": 1,
+       "verified": true
+      }
+     ],
+     "facts": [
+      "Moving to the new platform from an old website"
+     ]
+    },
+    "out": {
+     "summary": "You are migrating your existing directory website to our platform while maintaining search engine traffic from your previous site. You also want a dedicated page to showcase your sponsors.",
+     "items": [
+      {
+       "title": "URL Redirection Setup",
+       "need": "Keep old links working so visitors from Google and bookmarks reach the correct pages on the new site without losing traffic.",
+       "acceptance": [
+        "Visiting an old URL automatically redirects to the corresponding new page.",
+        "A random sample of 5 old URLs correctly resolves to the new platform."
+       ],
+       "priority": "must",
+       "product_questions": [
+        "How do I set up 301 redirects for old URLs?",
+        "Can I import a bulk list of URL redirects?"
+       ],
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "title": "Sponsor Directory Page",
+       "need": "A dedicated page that displays sponsor logos to acknowledge their support.",
+       "acceptance": [
+        "A dedicated sponsors page is accessible from the main navigation.",
+        "Sponsor logos are displayed clearly on the page."
+       ],
+       "priority": "should",
+       "product_questions": [
+        "How do I create a custom content page for sponsors?",
+        "Can I display a grid of image logos on a static page?"
+       ],
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "questions": [
+      {
+       "question": "Can you provide a full export list of your old URLs and their corresponding new page destinations so we can set up the redirects?",
+       "why": "Without the exact mapping of old URLs to new URLs, we cannot implement the redirects.",
+       "covers": [
+        "Q1"
+       ]
+      },
+      {
+       "question": "Do you have the sponsor logos ready in high-resolution image formats, and will you supply the links they should point to?",
+       "why": "Missing sponsor assets and links will delay the population of the sponsor page.",
+       "covers": [
+        "Q2"
+       ]
+      }
+     ],
+     "assumptions": [
+      "You will provide the list of old URLs that need redirection.",
+      "You will supply the sponsor logos and any associated target URLs."
+     ],
+     "out_of_scope": []
+    }
+   }
   }
  }
 }

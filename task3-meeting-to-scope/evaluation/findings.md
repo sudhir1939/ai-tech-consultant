@@ -1,6 +1,6 @@
 # Task 3 eval: Meeting to Scope
 
-Run on 2026-12-12 with `gemini-3.5-flash-lite` (temperature 0), the real prompts and the real Task 1
+Run on 2026-12-12 (two cases on 2026-12-13) with `gemini-3.5-flash-lite` (temperature 0), the real prompts and the real Task 1
 API. 34 cases were labeled and committed (aed8c2b) before any run: 24 for development, 10 held back.
 Three more were added later and are counted separately.
 
@@ -52,7 +52,7 @@ Three new cases about things that must stay as they are (M13 to M15) were writte
 passed all three, so the mistake is occasional. `consultant_v3` adds one rule: what stays untouched is
 listed as "stays as it is", unless keeping it needs work.
 
-With v3, M11 passes, and so do the 9 dev meetings and M13. **M14 and M15 are not graded with v3**: the
+With v3, M11 passes, and so do all 12 dev meetings. M14 and M15 were graded one day later, because the
 daily quota ran out. M11 was seen before the fix, so it no longer counts as held back, and the 90%
 above is the score of v2.
 
@@ -67,9 +67,3 @@ approve the hours.
 
 When Task 3 asked Task 1 something the help center does not cover, the answer said it "has been passed
 to a human expert", although no task had been opened. Task 1 now says so only when it is true.
-
-## Finish the open cases
-
-```powershell
-python -m scoper.evaluation --resume evaluation/results/all_gemini-3.5-flash-lite_2026-12-12T16-11-38.json --only M14,M15
-```

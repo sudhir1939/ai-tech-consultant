@@ -6,11 +6,25 @@
 <p><a href="/projects/{{ project.id }}">{{ project.name }}</a></p>
 <div class="row between"><h1>Version {{ v.version }}</h1><span class="badge {{ v.status }}">{{ v.status }}</span></div>
 <p class="sub">{{ scope.summary }}</p>
+{% if editable %}<div class="card todo"><b>Your turn. The client can't see this yet.</b>
+  <div class="how">
+    <div><b>1. Read the warnings</b><span class="muted">The points under "Check before you approve".</span></div>
+    <div><b>2. Open the items</b><span class="muted">Correct the hours and the text the client will read.</span></div>
+    <div><b>3. Enter your hourly rate</b><span class="muted">The price is hours x rate. The AI never sets a price.</span></div>
+    <div><b>4. Decide</b><span class="muted">Approve or reject <a href="#decide">at the bottom</a>.</span></div>
+  </div></div>{% endif %}
+<details class="card"><summary>What do the words mean?</summary><dl>
+  <dt>Existing setting</dt><dd>The product can already do this. Somebody only has to switch it on.</dd>
+  <dt>Setting + custom work</dt><dd>The product does a part of it. The rest must be programmed.</dd>
+  <dt>Custom code</dt><dd>The help center does not mention it, so it must be programmed.</dd>
+  <dt>Service</dt><dd>Work by people, such as writing texts or collecting data.</dd>
+  <dt>Low, likely, high</dt><dd>Hours if everything goes well, in a normal case, and if there are problems.</dd>
+  <dt>Must, should, could</dt><dd>How important it is for the client.</dd></dl></details>
 {% if v.status == "approved" %}<div class="notice">Approved by {{ v.decided_by }} on {{ v.decided_at[:10] }}. Client link: <a href="/p/{{ v.client_token }}">/p/{{ v.client_token }}</a></div>{% endif %}
 
 <div class="card stats">
-  <div class="stat"><b>{{ "%g"|format(scope.total.likely) }} h</b>likely total</div>
-  <div class="stat"><b>{{ "%g"|format(scope.total.low) }} to {{ "%g"|format(scope.total.high) }} h</b>range</div>
+  <div class="stat"><b>{{ "%g"|format(scope.total.likely) }} h</b>hours in a normal case</div>
+  <div class="stat"><b>{{ "%g"|format(scope.total.low) }} to {{ "%g"|format(scope.total.high) }} h</b>if it goes well, or badly</div>
   <div class="stat"><b>{{ price(scope.total.likely, scope) or "no rate yet" }}</b>price</div>
   <div class="stat"><b>{{ scope["items"]|selectattr("active")|selectattr("solution", "equalto", "existing_setting")|list|length }} of {{ scope["items"]|selectattr("active")|list|length }}</b>solved with existing settings</div>
 </div>
@@ -18,7 +32,7 @@
 {% if scope.baseline_version %}<div class="card"><h2>What changed since approved version {{ scope.baseline_version }}</h2>{{ change_table(changes, scope, price) }}</div>{% endif %}
 
 {% if scope.warnings or scope.issues %}<div class="card"><h2>Check before you approve</h2>
-  <ul>{% for i in scope.issues %}<li><b>{{ "Important" if i.severity == "high" else "Minor" }}{% if i.item_id %}, {{ i.item_id }}{% endif %}:</b> {{ i.problem }} <span class="muted">{{ i.suggestion }}</span></li>{% endfor %}
+  <ul>{% for i in scope.issues %}<li><b>{{ "Important" if i.severity == "high" else "Minor" }}{% if i.item_id %}, <a href="#{{ i.item_id }}">{{ i.item_id }}</a>{% endif %}:</b> {{ i.problem }} <span class="muted">{{ i.suggestion }}</span></li>{% endfor %}
   {% for w in scope.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
 
 {% if scope.facts %}<div class="card"><h2>Good to know <span class="muted">(budget, dates, people; not shown to the client)</span></h2><ul>{% for f in scope.facts %}<li>{{ f }}</li>{% endfor %}</ul></div>{% endif %}
@@ -34,11 +48,15 @@
   <div><label for="currency">Currency</label><input type="text" id="currency" name="currency" maxlength="3" size="4" value="{{ scope.currency }}"></div></div>
 </div>
 
+<h2 style="margin-top:28px">Items <span class="muted">(click one to open it)</span></h2>
+{% set flagged = scope.issues|map(attribute="item_id")|list %}
 {% for i in scope["items"] %}
-<div class="card">
-  <div class="row between"><h3>{{ i.id }} {{ i.title }}</h3><span>
+<details class="card item" id="{{ i.id }}">
+  <summary><h3>{{ i.id }} {{ i.title }}</h3><span>
+    {% if i.active %}<b>{{ "%g"|format(i.hours.likely) }} h</b>{% endif %}
+    {% if i.id in flagged %}<span class="badge draft">check this</span>{% endif %}
     {% if i.change %}<span class="badge {{ i.change.kind }}">{{ i.change.kind }}</span>{% endif %}
-    <span class="badge">{{ i.priority }}</span> <span class="badge {{ i.solution }}">{{ labels[i.solution] }}</span></span></div>
+    <span class="badge">{{ i.priority }}</span> <span class="badge {{ i.solution }}">{{ labels[i.solution] }}</span></span></summary>
   {% if i.change and i.change.kind == "removed" %}<p>{{ i.change.what_changed }}</p>{% else %}
   <p>{{ i.need }}</p>
   <ul>{% for a in i.acceptance %}<li>{{ a }}</li>{% endfor %}</ul>
@@ -52,13 +70,13 @@
   <label for="text:{{ i.id }}">Client reads</label><textarea id="text:{{ i.id }}" name="text:{{ i.id }}">{{ i.client_text }}</textarea>
   <label class="check"><input type="checkbox" name="in:{{ i.id }}" {% if i.included %}checked{% endif %}> Include in the offer</label>
   {% endif %}
-</div>
+</details>
 {% endfor %}
 
 {% if scope.assumptions or scope.out_of_scope %}<div class="card"><h2>Assumptions and what is not included</h2>
   <ul>{% for a in scope.assumptions %}<li>{{ a }}</li>{% endfor %}{% for o in scope.out_of_scope %}<li><b>Not included: {{ o.title }}.</b> {{ o.reason }}</li>{% endfor %}</ul></div>{% endif %}
 
-{% if editable %}<div class="card"><h2>Decide</h2>
+{% if editable %}<div class="card todo" id="decide"><h2>Decide</h2>
   <label for="who">Your name</label><input type="text" id="who" name="name" maxlength="100">
   {% if scope.warnings or scope.issues %}<label class="check"><input type="checkbox" name="read_warnings"> I have read the points to check above</label>{% endif %}
   <p class="row"><button name="action" value="save" class="ghost">Save changes</button><button name="action" value="approve">Save and approve</button>

@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from . import review
 from .agents import Team
-from .config import Settings, settings
+from .config import TASK_DIR, Settings, settings
 from .knowledge import KnowledgeClient
 from .llm import LLM, ReliableLLM, create_llm
 from .models import Scope
@@ -35,6 +35,17 @@ SOLUTION_LABELS = {
     "service": "Service (people's work)",
     "not_checked": "Not checked",
 }
+
+# Made-up meetings that fill the form with one click: file, project, client, meeting name
+EXAMPLES = {
+    "pets": ("01_pet_directory_kickoff.txt", "Happy Paws directory", "Happy Paws", "First meeting"),
+    "pets_followup": ("02_pet_directory_followup.txt", "", "", ""),
+    "clinics": ("03_clinic_directory.vtt", "Physio clinic finder", "Physio association", "First meeting"),
+}
+
+
+def example_text(key: str | None) -> str:
+    return (TASK_DIR / "samples" / EXAMPLES[key][0]).read_text(encoding="utf8") if key in EXAMPLES else ""
 
 
 def build_team(cfg: Settings) -> Team:
@@ -126,13 +137,17 @@ def create_app(store: Store | None = None, team: Team | None = None, cfg: Settin
 
     # ---------- Pages ----------
     @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-    async def home(request: Request) -> HTMLResponse:
+    async def home(request: Request, example: str | None = None) -> HTMLResponse:
         projects = db.rows(
             "SELECT p.*, (SELECT COUNT(*) FROM meetings m WHERE m.project_id=p.id) AS meetings, "
             "(SELECT v.version || ' (' || v.status || ')' FROM versions v WHERE v.project_id=p.id ORDER BY v.version DESC LIMIT 1) AS latest, "
             "(SELECT r.status FROM runs r WHERE r.project_id=p.id ORDER BY r.id DESC LIMIT 1) AS run FROM projects p ORDER BY p.id DESC"
         )
-        return page(request, "home.html", projects=projects, form={})
+        form = {}
+        if text := example_text(example):
+            _, name, client, title = EXAMPLES[str(example)]
+            form = {"name": name, "client": client, "title": title, "transcript": text}
+        return page(request, "home.html", projects=projects, form=form, example=bool(form))
 
     async def transcript_from(form: dict[str, object]) -> str:
         upload = form.get("file")
@@ -161,7 +176,7 @@ def create_app(store: Store | None = None, team: Team | None = None, cfg: Settin
         return go(f"/projects/{project_id}")
 
     @app.get("/projects/{project_id}", response_class=HTMLResponse, include_in_schema=False)
-    async def project_page(request: Request, project_id: int) -> HTMLResponse:
+    async def project_page(request: Request, project_id: int, example: str | None = None) -> HTMLResponse:
         project = project_or_404(project_id)
         run = db.one("SELECT * FROM runs WHERE project_id=? ORDER BY id DESC LIMIT 1", project_id)
         return page(
@@ -170,7 +185,7 @@ def create_app(store: Store | None = None, team: Team | None = None, cfg: Settin
             meetings=db.rows("SELECT id, title, created_at, length(transcript) AS size FROM meetings WHERE project_id=? ORDER BY id", project_id),
             versions=db.rows("SELECT version, status, created_at, decided_by, decided_at, reason, client_token FROM versions WHERE project_id=? ORDER BY version DESC", project_id),
             audit=db.rows("SELECT * FROM audit WHERE project_id=? ORDER BY id DESC LIMIT 30", project_id),
-            refresh=bool(run and run["status"] == "running"),
+            refresh=bool(run and run["status"] == "running"), example=example_text(example),
         )
 
     @app.post("/projects/{project_id}/meetings", include_in_schema=False)

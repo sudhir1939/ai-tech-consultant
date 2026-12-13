@@ -1,7 +1,15 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>Ask the help center</h1>
-<p class="sub">Answers come only from Brilliant Directories help articles and approved expert answers, with links you can check.</p>
+<p class="sub">Type a question about the Brilliant Directories website software. You get an answer with links, so you can check it.</p>
+
+<details class="card" {% if not result %}open{% endif %}><summary>How does this work?</summary>
+  <div class="steps">
+    <div><b>1. You ask</b><span class="muted">In normal words, as a customer would.</span></div>
+    <div><b>2. It searches the help center</b><span class="muted">It finds the best sections among all help articles.</span></div>
+    <div><b>3. It answers, or says it can't</b><span class="muted">If the help center has no answer, it does not guess. The question goes to a human expert.</span></div>
+  </div>
+</details>
 
 <form method="post" action="/" class="card">
   <label for="q" class="muted">Your question</label>
@@ -11,12 +19,16 @@
   <span class="muted">Takes about 5 seconds.</span></div>
 </form>
 
-{% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+{% if not result %}{{ self.examples() }}{% endif %}
+{% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
 
 {% if result %}
 <div class="card">
   {% set labels = {"answered": "Answered", "partial": "Partly answered", "insufficient_evidence": "Not in the help center"} %}
   <span class="badge {{ result.status }}">{{ labels[result.status] }}</span>
+  <p class="muted">{{ {"answered": "The help center covers this. Every fact comes from the sources below.",
+    "partial": "The help center covers only a part of this. A person must check the rest.",
+    "insufficient_evidence": "Nothing was made up. A person has to answer this one."}[result.status] }}</p>
   <div class="answer">{{ result.answer }}</div>
   {% if result.missing and result.status != "answered" %}<p class="muted">Not covered: {{ result.missing }}</p>{% endif %}
   {% if result.escalation_id %}
@@ -27,12 +39,12 @@
 
 {% if result.sources %}
 <div class="card">
-  <strong>Sources</strong>
+  <strong>Sources</strong> <span class="muted">Numbers like [S1] in the answer point to these articles. Click one to check it.</span>
   {% for s in result.sources %}
   <div class="src">
     [{{ s.label }}] {% if s.expert_answer %}<span class="badge partial">Expert answer</span> {{ s.title }}
     {% else %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>{% endif %}
-    <div class="muted">Section: {{ s.section }} · relevance {{ "%.2f"|format(s.relevance) }}</div>
+    <div class="muted">Section: {{ s.section }} · match {{ "%.0f"|format(s.relevance * 100) }}%</div>
   </div>
   {% endfor %}
   {% if result.images %}
@@ -46,7 +58,14 @@
 </div>
 {% endif %}
 
-<p class="muted">{{ result.model or "no model call" }} · prompt {{ result.prompt_version }} · {{ result.latency_ms }} ms
-  · {{ result.input_tokens }}/{{ result.output_tokens }} tokens · request {{ result.request_id }}</p>
+<details class="muted"><summary>Technical details</summary><p>{{ result.model or "no model call" }} · prompt {{ result.prompt_version }} · {{ result.latency_ms }} ms
+  · {{ result.input_tokens }}/{{ result.output_tokens }} tokens · request {{ result.request_id }}</p></details>
 {% endif %}
+{% if result %}{% block examples %}<form method="post" action="/" class="card">
+  <strong>Or click an example</strong>
+  <div class="chips" style="margin-top:10px">
+    {% for q in examples %}<button class="chip" name="question" value="{{ q }}">{{ q }}</button>{% endfor %}
+  </div>
+  <p class="muted">The last one is a trap: the help center does not cover it, so a good system must say so.</p>
+</form>{% endblock %}{% endif %}
 {% endblock %}

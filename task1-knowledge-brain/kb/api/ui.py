@@ -20,6 +20,13 @@ from ..qa.escalations import list_escalations, resolve_escalation
 from ..qa.models import QueryRequest
 from .services import Services
 
+EXAMPLES = [
+    "How do I block an IP address from my website?",
+    "How do I offer a free trial on a membership plan?",
+    "Can members repeat an event every week?",
+    "Can my website sell gift cards?",  # not in the help center: shows the honest "I don't know"
+]
+
 router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
@@ -28,9 +35,14 @@ def _svc(request: Request) -> Services:
     return request.app.state.services  # type: ignore[no-any-return]
 
 
+def _page(request: Request, name: str, ctx: dict[str, object], status: int = 200) -> HTMLResponse:
+    waiting = _svc(request).conn.execute("SELECT COUNT(*) FROM escalations WHERE status='open'").fetchone()[0]
+    return templates.TemplateResponse(request, name, {"waiting": waiting, "examples": EXAMPLES, **ctx}, status_code=status)
+
+
 @router.get("/", response_class=HTMLResponse)
 async def ask_page(request: Request) -> HTMLResponse:
-    return templates.TemplateResponse(request, "ask.html", {"page": "ask"})
+    return _page(request, "ask.html", {"page": "ask"})
 
 
 @router.post("/", response_class=HTMLResponse)
@@ -41,16 +53,19 @@ async def ask_submit(request: Request, question: str = Form("")) -> HTMLResponse
         req = QueryRequest(question=question)
     except ValidationError:
         ctx["error"] = "Please type a question (3 to 2,000 characters)."
-        return templates.TemplateResponse(request, "ask.html", ctx, status_code=422)
+        return _page(request, "ask.html", ctx, 422)
     if svc.answers is None:
         ctx["error"] = f"Knowledge service unavailable: the answer model is not configured ({svc.llm_error})."
-        return templates.TemplateResponse(request, "ask.html", ctx, status_code=503)
+        return _page(request, "ask.html", ctx, 503)
     try:
         ctx["result"] = await svc.answers.answer(req)
     except Exception as exc:
         ctx["error"] = f"Knowledge service unavailable right now ({type(exc).__name__}). No answer was guessed. Please try again."
-        return templates.TemplateResponse(request, "ask.html", ctx, status_code=503)
-    return templates.TemplateResponse(request, "ask.html", ctx)
+        if "PerDay" in str(exc):
+            ctx["error"] = ("Knowledge service unavailable: today's free AI requests are used up. They come back "
+                            "once a day. No answer was guessed.")
+        return _page(request, "ask.html", ctx, 503)
+    return _page(request, "ask.html", ctx)
 
 
 @router.get("/experts", response_class=HTMLResponse)
@@ -60,7 +75,7 @@ async def experts_page(request: Request, msg: str = "") -> HTMLResponse:
         "page": "experts", "msg": msg, "open": list_escalations(svc.conn, "open"),
         "resolved": list_escalations(svc.conn, "resolved")[:10],
     }
-    return templates.TemplateResponse(request, "experts.html", ctx)
+    return _page(request, "experts.html", ctx)
 
 
 @router.post("/experts/{escalation_id}/resolve")
@@ -104,9 +119,9 @@ async def status_page(request: Request, msg: str = "") -> HTMLResponse:
         "open_escalations": n("SELECT COUNT(*) FROM escalations WHERE status='open'"),
         "pages": list(c.execute("SELECT status, COUNT(*) AS n FROM pages WHERE kind='article' GROUP BY status")),
         "model": getattr(svc.llm, "model", None), "model_error": svc.llm_error,
-        "daily_hour": svc.settings.daily_update_hour,
+        "daily_hour": svc.settings.daily_update_hour, "refresh": svc.job.running,
     }
-    return templates.TemplateResponse(request, "status.html", ctx)
+    return _page(request, "status.html", ctx)
 
 
 @router.post("/status/run")
