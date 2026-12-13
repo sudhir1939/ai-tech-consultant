@@ -40,7 +40,7 @@
 {% if scope.questions %}<div class="card"><h2>Questions for the client</h2><ul>{% for q in scope.questions %}<li>{{ q.question }} <span class="muted">Why: {{ q.why }}</span></li>{% endfor %}</ul></div>{% endif %}
 
 <form method="post" action="/projects/{{ project.id }}/versions/{{ v.version }}">
-<fieldset style="border:0;padding:0;margin:0" {% if not editable %}disabled{% endif %}>
+<fieldset style="border:0;padding:0;margin:0;min-width:0" {% if not editable %}disabled{% endif %}>
 <div class="card"><h2>Words for the client</h2>
   <label for="intro">Introduction</label><textarea id="intro" name="intro">{{ scope.intro }}</textarea>
   <label for="next_steps">Next steps</label><textarea id="next_steps" name="next_steps">{{ scope.next_steps }}</textarea>

@@ -5,7 +5,7 @@
 
 {% set latest = versions[0] if versions else none %}
 {% set busy = run and run.status == "running" %}
-{% if busy %}<div class="card todo"><b>The team is working</b><p class="muted">This takes 1 to 2 minutes. The page updates by itself, so you can just watch.</p></div>
+{% if busy %}<div class="card todo"><b>The team is working</b><p class="muted">This takes 1 to 3 minutes. The page updates by itself, so you can just watch.</p></div>
 {% elif run and run.status in ("paused", "failed") %}
 <div class="card todo"><b>{{ "Paused" if run.status == "paused" else "Something went wrong" }}</b><p>{{ run.error }}</p>
   <p class="muted">Finished steps are saved. Nothing was guessed.</p>
