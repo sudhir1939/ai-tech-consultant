@@ -281,7 +281,7 @@ function inboxPage(service: InboxService, status: EmailStatus | undefined, batch
     <div><b>4. It earns trust</b><span class="muted">After ${options.threshold} replies of one kind in a row that you did not change, it may send that kind alone.</span></div>
   </div>
 </details>
-<div class="card todo"><b>${batch.running ? `Writing drafts: ${batch.done} of ${batch.total}` : count("awaiting_review") ? `Your turn: ${count("awaiting_review")} drafts are waiting for you` : "What do you want to do?"}</b>
+<div class="card todo"><b>${batch.running ? `Writing drafts: ${batch.done} of ${batch.total}` : count("awaiting_review") ? `Your turn: replies waiting for you: ${count("awaiting_review")}` : "What do you want to do?"}</b>
   ${batch.running ? html`<div class="bar" style="margin:10px 0"><span style="width:${Math.round((batch.done / Math.max(1, batch.total)) * 100)}%"></span></div><p class="muted">This page updates by itself. You can already open the finished ones.</p>` : ""}
   ${!batch.running && batch.errors ? html`<p class="muted">Last time, ${batch.errors} of ${batch.total} failed. ${plainError(batch.lastError ?? "")}</p>` : ""}
   <div class="row" style="margin-top:10px">

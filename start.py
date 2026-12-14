@@ -59,9 +59,9 @@ def prepare() -> str:
     wanted = "".join((task / "requirements.txt").read_text(encoding="utf-8-sig") for task in (KNOWLEDGE, MEETINGS))
     done = ROOT / ".venv" / "installed-requirements.txt"
     if not done.exists() or done.read_text(encoding="utf8") != wanted:
-        print("Installing Python packages (a few minutes the first time)...")
+        print("Installing Python packages (about 200 MB; only the first time)...")
         files = [arg for task in (KNOWLEDGE, MEETINGS) for arg in ("-r", str(task / "requirements.txt"))]
-        subprocess.run([str(VENV_PYTHON), "-m", "pip", "install", "--quiet", *files], check=True)
+        subprocess.run([str(VENV_PYTHON), "-m", "pip", "install", *files], check=True)
         done.write_text(wanted, encoding="utf8")
     if not (INBOX / "node_modules").exists():
         print("Installing Node packages...")
@@ -95,7 +95,7 @@ def fill_empty_knowledge() -> None:
     try:
         urllib.request.urlopen(request, timeout=30).close()
         print("\nThe Knowledge Brain is still empty. It now reads the help center, slowly, to be polite to its server.")
-        print("This can take an hour or more. Progress: http://localhost:8001/status")
+        print("This takes about 45 minutes. Progress: http://localhost:8001/status")
     except (urllib.error.URLError, OSError) as exc:
         print(f"\nThe Knowledge Brain is empty and the download did not start ({exc}).")
         print('Open http://localhost:8001/status and press "Update now".')
@@ -105,6 +105,7 @@ def main() -> None:
     busy = [f"{name} ({port})" for name, port in APPS if get(f"http://127.0.0.1:{port}/health")]
     if busy:
         fail(f"already running: {', '.join(busy)}. Close it first, or just open http://localhost:8001")
+    sys.stdout.reconfigure(line_buffering=True)  # type: ignore[union-attr]  # show progress at once
     node = prepare()
     print("Starting the three apps...")
     processes: list[subprocess.Popen[bytes]] = []
