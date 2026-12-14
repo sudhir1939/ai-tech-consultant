@@ -1,6 +1,6 @@
 # Task 1 — Knowledge Brain
 
-Reads the Brilliant Directories help center, keeps it fresh, and (next) answers questions with sources.
+Reads the Brilliant Directories help center, keeps it fresh, and answers questions with sources.
 
 ## Start the server (from this folder, in PowerShell)
 
@@ -55,16 +55,18 @@ Data is stored in `data/kb.db` (SQLite) and `data/raw/` (downloaded pages). Both
 
 Settings (speed, model, etc.) live in `kb/config.py` and can be overridden in the root `.env`.
 
-## Status
+## Answers
 
-- [x] Sitemap sync, polite resumable crawler, article + image parser (tested on 20 live pages)
-- [~] Screenshot descriptions with a vision model (prompt `kb/prompts/image_v1.md`): 50 of 6,307 done.
-      `describe --limit N` continues where it stopped; ~7 s and ~1,530/290 tokens per image.
-- [x] Chunking (by heading, or fixed windows), local embeddings, keyword + vector + hybrid (RRF) search
-- [x] Retrieval eval: 24 questions with known correct articles
-- [x] Question answering with citations (prompt `kb/prompts/answer_v1.md`), relevance gate,
-      JSON check with one retry, uncited answers blocked, escalation to a human expert,
-      versioned expert answers (general / customer-specific, optional expiry)
-- [x] API (FastAPI, typed, documented at /docs) and web pages: Ask, Expert queue, Status
-- [x] Daily automatic update while the server runs (+ "Update now" button and `POST /ingestion/run`)
-- [ ] Answer-quality eval and Gemini vs Claude comparison
+- Search returns the 8 closest sections. Below a relevance of 0.60 the model is not asked at all.
+- Sections that say a feature was removed always come along with their article (`add_notices`).
+- The prompt is `kb/prompts/answer_v2.md`. Replies must be valid JSON (one retry) and cite a real source.
+- Not answered: an expert task opens. The expert's answer is versioned, general or customer-specific,
+  and can have an end date.
+
+## Evals
+
+Results and every failure: [answers](evaluation/answer_findings.md), [search](evaluation/retrieval_findings.md).
+
+## Not finished
+
+Screenshot descriptions: run `describe --limit N` to continue. Each one needs one model request.

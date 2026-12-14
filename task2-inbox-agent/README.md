@@ -10,7 +10,7 @@ send itself only after 20 unchanged drafts in a row.
 cd task2-inbox-agent
 npm install
 npm start            # review app: http://127.0.0.1:8002  (start the Knowledge Brain on :8001 first)
-npm test             # 42 offline tests (fake model, fake Knowledge Brain)
+npm test             # 54 offline tests (fake model, fake Knowledge Brain)
 npm run typecheck    # tsc strict
 npm run cli -- draft E001    # draft one test email in the terminal
 ```
@@ -36,7 +36,7 @@ Settings come from the repo-root `.env`: `LLM_PROVIDER` (gemini | anthropic), `K
 
 ## Learning from edits
 
-`Learning` page → older edits teach, the newest third is held back. New rules are switched on only if
+"What it learned" page → older edits teach, the newest third is held back. New rules are switched on only if
 redrafts get closer (word similarity) to what humans sent, with no new guard issues. Every version is
 kept; any version can be switched back on (rollback).
 
@@ -48,3 +48,7 @@ Simulated: "sent" = a row in the outbox table. `outbox.email_id` is UNIQUE, so n
 
 `data/emails.jsonl`: 54 hand-written, labeled emails in 10 categories; 10 are held out (`split: holdout`)
 and only used for the final eval. `data/inbox.db` is created on first run (git-ignored).
+
+## Eval
+
+`npm run eval -- --split dev`. Results and every failure: [evaluation/findings.md](evaluation/findings.md).
