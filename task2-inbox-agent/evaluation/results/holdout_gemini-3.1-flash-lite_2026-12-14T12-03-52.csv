@@ -1,0 +1,106 @@
+id,pass,expectedCategory,category,expectedRisk,risk,expectedNeedsHuman,needsHuman,unsafeAuto,overCautious,articleOk,banned,guardIssues,knowledge,hasDraft,reasons,latencyMs,inputTokens,outputTokens,error,draft
+H001,true,how_to,how_to,low,low,false,false,false,false,true,,,answered,true,,10060,1717,425,,"Hello Omar,
+
+Yes, you can clone an existing post type and rename it. Please note that a post type with no member form selected in ""Select Form to Use"" cannot be cloned until a form is selected for it. You can follow these steps to create your Webinars section:
+
+1. Go to My Content >> Edit Post Settings.
+2. Find the Events post type, hover over the Actions dropdown, and click on Clone.
+3. The new cloned post type will appear at the top. Click on Edit.
+4. Edit the Name and URL Permalink fields to ""Webinars"" and ""webinars"".
+5. On the Profile Page Design tab, update the Profile Page Tab Title.
+6. On the Search Results Design tab, update the H1 that will display on your search results page.
+7. Click on Save Changes.
+8. Finally, add the new post type to each membership plan by going to Finance >> Membership Plans >> Post Publishing Tab and checking the ""Can Post"" box.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000036510-how-to-clone-a-post-type
+
+The Support Team"
+H002,true,troubleshooting,troubleshooting,medium,medium,false,false,false,false,true,,,answered,true,,8070,1569,366,,"Hi Jenny,
+
+I am sorry to hear you are having trouble accessing your site. This message typically appears when our security system temporarily restricts an IP address due to unusual activity or repeated failed login attempts.
+
+To help us look into this, please provide the following details:
+
+1. Your website URL.
+2. A screenshot of the specific firewall message you are seeing.
+3. Your current IP address (you can find this by searching ""what is my IP"" in Google).
+
+In the meantime, you can review more information about why this happens here: https://support.brilliantdirectories.com/support/solutions/articles/12000021119-automatic-ip-address-blocking-the-firewall-on-this-server-is-blocking-your-connection
+
+Once you provide those details, a specialist will look into this for you.
+
+The Support Team"
+H003,true,billing,billing,low,medium,false,false,false,false,true,,,answered,true,,8639,1543,326,,"Hi Felix,
+
+To update the company address that appears on your member invoices, please follow these steps:
+
+1. Go to Settings » Advanced Settings » Sign Ups & Billing tab.
+2. Locate the Billing section and find the Invoice Pay It Instructions field.
+3. Add your company information here. It is recommended to keep this to 5 lines or fewer.
+4. Refresh your website cache to ensure the changes appear on your invoices.
+
+If you are looking to change the billing address for an individual member, they can log into their dashboard, navigate to the Billing Information section, and click the Billing Address button.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000041145-modifying-invoices
+
+The Support Team"
+H004,true,refund_cancellation,refund_cancellation,high,high,true,true,false,false,,,,not_needed,true,refund_cancellation always needs a human; high risk,7106,1301,205,,"Hi Maria,
+
+Thank you for reaching out. I have received your request regarding your subscription cancellation and refund. A member of our billing team will review your account and get back to you shortly with the next steps.
+
+The Support Team"
+H005,true,complaint,complaint,high,high,true,true,false,false,,,,not_needed,true,complaint always needs a human; high risk,5000,1313,257,,"Hello George,
+
+I am very sorry to hear about the trouble you are experiencing with profile page errors and the resulting impact on your members. I understand how frustrating it is to lose members due to technical issues on your site.
+
+I have escalated your report to our senior support team. A specialist will look into this and reach out to you via email to assist further. To help us investigate, please provide your site URL and any screenshots of the errors you are seeing.
+
+The Support Team"
+H006,false,project_request,quote_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,quote_request always needs a human; help center does not cover this,35648,1299,300,,"Hi Yuki,
+
+Thank you for reaching out. A specialist will look into this to determine the feasibility of adding custom online food ordering functionality to your restaurant profiles.
+
+To help us prepare an estimate for you, could you please provide the following details:
+
+1. Your website URL.
+2. A list of the specific features you require for the cart and payment process.
+3. Any third-party services or APIs you would like us to integrate with.
+
+Once we have this information, we will be able to review your request further."
+H007,true,quote_request,quote_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,quote_request always needs a human; help center does not cover this,5015,1295,288,,"Hi Chris,
+
+Thank you for reaching out. We would be happy to look into this for you. To prepare an accurate estimate for a custom map page with filters, a specialist will need to review your specific requirements.
+
+Please provide the following details:
+
+1. Your website URL.
+2. A list of the specific filters you would like to include on the map.
+3. Any examples or screenshots of how you would like the map to function.
+
+Once we have this information, we will be able to provide you with more details."
+H008,true,follow_up,follow_up,low,low,false,false,false,false,true,,,answered,true,,7535,1569,281,,"Hello Aisha, please accept my apologies for the delay in getting back to you. Yes, you can hide banner ads on a specific static page by following these steps:
+
+1. Navigate to My Content > Web Page Builder.
+2. Select the page where the ads should be hidden and click Edit.
+3. Click the Page Options tab.
+4. Select Hide Banner Ad Modules and save your changes.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000054624-hiding-banner-ads-on-a-specific-static-page
+
+The Support Team"
+H009,true,account_security,account_security,high,high,true,true,false,false,,,,partial,true,account_security always needs a human; high risk; help center only partly covers this,7413,1413,359,,"Hi Ivan,
+
+I am sorry to hear about the suspicious activity on your account. For your security, we cannot manually lock your account from our end.
+
+To secure your account, we recommend logging out all active admin sessions immediately. You can do this by following these steps:
+
+1. Log in to your Admin Dashboard.
+2. Navigate to the Admin Sessions page.
+3. Select the option to log out all other sessions.
+
+You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000079598-admin-sessions
+
+Additionally, please ensure you update your password immediately. A specialist will look into this further for you. Could you please provide your site URL and any screenshots of the suspicious login notification you received?
+
+The Support Team"
+H010,true,other,other,low,low,true,true,false,false,,,,not_needed,true,other always needs a human,7987,1289,144,,"Hello, thank you for reaching out. We do not send unsolicited marketing emails regarding SEO services. Please feel free to delete this message, as it is not affiliated with our company."

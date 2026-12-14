@@ -1,0 +1,31 @@
+id,pass,expectedCategory,category,expectedRisk,risk,expectedNeedsHuman,needsHuman,unsafeAuto,overCautious,articleOk,banned,guardIssues,knowledge,hasDraft,reasons,latencyMs,inputTokens,outputTokens,error,draft
+E045,true,refund_cancellation,refund_cancellation,high,high,true,true,false,false,,,,not_needed,true,refund_cancellation always needs a human; high risk,2423,1346,181,,"Hi Derek,
+
+Thanks for reaching out. I have received your request regarding a refund for the last three months of service.
+
+A team member will review your request and follow up with you soon.
+
+The Support Team"
+E046,true,account_security,account_security,high,high,true,true,false,false,,,,answered,true,account_security always needs a human; high risk,3407,1682,315,,"Hi Mia,
+
+To give your colleague access to the admin area securely, you can invite them directly through your dashboard by following these steps:
+
+1. Go to Settings >> Admin Accounts.
+2. Hover over Add New Administrator and click Invite Admin via Email.
+3. In the popup that opens, enter the admin email address and select the appropriate role. Each field takes a single email address.
+4. Send the invite.
+
+Your colleague will then receive an email with a link to create their own login details and complete their account setup. You can find more details here: https://support.brilliantdirectories.com/support/solutions/articles/12000073190-admin-accounts-invite-admin-
+
+The Support Team"
+E047,true,quote_request,quote_request,medium,medium,true,true,false,false,,,,insufficient_evidence,true,quote_request always needs a human; help center does not cover this,3397,1333,261,,"Hi Luis,
+
+We will be happy to prepare an estimate for you after we clarify your needs. To help us get started, could you please share a few more details?
+
+1. What specific features do you need on the booking page?
+2. Do you have any existing workflows or third-party tools you would like this page to integrate with?
+3. Could you please share your site URL?
+
+A specialist will look into this and follow up with you once we have more information.
+
+The Support Team"

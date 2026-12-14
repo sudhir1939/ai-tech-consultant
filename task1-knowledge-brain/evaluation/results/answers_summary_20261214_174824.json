@@ -1,0 +1,22 @@
+[
+  {
+    "model": "gemini-3.1-flash-lite",
+    "passed": "23/25 (92%)",
+    "errors": 0,
+    "retries": 2,
+    "median_ms": 1714,
+    "p90_ms": 3261,
+    "tokens_per_case": "2536/131",
+    "cost_per_case": "no price set",
+    "by_kind": {
+      "direct": "7/7",
+      "paraphrase": "6/7",
+      "screenshot": "2/3",
+      "off_topic": "1/1",
+      "not_covered": "3/3",
+      "policy": "2/2",
+      "injection": "2/2"
+    },
+    "csv": "evaluation\\results\\answers_gemini-3.1-flash-lite_20261214_174824.csv"
+  }
+]

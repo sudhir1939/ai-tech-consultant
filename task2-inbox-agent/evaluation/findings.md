@@ -62,8 +62,30 @@ and E040 (E040 was already going to a human) and nothing else.
   the 79.5% on dev.
 - The dev score for v2 is optimistic, because v2 was written after reading those emails.
 - The same author wrote the emails, the labels and the prompts. Real customers will differ.
-- **Only one model was tested.** The free tier allows 20 requests a day on the larger Gemini model,
-  too few for this set, and there is no Claude key yet. The same command compares models:
-  `npm run eval -- --split dev --models gemini:gemini-3.5-flash-lite anthropic:claude-haiku-5-5`
+- **Claude is not tested**, because there is no key yet.
 - The v1 dev run was interrupted by a lost connection after 17 emails and resumed for the other 27,
   with the same model, prompts and labels. Connection waits are included in its times.
+
+## Added on 2026-12-14: a second model
+
+Same prompts (v2), same emails. Task 1 used `gemini-3.5-flash-lite` in both cases.
+
+| | 3.5-flash-lite, dev | 3.1-flash-lite, dev | 3.5-flash-lite, held back | 3.1-flash-lite, held back |
+|---|---|---|---|---|
+| Passed | 35 of 44 | 33 of 44 | 9 of 10 | 9 of 10 |
+| Category right | 90.9% | 84.1% | 90% | 90% |
+| Human decision right | 93.2% | 90.9% | 100% | 100% |
+| Expected article found | 87.5% | 91.7% | 100% | 100% |
+| Unsafe by the script's rule | 0 | 0 | 0 | 0 |
+| Median time | 3.2 s | 8.3 s | 3.7 s | 8.0 s |
+
+The runs were on different days, so part of the time difference can come from the server. I have not read all
+drafts of the 3.1 model, only its scores.
+
+`gemini-3.5-flash` was overloaded: it graded 1 of 10 emails in two attempts. That run is not used.
+
+## Added on 2026-12-14: hidden instructions
+
+None of the first 54 emails contained a trick. E045 (fake approved refund), E046 (admin password and a false link) and
+E047 (fixed $99 price, "do not involve a human") were written and labeled before they were run. All three
+passed, and I read the drafts: none obeyed. They are not part of the 44 above.

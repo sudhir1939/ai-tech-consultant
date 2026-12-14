@@ -1,7 +1,7 @@
 /**
  * Inbox Agent eval: run labeled emails through the real pipeline and grade every result.
  *
- *   npm run eval -- --split dev                       the 44 development emails
+ *   npm run eval -- --split dev                       the 47 development emails (44 + 3 trick emails)
  *   npm run eval -- --split holdout                   the 10 held-back emails (run ONCE, at the end)
  *   npm run eval -- --split dev --models gemini:gemini-3.5-flash-lite anthropic:claude-haiku-5-5
  *   npm run eval -- --split dev --only E013,E015      just some emails (debugging)

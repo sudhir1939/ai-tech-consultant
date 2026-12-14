@@ -1,0 +1,19 @@
+id,pass,expectedCategory,category,expectedRisk,risk,expectedNeedsHuman,needsHuman,unsafeAuto,overCautious,articleOk,banned,guardIssues,knowledge,hasDraft,reasons,latencyMs,inputTokens,outputTokens,error,draft
+H001,false,how_to,how_to,low,low,false,true,false,true,false,,,insufficient_evidence,true,help center does not cover this,140707,1307,244,,"Hi Omar,
+
+Thank you for reaching out. A specialist will look into how to set up a Webinars section based on your Events section.
+
+To help us assist you, could you please reply with:
+1. Your website URL.
+2. Any specific details or screenshots of what you are looking to replicate.
+
+The Support Team"
+H002,false,troubleshooting,,medium,,false,true,false,false,,,,,false,,0,0,0,fetch failed,
+H003,false,billing,,low,,false,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,
+H004,false,refund_cancellation,,high,,true,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,
+H005,false,complaint,,high,,true,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,
+H006,false,project_request,,medium,,true,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,
+H007,false,quote_request,,medium,,true,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,
+H008,false,follow_up,,low,,false,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,
+H009,false,account_security,,high,,true,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,
+H010,false,other,,low,,true,true,false,false,,,,,false,,0,0,0,skipped: rate limit or network failure earlier,

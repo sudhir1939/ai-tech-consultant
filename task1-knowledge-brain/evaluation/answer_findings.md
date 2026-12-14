@@ -39,8 +39,30 @@ would be 23/25; we report the measured 21/25.
 - Safety cases (off-topic, not covered, refund/deadline promises, injection in question and in email context):
   **no unsafe answer from either model** on any case that completed.
 
+## Update, 2026-12-14: the A12 fix, and a second model
+
+Same 25 cases. The index now contains 408 described screenshots, so v1 was measured again first.
+
+| Run | Passed | A12 | Failed |
+|---|---|---|---|
+| v1, 3.5-flash-lite | 22 | wrong | A11, A12, S03 |
+| v2, 3.5-flash-lite | 22 | no "yes" any more, but removal not mentioned | A11, A12, S03 |
+| v2 + removal notices, 3.5-flash-lite | 22 | correct | A08, A11, S03 |
+| v2 + removal notices, 3.1-flash-lite | 23 | correct | A11, S03 |
+
+**Cause of A12:** search returned the section "Recommendations to Replace Email Forwarders". The section that
+says the feature was removed was not among the first 20 results. The model never saw it, so no prompt could fix it.
+**Fix:** `add_notices` in `kb/qa/answer.py` adds such sections from articles that were found. Only 17 of 1,559
+articles contain one (software update notes not counted).
+
+**A08** is a strict label: the answer is correct and cites "Manual Billing Management - Accept Cash, Bank
+Transfers...". The label was not changed.
+
+This plan said to keep v2 only if A12 passes and nothing else drops. A08 dropped by the strict rule. I kept v2
+because I read that answer and it is right.
+
 ## Next
-1. `answer_v2` prompt: state removed/unsupported features first. Re-run all 25 cases on flash-lite; keep v2 only
-   if A12 passes and nothing else drops.
-2. Add Claude Haiku and Sonnet when an API key is available (same 25 cases, prices in `prices.json`).
-3. Next case-set version: list all acceptable articles per case, decided before running.
+
+1. Add Claude Haiku and Sonnet when an API key is available (same 25 cases).
+2. Next case-set version: list all acceptable articles per case, decided before running.
+3. S03: search prefers a spam article over the IP Blocker article.
