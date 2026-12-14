@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 
 from ..config import Settings
 from ..db import connect
-from ..ingestion.pipeline import UpdateReport, run_update
+from ..ingestion.pipeline import UpdateReport, close_interrupted_runs, run_update
 from ..llm import LLM, get_llm
 from ..qa.answer import AnswerService
 from ..qa.escalations import ensure_schema as ensure_escalation_schema
@@ -32,6 +32,7 @@ class Services:
         self.settings = settings
         self.conn: sqlite3.Connection = connect(settings.db_path)
         ensure_escalation_schema(self.conn)
+        close_interrupted_runs(self.conn)
         self.searcher = Searcher(self.conn)
         self.llm: LLM | None
         self.llm_error: str | None = None

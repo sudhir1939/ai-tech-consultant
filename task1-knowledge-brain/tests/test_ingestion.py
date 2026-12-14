@@ -7,12 +7,14 @@ from dataclasses import replace
 from pathlib import Path
 
 import httpx
+import pytest
 
 from kb.config import Settings
 from kb.db import connect
 from kb.ingestion.crawler import crawl, fetch_with_retries
 from kb.ingestion.parser import parse_article
-from kb.ingestion.sitemap import parse_sitemap, sync_manifest
+from kb.ingestion.pipeline import RUNS_SCHEMA, close_interrupted_runs, last_runs
+from kb.ingestion.sitemap import same_moment, parse_sitemap, sync_manifest
 
 BASE = "https://help.example.com/support/solutions/articles"
 
@@ -155,3 +157,21 @@ def test_crawl_is_resumable_isolates_failures_and_skips_unchanged(tmp_path: Path
     third = asyncio.run(run())
     assert third.unchanged == 1 and third.updated == 0
     assert conn.execute("SELECT COUNT(*) FROM images").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize(("old", "new", "same"), [
+    ("2026-06-17T17:38:26-07:00", "2026-06-18T06:08:26+05:30", True),  # real pair from the live sitemap
+    ("2026-12-03T10:19:35-07:00", "2026-12-08T00:00:17+05:30", False),
+    ("2026-06-17", "2026-06-17T00:00:00+00:00", False),  # cannot be compared: read the page again
+    (None, "2026-06-17", False),
+])
+def test_time_zone_is_not_a_change(old: str | None, new: str, same: bool) -> None:
+    assert same_moment(old, new) is same
+
+
+def test_update_cut_off_by_a_stop_is_not_shown_as_running(tmp_path: Path) -> None:
+    conn = connect(tmp_path / "kb.db")
+    conn.executescript(RUNS_SCHEMA)
+    conn.execute("INSERT INTO update_runs (started_at, status) VALUES ('2026-12-14', 'running')")
+    assert close_interrupted_runs(conn) == 1
+    assert last_runs(conn)[0]["status"] == "interrupted"

@@ -2,7 +2,7 @@
 
 For every URL we decide:
   new       -> never seen before          -> status 'pending' (crawl it)
-  changed   -> sitemap lastmod is newer    -> status 'pending' (crawl again)
+  changed   -> another lastmod moment      -> status 'pending' (crawl again)
   unchanged -> same lastmod as last time   -> leave it alone
   removed   -> was in the list, now gone   -> status 'removed', article hidden
 """
@@ -70,6 +70,19 @@ def parse_sitemap(xml_text: str) -> list[SitemapEntry]:
     return entries
 
 
+def same_moment(old: str | None, new: str | None) -> bool:
+    """The help center writes the same moment in different time zones from one day to the next
+    (17:38-07:00 is 06:08+05:30). Comparing the text would download everything again every day."""
+    if old == new:
+        return True
+    if not old or not new:
+        return False
+    try:
+        return datetime.fromisoformat(old) == datetime.fromisoformat(new)
+    except (ValueError, TypeError):
+        return False
+
+
 async def fetch_sitemap(url: str, user_agent: str, timeout: float) -> str:
     async with httpx.AsyncClient(headers={"User-Agent": user_agent}, timeout=timeout) as client:
         resp = await client.get(url)
@@ -100,7 +113,7 @@ def sync_manifest(conn: sqlite3.Connection, entries: list[SitemapEntry]) -> Sync
                     (e.url, e.kind, e.article_id, e.lastmod, todo, now, now),
                 )
                 report.new.append(e.url)
-            elif old["lastmod"] != e.lastmod or old["status"] == "removed":
+            elif not same_moment(old["lastmod"], e.lastmod) or old["status"] == "removed":
                 # Changed, or came back after being removed: crawl again.
                 conn.execute(
                     "UPDATE pages SET lastmod=?, status=?, attempts=0, last_error=NULL,"

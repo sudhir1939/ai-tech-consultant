@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS update_runs (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     started_at  TEXT NOT NULL,
     finished_at TEXT,
-    status      TEXT NOT NULL,      -- running | ok | failed
+    status      TEXT NOT NULL,      -- running | ok | failed | interrupted
     report      TEXT                -- JSON
 );
 """
@@ -99,6 +99,15 @@ def _finish(conn: sqlite3.Connection, run_id: int | None, status: str, report: U
             "UPDATE update_runs SET finished_at=?, status=?, report=? WHERE id=?",
             (_now(), status, json.dumps(asdict(report)), run_id),
         )
+
+
+def close_interrupted_runs(conn: sqlite3.Connection) -> int:
+    """Called when the server starts: an update still marked 'running' was cut off by a stop."""
+    conn.executescript(RUNS_SCHEMA)
+    with conn:
+        return conn.execute(
+            "UPDATE update_runs SET status='interrupted', finished_at=? WHERE status='running'", (_now(),)
+        ).rowcount
 
 
 def last_runs(conn: sqlite3.Connection, n: int = 5) -> list[dict[str, object]]:
