@@ -19,6 +19,7 @@ import re
 import sqlite3
 import time
 import uuid
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -29,7 +30,7 @@ from ..retrieval.search import Searcher, SearchHit
 from .escalations import create_escalation
 from .models import ImageRef, ModelAnswer, QueryRequest, QueryResponse, SourceRef
 
-PROMPT_VERSION = "answer_v1"
+PROMPT_VERSION = "answer_v2"
 PROMPT_DIR = Path(__file__).resolve().parent.parent / "prompts"
 MIN_RELEVANCE = 0.60  # measured: answerable questions scored >= 0.71, off-topic ones 0.49-0.58
 
@@ -53,6 +54,31 @@ CREATE TABLE IF NOT EXISTS query_log (
 
 NOT_COVERED = "The help center does not cover this question, so it has been passed to a human expert."
 NOT_COVERED_NO_TASK = "The help center does not cover this question."  # when the caller wants no expert task
+
+
+# "This feature was removed" often stands in another section than the one search finds.
+NOTICE = re.compile(
+    r"(?:has|have) been (?:removed|discontinued|deprecated|retired)"
+    r"|no longer (?:available|supported|offered|possible)|\bnot supported\b",
+    re.IGNORECASE,
+)
+MAX_NOTICES = 2
+
+
+def add_notices(conn: sqlite3.Connection, hits: list[SearchHit]) -> list[SearchHit]:
+    """Add the removal notices of the articles that were found, so the answer cannot miss them."""
+    have = {h.chunk_id for h in hits}
+    extra: list[SearchHit] = []
+    for hit in {h.article_id: h for h in reversed(hits)}.values():  # the best hit of each article
+        for row in conn.execute(
+            "SELECT chunk_id, section, text, image_positions FROM chunks WHERE article_id=? ORDER BY position",
+            (hit.article_id,),
+        ):
+            if row["chunk_id"] not in have and NOTICE.search(f"{row['section']} {row['text']}"):
+                extra.append(replace(hit, chunk_id=row["chunk_id"], section=row["section"], text=row["text"],
+                                     image_positions=tuple(json.loads(row["image_positions"]))))
+    extra.sort(key=lambda h: -h.score)
+    return hits + extra[:MAX_NOTICES]
 
 
 def load_prompt(version: str = PROMPT_VERSION) -> str:
@@ -112,6 +138,7 @@ class AnswerService:
                 retries=0, reason=f"low relevance (best={top:.2f})" if top is not None else "no results",
             )
 
+        hits = add_notices(self.conn, hits)
         prompt = build_prompt(request, hits)
         result, parsed, retries = await self._ask(prompt)
         if parsed is None:

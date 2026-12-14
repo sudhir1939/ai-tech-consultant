@@ -13,7 +13,7 @@ import pytest
 from kb.db import connect
 from kb.llm import ImageInput, LLMResult
 from kb.qa import escalations as esc_mod
-from kb.qa.answer import AnswerService, parse_model_reply
+from kb.qa.answer import AnswerService, add_notices, parse_model_reply
 from kb.qa.escalations import expire_expert_answers, list_escalations, resolve_escalation
 from kb.qa.models import QueryRequest
 from kb.retrieval import index as index_mod
@@ -70,7 +70,7 @@ def test_answer_cites_only_real_sources_and_returns_screenshots(conn) -> None:  
     assert [s.label for s in r.sources] == ["S1"]  # S9 does not exist and is dropped
     assert r.sources[0].url == "https://help.example.com/1"
     assert r.images[0].src == "https://img/1.png"
-    assert r.prompt_version == "answer_v1" and r.input_tokens == 100
+    assert r.prompt_version == "answer_v2" and r.input_tokens == 100
 
 
 def test_answer_without_valid_citation_is_not_shown_as_fact(conn) -> None:  # type: ignore[no-untyped-def]
@@ -158,3 +158,16 @@ def test_no_expert_is_mentioned_when_no_task_was_opened(conn) -> None:  # type: 
     service = AnswerService(conn, Searcher(conn), FakeLLM([reply("insufficient_evidence", "n/a", [])]))
     r = asyncio.run(service.answer(QueryRequest(question="Do you sell gift cards?", create_escalation=False)))
     assert r.escalation_id is None and "expert" not in r.answer
+
+
+def test_removal_notice_comes_along_with_its_article(conn) -> None:  # type: ignore[no-untyped-def]
+    body = ("## How to refund\n\nOpen Stripe and refund the payment. " + "Check the amount twice. " * 60
+            + "\n\n## Changes\n\nThe bulk button has been removed. " + "Old text about buttons. " * 60)
+    conn.execute("UPDATE articles SET body_text=?, content_hash='h2' WHERE article_id='1'", (body,))
+    conn.commit()
+    index_mod.refresh_index(conn)
+    hits = [h for h in Searcher(conn).search("refund payment", method="vector", k=8) if "has been removed" not in h.text]
+    assert hits
+    added = add_notices(conn, hits)
+    assert "has been removed" in added[-1].text and len(added) == len(hits) + 1
+    assert add_notices(conn, added) == added  # never twice
